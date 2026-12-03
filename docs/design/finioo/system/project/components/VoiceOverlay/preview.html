@@ -1,0 +1,116 @@
+<!-- @dsCard group="AI" height=470 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 14px 20px 18px; display: grid; gap: 10px; }
+  .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-stage { position: relative; height: 400px; overflow: hidden; border-radius: var(--radius-14); background: var(--canvas); box-shadow: inset 0 0 0 0.5px var(--sep); }
+  /* Stand-in app content behind the scrim */
+  .pv-app { position: absolute; inset: 0; display: grid; grid-template-columns: 260px 1fr; }
+  .pv-app-chat { background: var(--material-solid); border-right: 0.5px solid var(--sep); }
+  .pv-app-panel { padding: 72px 24px 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-content: start; }
+  .pv-app-card { height: 96px; border-radius: var(--radius-14); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .pv-app-card.pv-wide { grid-column: 1 / -1; height: 150px; }
+  @media (max-width: 640px) { .pv-app { grid-template-columns: 1fr; } .pv-app-chat { display: none; } }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <div class="pv-bar">
+    <span id="pv-l">Hold ⌥ to try it, or pick a step</span>
+    <div class="fn-segmented fn-segmented--sm" role="group" aria-labelledby="pv-l" id="pv-steps">
+      <button type="button" class="fn-segmented-item" aria-pressed="true" data-v="en">Listening · English</button>
+      <button type="button" class="fn-segmented-item" aria-pressed="false" data-v="bn">Listening · Bangla</button>
+      <button type="button" class="fn-segmented-item" aria-pressed="false" data-v="rb">Read-back</button>
+    </div>
+  </div>
+  <div class="pv-stage">
+    <div class="pv-app" aria-hidden="true"><div class="pv-app-chat"></div><div class="pv-app-panel"><div class="pv-app-card"></div><div class="pv-app-card"></div><div class="pv-app-card"></div><div class="pv-app-card pv-wide"></div></div></div>
+
+    <div class="fn-voiceoverlay" id="vo" data-state="listening">
+      <div class="fn-voiceoverlay-panel fn-glass" role="dialog" aria-modal="true" aria-labelledby="vo-status">
+        <div class="fn-voiceoverlay-orb">
+          <svg class="fn-glasses fn-glasses--orb" id="vo-gl" viewBox="20 26 200 108" data-state="listening" aria-hidden="true"><g class="fn-glasses-frame"><circle class="fn-glasses-pulse" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse" cx="166" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="166" cy="80" r="40"/><circle class="fn-glasses-ring" cx="74" cy="80" r="40"/><circle class="fn-glasses-ring" cx="166" cy="80" r="40"/><g class="fn-glasses-pupils"><circle class="fn-glasses-pupil" cx="83" cy="81" r="13"/><circle class="fn-glasses-pupil" cx="157" cy="81" r="13"/></g><path class="fn-glasses-smile" d="M60 86 Q74 66 88 86"/><path class="fn-glasses-smile" d="M152 86 Q166 66 180 86"/><rect class="fn-glasses-bridge" x="103" y="73" width="34" height="13" rx="5"/></g></svg>
+        </div>
+        <div class="fn-voiceoverlay-status" id="vo-status">Listening · release ⌥ to send</div>
+        <div class="fn-voiceoverlay-body" id="vo-body">
+          <p class="fn-voiceoverlay-transcript" lang="en" aria-live="polite">Cash in the bank is thirty-eight point <span class="fn-voiceoverlay-interim">five lakh</span><span class="fn-voiceoverlay-caret" aria-hidden="true"></span></p>
+        </div>
+        <div class="fn-voiceoverlay-hint" id="vo-hint"><span><kbd class="fn-keyhint-cap">⌥</kbd> release to send</span><span><kbd class="fn-keyhint-cap">esc</kbd> cancel</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const vo = document.getElementById("vo"), gl = document.getElementById("vo-gl");
+  const status = document.getElementById("vo-status"), body = document.getElementById("vo-body"), hint = document.getElementById("vo-hint");
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SAY = {
+    en: { lang: "en", words: "Cash in the bank is thirty-eight point five lakh".split(" ") },
+    bn: { lang: "bn", words: "আমার ব্যাংকে এখন ৩৮.৫ লাখ টাকা আছে".split(" ") },
+  };
+  const KBD = (k) => `<kbd class="fn-keyhint-cap">${k}</kbd>`;
+  const mascot = (s) => { gl.dataset.state = "idle"; requestAnimationFrame(() => requestAnimationFrame(() => { gl.dataset.state = s; })); };
+  let tick;
+  function listening(key) {
+    clearInterval(tick);
+    const { lang, words } = SAY[key];
+    vo.dataset.state = "listening"; mascot("listening");
+    status.textContent = "Listening · release ⌥ to send";
+    hint.innerHTML = `<span>${KBD("⌥")} release to send</span><span>${KBD("esc")} cancel</span>`;
+    body.innerHTML = `<p class="fn-voiceoverlay-transcript" lang="${lang}" aria-live="polite"></p>`;
+    const p = body.firstChild;
+    const paint = (n) => {
+      const fin = words.slice(0, Math.max(0, n - 2)).join(" "), interim = words.slice(Math.max(0, n - 2), n).join(" ");
+      p.innerHTML = "";
+      p.append(fin + (fin && interim ? " " : ""));
+      if (interim) { const s = document.createElement("span"); s.className = "fn-voiceoverlay-interim"; s.textContent = interim; p.append(s); }
+      const c = document.createElement("span"); c.className = "fn-voiceoverlay-caret"; c.setAttribute("aria-hidden", "true"); p.append(c);
+    };
+    if (reduced()) { paint(words.length); return; }
+    let n = 0; paint(0);
+    tick = setInterval(() => { n += 1; paint(n); if (n >= words.length) clearInterval(tick); }, 280);
+  }
+  function readback() {
+    clearInterval(tick);
+    vo.dataset.state = "readback"; mascot("glance");
+    status.textContent = "Check the amount before I apply it";
+    hint.innerHTML = `<span>${KBD("↵")} use it</span><span>${KBD("esc")} cancel</span>`;
+    body.innerHTML = `
+      <div class="fn-voiceoverlay-readback" aria-live="polite">
+        <div class="fn-voiceoverlay-field">I heard · <b>Cash today</b></div>
+        <div class="fn-voiceoverlay-heard">
+          <span class="fn-voiceoverlay-said">৳38.5 lakh</span><span class="fn-voiceoverlay-arrow" aria-hidden="true">→</span>
+          <span class="fn-voiceoverlay-fig"><span class="fn-voiceoverlay-cur">৳</span>38,50,000</span>
+        </div>
+        <div class="fn-voiceoverlay-bn" lang="bn">৩৮.৫ লাখ টাকা = ৳৩৮,৫০,০০০</div>
+      </div>
+      <div class="fn-voiceoverlay-actions">
+        <button type="button" class="fn-button fn-button--primary fn-button--lg" id="vo-use">Use ৳38,50,000</button>
+        <button type="button" class="fn-button fn-button--lg" id="vo-again">Say again</button>
+      </div>`;
+    document.getElementById("vo-again").addEventListener("click", () => pick("en"));
+    document.getElementById("vo-use").addEventListener("click", () => { status.textContent = "Applied. A change card follows in the chat, with Undo."; mascot("done"); });
+  }
+  const steps = document.getElementById("pv-steps");
+  function pick(v) {
+    steps.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    v === "rb" ? readback() : listening(v);
+  }
+  steps.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.v); });
+  let held = false;
+  document.addEventListener("keydown", (e) => { if (e.key === "Alt" && !e.repeat && !held) { held = true; pick("en"); } });
+  document.addEventListener("keyup", (e) => { if (e.key === "Alt" && held) { held = false; pick("rb"); } });
+  pick("en");
+})();
+</script>
+</body>
+</html>

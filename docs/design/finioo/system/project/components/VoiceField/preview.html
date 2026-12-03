@@ -1,0 +1,348 @@
+<!-- @dsCard group="Inputs" height=420 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 32px; align-items: start; }
+  .pv-col { display: grid; gap: 18px; min-width: 0; align-content: start; }
+  .pv-live { min-height: 300px; align-content: start; }
+  .pv-label { margin: 0 0 2px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .fn-voicefield-wrap { max-width: 320px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <g id="gl-art"><g class="fn-glasses-frame"><circle class="fn-glasses-pulse" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse" cx="166" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="166" cy="80" r="40"/><circle class="fn-glasses-ring" cx="74" cy="80" r="40"/><circle class="fn-glasses-ring" cx="166" cy="80" r="40"/><g class="fn-glasses-pupils"><circle class="fn-glasses-pupil" cx="83" cy="81" r="13"/><circle class="fn-glasses-pupil" cx="157" cy="81" r="13"/></g><path class="fn-glasses-smile" d="M60 86 Q74 66 88 86"/><path class="fn-glasses-smile" d="M152 86 Q166 66 180 86"/><rect class="fn-glasses-bridge" x="103" y="73" width="34" height="13" rx="5"/></g></g>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-card">
+    <div class="pv-col pv-live">
+      <div class="pv-bar"><span id="pv-say-l">Hold the mic (or Space on it, or ⌥ in the field) and say</span>
+        <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-labelledby="pv-say-l" id="pv-say">
+          <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="en">English</button>
+          <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="bn"><span lang="bn">বাংলা</span></button>
+          <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="bad">Unclear</button>
+        </div>
+      </div>
+      <div class="fn-formfield">
+        <label class="fn-formfield-label" for="vf-in">Cash today</label>
+        <div class="fn-voicefield-wrap" id="vf" data-state="readback">
+          <div class="fn-voicefield" data-state="idle">
+            <span class="fn-voicefield-cur" lang="bn">৳</span>
+            <input class="fn-voicefield-input" id="vf-in" type="text" inputmode="decimal" autocomplete="off" placeholder="Type or hold the mic" aria-describedby="vf-note">
+            <span class="fn-voicefield-live" aria-hidden="true"><svg class="fn-glasses" viewBox="20 26 200 108" data-state="listening"></svg><span class="fn-voicefield-wave"><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span></span><span class="fn-voicefield-heard-live" data-heard></span></span>
+            <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-pressed="false" aria-label="Hold to speak the amount" aria-keyshortcuts="Alt" id="vf-mic"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          </div>
+          <div class="fn-voicefield-readback fn-glass" role="dialog" aria-labelledby="vf-rb-h" data-readback></div>
+          <p class="fn-voicefield-note" id="vf-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pv-col">
+      <div class="fn-formfield">
+        <p class="pv-label">Listening · glasses, waveform and the words so far</p>
+        <span class="fn-formfield-label" id="vl-l">Monthly burn</span>
+        <div class="fn-voicefield-wrap">
+          <div class="fn-voicefield" data-state="listening">
+            <span class="fn-voicefield-cur" lang="bn">৳</span>
+            <input class="fn-voicefield-input" type="text" aria-labelledby="vl-l" tabindex="-1">
+            <span class="fn-voicefield-live" aria-hidden="true"><svg class="fn-glasses" viewBox="20 26 200 108" data-state="listening"></svg><span class="fn-voicefield-wave"><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span><span class="fn-voicefield-bar"></span></span><span class="fn-voicefield-heard-live">four point <span class="fn-voicefield-interim">six lakh</span></span></span>
+            <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-pressed="true" aria-label="Release to stop"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="fn-formfield">
+        <p class="pv-label">Committed · says how it was set, with Undo</p>
+        <label class="fn-formfield-label" for="vc-in">Cash today</label>
+        <div class="fn-voicefield-wrap">
+          <div class="fn-voicefield" data-state="idle">
+            <span class="fn-voicefield-cur" lang="bn">৳</span>
+            <input class="fn-voicefield-input" id="vc-in" type="text" value="38,50,000" aria-describedby="vc-n">
+            <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-pressed="false" aria-label="Hold to speak the amount"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          </div>
+          <p class="fn-voicefield-note" id="vc-n"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg>Set by voice: “38.5 lakh”.<button type="button" class="fn-button fn-button--sm fn-button--ghost"><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo</button></p>
+        </div>
+      </div>
+      <div class="fn-formfield" data-disabled="true">
+        <p class="pv-label">Disabled · no microphone</p>
+        <label class="fn-formfield-label" for="vd-in">Raise target</label>
+        <div class="fn-voicefield-wrap">
+          <div class="fn-voicefield" data-state="idle">
+            <input class="fn-voicefield-input" id="vd-in" type="text" value="$400K" disabled aria-describedby="vd-h">
+            <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-pressed="false" aria-label="Hold to speak" disabled><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          </div>
+        </div>
+        <p class="fn-formfield-help" id="vd-h">Allow the microphone in your browser to speak values.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script data-fn-parse>
+/* fnParse · Finioo number parsing and formatting. Canonical source: system/src/js/parse-number.js.
+   Previews cannot import, so each preview that parses inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts (run it with --sync-parse to rewrite them).
+   No framework, no dependencies. Rules: project/numbers.md.
+
+   fnParse.parse(text, options?) reads what a founder types, pastes or says, and returns
+     { value, unit, currency, display, compact }, or null when the text holds no number.
+       value     the number in base units (38.5 lakh -> 3850000). Percentages keep their written value: "2.5%" -> 2.5.
+       unit      the scale or unit word that was written: "thousand" | "lakh" | "crore" | "million" | "billion"
+                 | "%" | "mo" | "x" | null.
+       currency  "BDT" (৳, Tk, BDT, taka, টাকা) | "USD" ($, US$, USD) | null.
+       display   the canonical full figure: "৳38,50,000", "$400,000", "2.5%", "−45.5".
+       compact   the short figure: "৳38.5 L", "$400K", "৳1.2 Cr", "2.5%".
+   It accepts:
+     Latin (0-9) and Bangla (০-৯) digits; any comma grouping (lakh 38,50,000 or million 3,850,000);
+     a leading or trailing currency (৳ $ Tk BDT USD টাকা); a scale word or suffix, with or without a space
+       (K thousand হাজার · L lakh lac লাখ লক্ষ · Cr crore কোটি · M mn million · B bn billion);
+     a unit (% percent শতাংশ · mo month months মাস · x ×);
+     negatives as -45.5, −45.5 or (45.5) in brackets.
+   options (all optional; they change display and compact only, never value):
+     grouping   "lakh" (1,00,000; the default for BDT and plain numbers) | "million" (100,000; the default for USD)
+     currency   the currency to show when the text names none: "BDT" | "USD" | null (default null)
+     digits     "latn" (default) | "beng" (Bangla digits, and লাখ / কোটি / হাজার in compact)
+     decimals   the maximum decimals to show (default 2; trailing zeros are dropped)
+     negative   "minus" (default, U+2212) | "bracket" (45.5) as in statements
+
+   Unit examples (each line is checked by hand against this file):
+     fnParse.parse("38.5 lakh")   -> { value: 3850000,  unit: "lakh",     currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("38.5L")       -> { value: 3850000,  unit: "lakh",     currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("৳38,50,000")  -> { value: 3850000,  unit: null,       currency: "BDT", display: "৳38,50,000",  compact: "৳38.5 L" }
+     fnParse.parse("3,850,000")   -> { value: 3850000,  unit: null,       currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("3,850,000", { grouping: "million" })
+                                  -> { value: 3850000,  unit: null,       currency: null,  display: "3,850,000",   compact: "3.85M" }
+     fnParse.parse("2.5%")        -> { value: 2.5,      unit: "%",        currency: null,  display: "2.5%",        compact: "2.5%" }
+     fnParse.parse("$400K")       -> { value: 400000,   unit: "thousand", currency: "USD", display: "$400,000",    compact: "$400K" }
+     fnParse.parse("$400K", { grouping: "lakh" })
+                                  -> { value: 400000,   unit: "thousand", currency: "USD", display: "$4,00,000",   compact: "$4 L" }
+     fnParse.parse("1.2 Cr")      -> { value: 12000000, unit: "crore",    currency: null,  display: "1,20,00,000", compact: "1.2 Cr" }
+     fnParse.parse("১২ লাখ")       -> { value: 1200000,  unit: "lakh",     currency: null,  display: "12,00,000",   compact: "12 L" }
+     fnParse.parse("১২ লাখ", { digits: "beng" })
+                                  -> { value: 1200000,  unit: "lakh",     currency: null,  display: "১২,০০,০০০",   compact: "১২ লাখ" }
+     fnParse.parse("৩৮.৫ লাখ টাকা") -> { value: 3850000, unit: "lakh",     currency: "BDT", display: "৳38,50,000",  compact: "৳38.5 L" }
+     fnParse.parse("(45.5)")      -> { value: -45.5,    unit: null,       currency: null,  display: "−45.5",       compact: "−45.5" }
+     fnParse.parse("(45.5)", { negative: "bracket" })
+                                  -> { value: -45.5,    unit: null,       currency: null,  display: "(45.5)",      compact: "(45.5)" }
+     fnParse.parse("8.4 mo")      -> { value: 8.4,      unit: "mo",       currency: null,  display: "8.4 mo",      compact: "8.4 mo" }
+     fnParse.parse("1.25x")       -> { value: 1.25,     unit: "x",        currency: null,  display: "1.25×",       compact: "1.25×" }
+     fnParse.parse("about 52")    -> null   (words other than units are not guessed at; the field shows an error)
+     fnParse.parse("")            -> null
+
+   fnParse.format(value, options?) formats a number on its own, with the options above plus
+     unit       "%" | "mo" | "x" | null (appended as in display)
+     compact    true for the short form (৳38.5 L, $3.4M)
+       fnParse.format(156000, { currency: "BDT", compact: true })          -> "৳1.56 L"
+       fnParse.format(4200000000, { currency: "BDT" })                      -> "৳4,20,00,00,000"
+       fnParse.format(4200000000, { currency: "BDT", compact: true })       -> "৳420 Cr"
+       fnParse.format(3400000, { currency: "USD", grouping: "million", compact: true }) -> "$3.4M"
+       fnParse.format(26.18, { unit: "%", decimals: 1 })                    -> "26.2%"
+   fnParse.group(intDigits, grouping)  groups a string of digits: group("3850000", "lakh") -> "38,50,000".
+   fnParse.toBangla(text) / fnParse.toLatin(text)  swap digits only: toBangla("8.4") -> "৮.৪". */
+const fnParse = (() => {
+  "use strict";
+  const BANGLA = "০১২৩৪৫৬৭৮৯";
+  const toLatin = (s) => String(s).replace(/[০-৯]/g, (c) => String(BANGLA.indexOf(c)));
+  const toBangla = (s) => String(s).replace(/[0-9]/g, (c) => BANGLA[Number(c)]);
+  // Scale words: longest first so "lakh" wins over "l" and "mn" over "m".
+  const SCALES = [
+    [/^(thousand|হাজার|k)$/i, "thousand", 1e3],
+    [/^(lakhs?|lacs?|লাখ|লক্ষ|l)$/i, "lakh", 1e5],
+    [/^(crores?|cr|কোটি)$/i, "crore", 1e7],
+    [/^(million|mn|m)$/i, "million", 1e6],
+    [/^(billion|bn|b)$/i, "billion", 1e9],
+  ];
+  const UNITS = [
+    [/^(%|percent|pc|শতাংশ)$/i, "%"],
+    [/^(mo|mos|months?|মাস)$/i, "mo"],
+    [/^(x|×)$/i, "x"],
+  ];
+  const CURRENCIES = [
+    [/^(৳|tk\.?|bdt|taka|টাকা)$/i, "BDT"],
+    [/^(\$|us\$|usd|dollars?|ডলার)$/i, "USD"],
+  ];
+  const SYMBOL = { BDT: "৳", USD: "$" };
+  const SHORT = {
+    lakh: [[1e7, "Cr", "কোটি"], [1e5, "L", "লাখ"]],
+    million: [[1e9, "B", "B"], [1e6, "M", "M"], [1e3, "K", "K"]],
+  };
+
+  function group(digits, grouping = "lakh") {
+    if (digits.length <= 3) return digits;
+    if (grouping === "million") return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const head = digits.slice(0, -3), tail = digits.slice(-3);
+    return head.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + tail;
+  }
+
+  function fixed(n, decimals) {
+    const s = Math.abs(n).toFixed(decimals);
+    return decimals > 0 ? s.replace(/\.?0+$/, "") : s;
+  }
+
+  function format(value, opt = {}) {
+    const grouping = (opt.grouping || (opt.currency === "USD" ? "million" : "lakh")) === "million" ? "million" : "lakh";
+    const decimals = opt.decimals ?? 2, cur = opt.currency ? SYMBOL[opt.currency] || "" : "";
+    const neg = value < 0, abs = Math.abs(value);
+    let body;
+    if (opt.compact && !opt.unit) {
+      const step = SHORT[grouping].find(([size]) => abs >= size);
+      if (step) {
+        const n = fixed(abs / step[0], decimals);
+        const word = opt.digits === "beng" ? step[2] : step[1];
+        body = grouping === "lakh" || opt.digits === "beng" ? `${n} ${word}` : n + word;
+      }
+    }
+    if (body === undefined) {
+      const [int, dec] = fixed(abs, decimals).split(".");
+      body = group(int, grouping) + (dec ? "." + dec : "");
+    }
+    if (opt.unit === "%") body += "%";
+    else if (opt.unit === "mo") body += " mo";
+    else if (opt.unit === "x") body += "×";
+    if (opt.digits === "beng") body = toBangla(body);
+    body = cur + body;
+    if (!neg || abs === 0) return body;
+    return opt.negative === "bracket" ? `(${body})` : "−" + body;
+  }
+
+  function match(list, word) {
+    for (const row of list) if (row[0].test(word)) return row;
+    return null;
+  }
+
+  function parse(text, opt = {}) {
+    if (text === null || text === undefined) return null;
+    let s = toLatin(String(text)).trim().replace(/[   ]/g, " ");
+    if (!s) return null;
+    let neg = false;
+    const br = s.match(/^\((.*)\)$/);
+    if (br) { neg = true; s = br[1].trim(); }
+    s = s.replace(/^[−–-]\s*/, () => { neg = !neg; return ""; });
+    // Split into a number and the words around it: "৳ 38.5 lakh taka" -> ["৳", "38.5", "lakh", "taka"].
+    const m = s.match(/^(.*?)(\d[\d,]*(?:\.\d+)?|\.\d+)(.*)$/);
+    if (!m) return null;
+    const before = m[1].trim(), after = m[3].trim();
+    if (/\d/.test(after)) return null;
+    let currency = null, unit = null, scale = 1;
+    if (before) {
+      const c = match(CURRENCIES, before.replace(/\s+/g, ""));
+      if (!c) {
+        const inner = before.replace(/[−–-]$/, "").trim();
+        if (inner !== before && match(CURRENCIES, inner.replace(/\s+/g, ""))) { neg = !neg; currency = match(CURRENCIES, inner.replace(/\s+/g, ""))[1]; }
+        else return null;
+      } else currency = c[1];
+    }
+    const words = after.match(/[%×$৳]|[^\s%×$৳]+/g) || [];
+    for (const w of words) {
+      const sc = match(SCALES, w), un = match(UNITS, w), cu = match(CURRENCIES, w);
+      if (sc && scale === 1 && !unit) { unit = sc[1]; scale = sc[2]; }
+      else if (un && !unit) unit = un[1];
+      else if (cu && !currency) currency = cu[1];
+      else return null;
+    }
+    const raw = m[2].replace(/,/g, "");
+    let value = parseFloat(raw) * scale;
+    if (!isFinite(value)) return null;
+    value = Math.round(value * 1e6) / 1e6;
+    if (neg) value = -value;
+    const shown = { ...opt, currency: currency || opt.currency || null };
+    const tail = unit === "%" || unit === "mo" || unit === "x" ? unit : null;
+    return {
+      value, unit, currency,
+      display: format(value, { ...shown, unit: tail }),
+      compact: format(value, { ...shown, unit: tail, compact: true }),
+    };
+  }
+
+  return { parse, format, group, toBangla, toLatin };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnParse;
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  document.querySelectorAll("svg.fn-glasses").forEach((s) => { if (!s.childElementCount) s.innerHTML = $("#gl-art").innerHTML; });
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SAY = { en: { lang: "en", words: ["38.5", "lakh"], spoken: "thirty-eight point five lakh" }, bn: { lang: "bn", words: ["৩৮.৫", "লাখ", "টাকা"], spoken: "৩৮.৫ লাখ টাকা" }, bad: { lang: "en", words: ["about", "the", "same", "as", "last", "month"], spoken: "about the same as last month" } };
+  let mode = "en";
+  const wrap = $("#vf"), field = $(".fn-voicefield", wrap), input = $("#vf-in"), mic = $("#vf-mic"), heard = $("[data-heard]", wrap);
+  const rb = $("[data-readback]", wrap), note = $("#vf-note"), live = $(".fn-glasses", field);
+  const KEY = (k) => `<kbd class="fn-keyhint-cap">${k}</kbd>`;
+  let tick, said = "", prev = "", listening = false;
+
+  function listen() {
+    if (listening) return; listening = true; clearInterval(tick);
+    wrap.dataset.state = "listening"; field.dataset.state = "listening"; mic.setAttribute("aria-pressed", "true"); mic.setAttribute("aria-label", "Release to stop");
+    const s = SAY[mode]; heard.lang = s.lang; let n = 0;
+    const paint = () => { heard.innerHTML = ""; heard.append(s.words.slice(0, Math.max(0, n - 1)).join(" ") + (n > 1 ? " " : "")); const i = document.createElement("span"); i.className = "fn-voicefield-interim"; i.textContent = s.words[n - 1] || "…"; heard.append(i); };
+    if (reduced()) { n = s.words.length; paint(); } else { paint(); tick = setInterval(() => { if (n < s.words.length) { n += 1; paint(); } }, 300); }
+    said = s.words.join(" ");
+  }
+  function stop() {
+    if (!listening) return; listening = false; clearInterval(tick);
+    field.dataset.state = "idle"; mic.setAttribute("aria-pressed", "false"); mic.setAttribute("aria-label", "Hold to speak the amount");
+    readback(said);
+  }
+  // Read-back: what was heard, what it means, and the two choices. Nothing changes until "Use".
+  function readback(text) {
+    const p = fnParse.parse(text, { currency: "BDT" });
+    wrap.dataset.state = "readback";
+    const head = `<div class="fn-voicefield-heard" id="vf-rb-h"><svg class="fn-glasses fn-glasses--sm" viewBox="20 26 200 108" data-state="${p ? "glance" : "alert"}" aria-hidden="true">${$("#gl-art").innerHTML}</svg><span>I heard · <b>Cash today</b></span></div>`;
+    if (!p) {
+      rb.innerHTML = head + `<div class="fn-voicefield-line"><span class="fn-voicefield-said">“${text}”</span></div><p class="fn-formfield-error" style="margin:0">That isn't an amount yet. Say it like “38.5 lakh”.</p><div class="fn-voicefield-actions"><button type="button" class="fn-button fn-button--sm" data-again>Say again</button><span class="fn-voicefield-keys"><span>${KEY("esc")} cancel</span></span></div>`;
+    } else {
+      const fig = p.display.replace("৳", ""), bn = text.match(/[০-৯]/) ? text : fnParse.toBangla(p.compact.replace("৳", "").replace(" L", "")) + " লাখ টাকা";
+      rb.innerHTML = head
+        + `<div class="fn-voicefield-line"><span class="fn-voicefield-said"${/[ঀ-৿]/.test(text) ? ' lang="bn"' : ""}>“${text}”</span><span class="fn-voicefield-arrow" aria-hidden="true">→</span><span class="fn-voicefield-fig"><span class="fn-voicefield-cur">৳</span>${fig}</span></div>`
+        + `<div class="fn-voicefield-bn" lang="bn">${bn} = ৳${fnParse.toBangla(fig)}</div>`
+        + `<div class="fn-voicefield-actions"><button type="button" class="fn-button fn-button--primary fn-button--sm" data-use><span>Use <span lang="bn">৳</span>${fig}</span></button><button type="button" class="fn-button fn-button--sm" data-again>Say again</button><span class="fn-voicefield-keys"><span>${KEY("↵")} use</span><span>${KEY("esc")} cancel</span></span></div>`;
+      rb.dataset.value = fig; rb.dataset.said = text;
+    }
+  }
+  function commit() {
+    if (!rb.dataset.value) return;
+    prev = input.value; input.value = rb.dataset.value; wrap.dataset.state = "idle"; input.focus();
+    note.innerHTML = `<svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg>Set by voice: “${rb.dataset.said}”.<button type="button" class="fn-button fn-button--sm fn-button--ghost" data-undo><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo</button>`;
+  }
+  const cancel = () => { wrap.dataset.state = "idle"; input.focus(); };
+  rb.addEventListener("click", (e) => { if (e.target.closest("[data-use]")) commit(); if (e.target.closest("[data-again]")) { wrap.dataset.state = "idle"; mic.focus(); } });
+  note.addEventListener("click", (e) => { if (e.target.closest("[data-undo]")) { input.value = prev; note.textContent = "Undone."; } });
+  wrap.addEventListener("keydown", (e) => {
+    if (wrap.dataset.state !== "readback") return;
+    if (e.key === "Escape") { e.preventDefault(); cancel(); }
+    if (e.key === "Enter" && !e.target.closest("button")) { e.preventDefault(); commit(); }
+  });
+  mic.addEventListener("pointerdown", (e) => { e.preventDefault(); mic.setPointerCapture(e.pointerId); listen(); });
+  mic.addEventListener("pointerup", stop); mic.addEventListener("pointercancel", stop);
+  mic.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); listen(); } });
+  mic.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") stop(); });
+  input.addEventListener("keydown", (e) => { if (e.key === "Alt" && !e.repeat) listen(); });
+  input.addEventListener("keyup", (e) => { if (e.key === "Alt") stop(); });
+  readback("38.5 lakh");
+
+  // Segmented control (same script as the SegmentedControl preview).
+  const seg = $("#pv-say"), items = [...seg.querySelectorAll(".fn-segmented-item")], isOn = (b) => b.getAttribute("aria-checked") === "true";
+  const th = document.createElement("span"); th.className = "fn-segmented-thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+  const move = (anim) => { const on = items.find(isOn); if (!anim) th.classList.add("fn-segmented-thumb--instant"); th.style.width = on.offsetWidth + "px"; th.style.transform = `translateX(${on.offsetLeft}px)`; if (!anim) { void th.offsetWidth; th.classList.remove("fn-segmented-thumb--instant"); } };
+  const pick = (b) => { items.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; }); move(true); mode = b.dataset.v; };
+  seg.addEventListener("click", (e) => { const b = e.target.closest(".fn-segmented-item"); if (b) pick(b); });
+  seg.addEventListener("keydown", (e) => { if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return; e.preventDefault(); const i = items.findIndex(isOn), n = items[(i + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length]; n.focus(); pick(n); });
+  move(false); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move(false));
+})();
+</script>
+</body>
+</html>

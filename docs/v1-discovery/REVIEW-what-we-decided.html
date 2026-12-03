@@ -1,0 +1,160 @@
+<meta charset="utf-8">
+<title>Finioo Decisions Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a single reading column; each decision is a numbered row with status, plain-language meaning and what to do. */
+:root {
+  --page: #f5f5f3; --surface: #ffffff; --surface-2: #fafaf9; --fg: #1d1d1f; --fg-2: #6b6b70;
+  --sep: rgba(60,60,67,0.14); --fill: rgba(118,118,128,0.12);
+  --ember-soft: rgba(240,130,35,0.16); --risk: #d0342b; --risk-soft: rgba(208,52,43,0.08); --pos: #2b7a4b; --pos-soft: rgba(43,122,75,0.10);
+  --shadow-sm: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.05), 0 3px 10px rgba(0,0,0,0.03);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, "Segoe UI", sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Figtree", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0f1010; --surface: #1f1f21; --surface-2: #242426; --fg: #f5f5f7; --fg-2: #a1a1a6;
+  --sep: rgba(235,235,245,0.11); --fill: rgba(118,118,128,0.26); --ember-soft: rgba(240,130,35,0.22);
+  --risk: #ff6a5e; --risk-soft: rgba(255,106,94,0.12); --pos: #4fc487; --pos-soft: rgba(79,196,135,0.12);
+  --shadow-sm: 0 0 0 0.5px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.4); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --page: #0f1010; --surface: #1f1f21; --surface-2: #242426; --fg: #f5f5f7; --fg-2: #a1a1a6;
+  --sep: rgba(235,235,245,0.11); --fill: rgba(118,118,128,0.26); --ember-soft: rgba(240,130,35,0.22);
+  --risk: #ff6a5e; --risk-soft: rgba(255,106,94,0.12); --pos: #4fc487; --pos-soft: rgba(79,196,135,0.12);
+  --shadow-sm: 0 0 0 0.5px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.4); color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--fg); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font: 600 12px/1.2 var(--font); color: var(--fg-2); }
+h1 { font: 700 clamp(30px, 5vw, 44px)/1.08 var(--display); letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+h2 { font: 700 24px/1.2 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lead { font-size: 17px; color: var(--fg-2); max-width: 66ch; }
+section { display: grid; gap: 14px; }
+.list { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.row { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 18px; border-bottom: 0.5px solid var(--sep); }
+.row:last-child { border-bottom: 0; }
+.id { font: 600 13px/1.6 var(--font); color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.row b { font-weight: 600; }
+.row p + p { margin-top: 4px; }
+.why { color: var(--fg-2); font-size: 14px; }
+.st { display: inline-block; font: 600 11.5px/1 var(--font); padding: 4px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.st.dec { background: var(--pos-soft); color: var(--pos); }
+.st.rec { background: var(--ember-soft); color: var(--fg); }
+.st.open { background: var(--fill); color: var(--fg); }
+.box { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 18px 20px; display: grid; gap: 10px; }
+.box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.bad { background: var(--risk-soft); border-radius: 12px; padding: 14px 18px; display: grid; gap: 6px; }
+.bad b { color: var(--risk); }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.how .box h3 { font: 600 15px/1.3 var(--font); margin: 0; }
+.how .box p { color: var(--fg-2); font-size: 14px; }
+@media (max-width: 760px) { .how { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Finioo · Requirements phase · Step 1 · Review · 21/10/2026</span>
+    <h1>What we have decided so far, in plain words</h1>
+    <p class="lead">This page condenses the 14 discovery reports and the product-understanding document. Read it once. Each line is <span class="st dec">Decided</span> by you, <span class="st rec">Recommended</span> and waiting for your yes or change, or <span class="st open">Open</span>. Reply in the chat with the numbers you want to change.</p>
+  </header>
+
+  <section>
+    <div class="box" style="border:1px solid var(--sep-strong)"><p><b>Updated 22/10/2026.</b> Since this page was first published, these decisions replaced parts of it:</p><ul><li><b>D2 revised:</b> SaaS (B2B and B2C) is the primary target, and the engine is generic for any business.</li><li><b>D9:</b> manual-first; the AI only changes inputs and switches.</li><li><b>D10:</b> chat-first, with a "Fill it in myself" option.</li><li><b>D11:</b> the V1 templates are SaaS, Blank, Supershop/retail and Services/agency. The hospital comes after V1.</li></ul><p>Rows below that these decisions replaced are marked.</p></div>
+  </section>
+  <section>
+    <h2>The product in one paragraph</h2>
+    <div class="box"><p><b>Finioo is an AI co-pilot for founders' business models.</b> A founder describes the business by typing, speaking, or through their own Claude. Finioo interviews them, researches the numbers they don't know (with sources), builds an accounting-correct model, and recommends what to do next, with the effect already calculated. Every change is instant and can be undone with one tap. The numbers come from a calculation engine, never from the AI's guesswork. The first users are SaaS founders, B2B and B2C (D2 revised). The engine is generic, so templates cover other businesses: in V1 a supershop/retail template and a services/agency template, and later hospitals, realtors and finance businesses.</p></div>
+  </section>
+
+  <section>
+    <h2>Decided by you</h2>
+    <div class="list">
+      <div class="row"><span class="id">D1</span><div><p><b>The name is Finioo.</b><span class="st dec">Decided</span></p></div></div>
+      <div class="row"><span class="id">D2</span><div><p><b>Primary target: SaaS business models, B2B and B2C.</b> The engine is generic for any business; templates are configurations.<span class="st dec">Decided, revised 21/10</span></p><p class="why">The hospital is one template, after V1. CA firms and CFOs come later.</p></div></div>
+      <div class="row"><span class="id">D3</span><div><p><b>Manual-first (D9).</b> Finioo works fully without AI. The AI is a helper that does whatever it is asked <i>within</i> changing input values and switching components or parameters on and off. It never writes formulas or creates structure (FD-33).<span class="st dec">Decided, refined 21/10</span></p><p class="why">The safety net is a one-tap Undo, a full change history, and the AI never changing anything it wasn't asked to.</p></div></div>
+      <div class="row"><span class="id">D4</span><div><p><b>The team is you and Claude.</b><span class="st dec">Decided</span></p></div></div>
+      <div class="row"><span class="id">D5</span><div><p><b>The first accuracy reviewers are BBA finance graduates.</b> They build the answer-key Excel models by hand. A CA joins later.<span class="st dec">Decided</span></p><p class="why">Until a CA reviews, nothing is labelled "bank-ready" and tax figures say "estimate".</p></div></div>
+      <div class="row"><span class="id">D7</span><div><p><b>Rebuild, don't patch, the current product.</b> Keep its ideas, research and UI patterns; freeze the old code.<span class="st dec">Decided</span></p></div></div>
+      <div class="row"><span class="id">B1–B10</span><div><p><b>Design:</b> a separate look from Medioo, the fox with glasses (Ember orange), 12 design principles, direction B Plus, and a 59-component design system.<span class="st dec">Decided</span></p></div></div>
+      <div class="row"><span class="id">NEW</span><div><p><b>Requirements are reference-first.</b> No financial rule is invented. Each one copies how market leaders and accepted standards do it, with the source cited.<span class="st dec">Decided today</span></p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Recommended, waiting for your yes</h2>
+    <div class="list">
+      <div class="row"><span class="id">D11</span><div><p><b>V1 templates: SaaS (B2B and B2C), Blank, Supershop/retail, Services/agency.</b><span class="st dec">Decided 21/10</span></p><p class="why">This replaces R9. Hospital, realtor and finance templates come after V1.</p></div></div>
+      <div class="row"><span class="id">R10</span><div><p><b>Hospital depth:</b> a full feasibility model. <i>Superseded by D11: the hospital comes after V1.</i><span class="st open">After V1</span></p><p class="why">It includes phases, bed categories, land and construction, equipment, a BDT bank loan with a grace period, interest during construction, DSCR, equity calls by quarter, and returns (IRR, payback). Foreign-currency loans and bank-specific formats come later.</p></div></div>
+      <div class="row"><span class="id">R11</span><div><p><b>Language:</b> an English interface in V1. Lakh/crore and Bangla digits work everywhere, and chat and voice understand Bangla and Banglish. A full Bangla interface comes after V1.<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">R12</span><div><p><b>Actuals in V1:</b> upload a summary of real results (a file, or a Stripe CSV), with the AI mapping it, then plan vs actual.<span class="st rec">Confirm</span></p><p class="why">QuickBooks, Xero and Tally connections come after V1.</p></div></div>
+      <div class="row"><span class="id">R6</span><div><p><b>Fundraising maths in V1:</b> SAFEs, priced rounds, option pool, dilution.<span class="st rec">Confirm</span></p><p class="why">Convertible notes and the full exit waterfall come later.</p></div></div>
+      <div class="row"><span class="id">R4</span><div><p><b>Your own Claude gets the same powers as the in-app chat</b> through MCP, plus a normal API: values, switches, scenarios and explain only (D9, FD-33, FD-37).<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">R5</span><div><p><b>The bank pack ships in V1 with a watermark:</b> "Draft for review by your CA/banker".<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">R16</span><div><p><b>The main recommendation screen is a "VC review" or "credit-officer review":</b> the questions investors or banks will ask, answered from your model, plus your weakest assumptions and their fixes.<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">R15</span><div><p><b>The free plan has the same features, with a monthly limit and watermarked PDFs.</b> The paid Founder plan (about $39 a month, or ৳1,500 in Bangladesh) unlocks exports, the share log and the VC review.<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">R14</span><div><p><b>Paid "done with you" pilots before the beta:</b> about $299 / ৳25K for a SaaS investor model, and ৳1–3 lakh for a hospital feasibility model. Invoiced by hand.<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">E1–E2</span><div><p><b>Technology:</b> one Next.js + TypeScript app, Supabase database and logins, hosted on Vercel in Singapore.<span class="st rec">Confirm</span></p></div></div>
+      <div class="row"><span class="id">R7</span><div><p><b>Timeline:</b> build starts Mon 2 Nov 2026.<span class="st rec">Confirm</span></p><p class="why">Milestones:</p><ul><li>Your Claude drives Finioo by 27 Nov.</li><li>Outside founders by 11 Dec.</li><li>Hospital by 22 Jan.</li><li>Closed beta in March–April 2027.</li><li>Public V1 targeted for 2 Aug 2027.</li></ul><p class="why">This deeper requirements phase will move the start, so the dates will be re-baselined when it is done.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Still open (business, not product)</h2>
+    <div class="list">
+      <div class="row"><span class="id">4a</span><div><p><b>How much of your week goes to Finioo?</b> Every date assumes nearly full time. At 60%, the dates stretch about 1.6×.<span class="st open">Open</span></p></div></div>
+      <div class="row"><span class="id">6a</span><div><p><b>Legal entity and VAT</b> for selling Finioo. Needed before billing, around May 2027.<span class="st open">Open</span></p></div></div>
+      <div class="row"><span class="id">6b</span><div><p><b>Budget:</b> about $8–10K for everything except salaries until public V1. That covers hosting, AI, voice, the domain, a CA review and insurance.<span class="st open">Open</span></p></div></div>
+      <div class="row"><span class="id">6c</span><div><p><b>How customers pay:</b> a card processor for global users, and bKash/SSLCommerz for Bangladesh. Pick by about week 30.<span class="st open">Open</span></p></div></div>
+      <div class="row"><span class="id">6d</span><div><p><b>Who owns Finioo:</b> Celloscope, BetterHealth or a new company. Decide before the first paid invoice.<span class="st open">Open</span></p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why the requirements must be careful: what the old product got wrong</h2>
+    <div class="bad">
+      <p><b>The accuracy audit scored the current calculator 2.5/10.</b></p>
+      <p>The issues:</p>
+      <ul>
+        <li>The balance sheet only "balanced" because a plug forced it to.</li>
+        <li>The cash flow added money that did not exist.</li>
+        <li>There was no tax, VAT, debt or working capital.</li>
+        <li>The USD switch multiplied costs 6–28×.</li>
+        <li>Doctor payouts were subtracted twice.</li>
+        <li>Rule of 40, ARR and NRR were calculated wrongly.</li>
+        <li>The market-size slides were 10× too high.</li>
+      </ul>
+      <p>The requirements spec must name the correct rule for each of these, with a source.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What happens next: requirements, reference-first</h2>
+    <div class="how">
+      <div class="box"><h3>1 · Gather the references</h3><p>For each module, research how the market leaders and standards do it: cfo.ai/Runway, Causal, LivePlan, ProjectionHub, Forecastr, Fathom, Carta/Pulley, the YC SAFE documents, IFRS for SMEs, and Bangladesh bank appraisal formats. Compare 3–5 of them side by side.</p></div>
+      <div class="box"><h3>2 · Adopt the consensus</h3><p>Write Finioo's rule as the common approach, with the source next to it. Where the references disagree, you get the options and my recommendation. Anything with no reference is marked UNVERIFIED.</p></div>
+      <div class="box"><h3>3 · You approve, one module at a time</h3><p>Each module has user stories, exact rules and formulas, edge cases, acceptance criteria and the old-product defects it fixes. After approval, the screens are drawn from it.</p></div>
+    </div>
+    <div class="box">
+      <p><b>The modules, in order:</b></p>
+      <ol>
+        <li>Engine and accounting.</li>
+        <li>SaaS template (B2B and B2C).</li>
+        <li>Supershop/retail template.</li>
+        <li>Services/agency template, plus Blank.</li>
+        <li>Metrics and statements.</li>
+        <li>Interview and AI co-pilot.</li>
+        <li>Recommendations and the VC / credit-officer review.</li>
+        <li>Scenarios, sensitivity and goal seek.</li>
+        <li>Funding: runway, raise, cap table, SAFE, debt, DSCR, IRR.</li>
+        <li>Actuals and plan vs actual.</li>
+        <li>Outputs and sharing.</li>
+        <li>History and undo.</li>
+        <li>MCP and API.</li>
+        <li>Accounts, settings and billing.</li>
+      </ol>
+    </div>
+  </section>
+</div>

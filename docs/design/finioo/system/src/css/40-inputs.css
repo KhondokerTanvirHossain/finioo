@@ -1,0 +1,509 @@
+/* Finioo components · 40 · Inputs & forms (groups: Inputs, Forms).
+   FormField, NumberField, CurrencyField, PercentField, Slider, RangeSlider, AssumptionCard, Select, Combobox,
+   Switch, Checkbox, RadioGroup, MonthPicker (+ DatePicker variant), FileDrop, VoiceField, TextArea, GridEditor.
+   Tokens only; both themes come from tokens.css. States live in ARIA and data-* attributes, variants in --modifiers.
+   Composes the Actions group (.fn-button, .fn-iconbutton, .fn-segmented, .fn-tag, .fn-delta, .fn-keyhint-cap)
+   and the AI group (.fn-glasses). Figures roll with the base .fn-roll / .fn-word (src/js/roll.js); text is read
+   with src/js/parse-number.js (fnParse). */
+
+/* =====================================================================
+   Shared field box: NumberField, CurrencyField, PercentField, Select, Combobox, VoiceField, TextArea, MonthPicker.
+   32px tall (≥ 28px desktop target), radius-7, a quiet fill with a line-control ring (3:1). The focus ring wraps the box.
+   ===================================================================== */
+:is(.fn-numberfield, .fn-select-button, .fn-combobox-box, .fn-voicefield, .fn-textarea, .fn-monthpicker-button, .fn-monthpicker-field) {
+  position: relative; display: flex; align-items: center; gap: var(--space-6); min-width: 0; height: 32px; margin: 0;
+  padding: 0 var(--space-10); border: 0; border-radius: var(--radius-7);
+  background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--line-control); color: var(--fg);
+  font: 400 13.5px/1.2 var(--font-sans); text-align: left; vertical-align: middle;
+  transition: background-color var(--duration-fade), box-shadow var(--duration-fade);
+}
+:is(.fn-numberfield, .fn-select-button, .fn-combobox-box, .fn-voicefield, .fn-textarea, .fn-monthpicker-button, .fn-monthpicker-field):hover { background: var(--fill); }
+:is(.fn-numberfield, .fn-combobox-box, .fn-voicefield, .fn-textarea, .fn-monthpicker-field):focus-within,
+:is(.fn-numberfield, .fn-select-button, .fn-combobox-box, .fn-voicefield, .fn-textarea, .fn-monthpicker-button, .fn-monthpicker-field)[data-focused="true"] { outline: 2px solid var(--focus); outline-offset: 2px; background: var(--fill-2); }
+:is(.fn-numberfield, .fn-combobox-box, .fn-voicefield, .fn-textarea, .fn-monthpicker-field):has([aria-invalid="true"]),
+:is(.fn-select-button, .fn-monthpicker-button)[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--risk); }
+:is(.fn-numberfield, .fn-combobox-box, .fn-voicefield, .fn-textarea, .fn-monthpicker-field):has(:disabled),
+:is(.fn-select-button, .fn-monthpicker-button):is(:disabled, [aria-disabled="true"]) { background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--sep); color: var(--fg-3); cursor: default; }
+/* The text input inside a box: no chrome of its own. */
+:is(.fn-numberfield-input, .fn-combobox-input, .fn-voicefield-input, .fn-monthpicker-input, .fn-textarea-input) {
+  flex: 1 1 auto; min-width: 0; height: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent;
+  color: inherit; font: inherit; letter-spacing: inherit; outline: none; -webkit-appearance: none; appearance: none;
+}
+:is(.fn-numberfield-input, .fn-combobox-input, .fn-voicefield-input, .fn-monthpicker-input, .fn-textarea-input):focus-visible { outline: none; }
+:is(.fn-numberfield-input, .fn-combobox-input, .fn-voicefield-input, .fn-monthpicker-input, .fn-textarea-input)::placeholder { color: var(--fg-3); opacity: 1; }
+:is(.fn-numberfield-input, .fn-voicefield-input, .fn-monthpicker-input)::placeholder { font-family: var(--font-sans); font-stretch: 100%; font-size: 13.5px; }
+:is(.fn-numberfield-input, .fn-combobox-input, .fn-voicefield-input, .fn-monthpicker-input, .fn-textarea-input):disabled { color: var(--fg-3); -webkit-text-fill-color: var(--fg-3); cursor: default; }
+
+/* =====================================================================
+   FormField · label, control, help, error and source line
+   ===================================================================== */
+.fn-formfield { display: grid; gap: var(--space-6); min-width: 0; align-content: start; }
+.fn-formfield-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); min-width: 0; }
+.fn-formfield-label { font: 500 13px/1.3 var(--font-sans); color: var(--fg); }
+.fn-formfield-label:lang(bn) { font-size: 13.5px; line-height: 1.5; }
+.fn-formfield-aside { font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); white-space: nowrap; }
+.fn-formfield-help { margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-formfield-help b { font-weight: 600; color: var(--fg); }
+:is(.fn-formfield-error, .fn-formfield-warning) { display: flex; align-items: flex-start; gap: 5px; margin: 0; font: 500 12px/1.45 var(--font-sans); }
+:is(.fn-formfield-error, .fn-formfield-warning) .fn-ic { width: 14px; height: 14px; margin-top: 1px; }
+.fn-formfield-error { color: var(--risk); }
+.fn-formfield-warning { color: var(--caution); }
+.fn-formfield-source { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-formfield[data-disabled="true"] .fn-formfield-label { color: var(--fg-3); }
+/* Inline: label in a left column (settings, dense forms). */
+.fn-formfield--inline { grid-template-columns: minmax(120px, 168px) minmax(0, 1fr); column-gap: var(--space-16); row-gap: var(--space-4); }
+.fn-formfield--inline > .fn-formfield-head { grid-row: span 3; align-self: start; padding-top: 7px; }
+.fn-formfield--inline > :not(.fn-formfield-head) { grid-column: 2; }
+
+/* =====================================================================
+   NumberField · figures in the fig face, a unit, an optional stepper and a read-back line
+   ===================================================================== */
+.fn-numberfield { gap: var(--space-4); font: 500 14.5px/1.2 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+.fn-numberfield-input { font-variant-numeric: tabular-nums lining-nums; }
+.fn-numberfield--end .fn-numberfield-input { text-align: right; }
+.fn-numberfield-prefix { flex: none; margin-right: -2px; font-family: var(--font-bn); font-stretch: 100%; font-weight: 500; color: var(--fig); }
+.fn-numberfield-unit { flex: none; font: 500 12.5px/1 var(--font-sans); font-stretch: 100%; color: var(--fg-2); white-space: nowrap; }
+.fn-numberfield-steps { display: flex; flex: none; align-self: stretch; margin-right: calc(-1 * var(--space-10)); margin-left: var(--space-2); }
+.fn-numberfield-step {
+  display: grid; place-items: center; width: 28px; height: 100%; padding: 0; margin: 0; border: 0; background: transparent; color: var(--fg-2);
+  box-shadow: inset 0.5px 0 0 var(--sep-strong); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fade), color var(--duration-fade);
+}
+.fn-numberfield-step:last-child { border-radius: 0 var(--radius-7) var(--radius-7) 0; }
+.fn-numberfield-step:hover { background: var(--fill-press); color: var(--fg); }
+.fn-numberfield-step:active .fn-ic { transform: scale(0.86); }
+.fn-numberfield-step .fn-ic { width: 14px; height: 14px; transition: transform var(--duration-press) ease-out; }
+.fn-numberfield-step:disabled { color: var(--fg-3); background: transparent; cursor: default; }
+.fn-numberfield-step:disabled .fn-ic { transform: none; }
+.fn-numberfield:has(:disabled) { color: var(--fg-3); }
+.fn-numberfield:has(.fn-numberfield-input:disabled) :is(.fn-numberfield-prefix, .fn-numberfield-unit) { color: var(--fg-3); }
+/* Read-back: what the typed text means, live ("Reads as ৳38,50,000 · ৳38.5 L"). */
+.fn-numberfield-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-6); min-height: 1.45em; margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-numberfield-readout b { font: 600 13px/1.3 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+.fn-numberfield-readout b:lang(bn) { font-family: var(--font-bn); font-stretch: 100%; }
+/* Sizes and scripts */
+.fn-numberfield--lg { height: 38px; font-size: 19px; letter-spacing: -0.01em; }
+.fn-numberfield--lg .fn-numberfield-unit { font-size: 13px; }
+.fn-numberfield:lang(bn) { font-family: var(--font-bn); font-stretch: 100%; font-size: 15px; }
+
+/* =====================================================================
+   CurrencyField · NumberField + ৳/$ symbol + the short form at the end (38.5 L, $400K)
+   Markup: .fn-numberfield.fn-currencyfield
+   ===================================================================== */
+.fn-currencyfield .fn-numberfield-input { min-width: 6ch; }
+.fn-currencyfield-symbol { flex: none; margin-right: -2px; font-family: var(--font-bn); font-stretch: 100%; font-weight: 500; color: var(--fig); }
+.fn-currencyfield-symbol[data-cur="USD"] { font-family: var(--font-fig); font-stretch: 86%; }
+.fn-currencyfield-short { flex: none; font: 500 12.5px/1 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; color: var(--fg-2); white-space: nowrap; }
+.fn-currencyfield-short:empty { display: none; }
+
+/* =====================================================================
+   PercentField · NumberField + a per-month | per-year basis (SegmentedControl) + the equivalent rate
+   ===================================================================== */
+.fn-percentfield { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0; }
+.fn-percentfield > .fn-numberfield { flex: 1 1 112px; max-width: 168px; }
+.fn-percentfield-equiv { flex-basis: 100%; margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-percentfield-equiv b { font: 600 13px/1.3 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+
+/* =====================================================================
+   Slider and RangeSlider · a 28px rail, 4px track, ringed thumbs that spring, a base tick, an optional band
+   Positions are percentages set by script: --fn-slider-at / -base / -lo / -hi, --fn-rangeslider-lo / -hi / -base.
+   ===================================================================== */
+:is(.fn-slider, .fn-rangeslider) { position: relative; display: block; min-width: 140px; -webkit-user-select: none; user-select: none; }
+:is(.fn-slider-head, .fn-rangeslider-head) { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); margin-bottom: var(--space-2); font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+:is(.fn-slider-value, .fn-rangeslider-value) { font: 600 14.5px/1.2 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); white-space: nowrap; }
+:is(.fn-slider-rail, .fn-rangeslider-rail) { position: relative; height: 28px; margin: 0 9px; cursor: pointer; touch-action: none; }
+:is(.fn-slider-track, .fn-rangeslider-track) { position: absolute; top: 12px; left: -9px; right: -9px; height: 4px; border-radius: var(--radius-2); background: var(--fill-press); }
+.fn-slider-fill { position: absolute; top: 12px; left: -9px; width: calc(var(--fn-slider-at, 0%) + 9px); height: 4px; border-radius: var(--radius-2); background: var(--fg); transition: width var(--duration-spring) var(--spring); }
+.fn-rangeslider-fill { position: absolute; top: 12px; left: var(--fn-rangeslider-lo, 0%); width: calc(var(--fn-rangeslider-hi, 100%) - var(--fn-rangeslider-lo, 0%)); height: 4px; border-radius: var(--radius-2); background: var(--fg); transition: left var(--duration-spring) var(--spring), width var(--duration-spring) var(--spring); }
+/* Benchmark band: a soft capsule behind the track. Always labelled in words (.fn-slider-note or the card's line). */
+.fn-slider-band { position: absolute; top: 7px; left: var(--fn-slider-lo, 0%); width: calc(var(--fn-slider-hi, 0%) - var(--fn-slider-lo, 0%)); height: 14px; margin-left: -7px; padding-right: 14px; box-sizing: content-box; border-radius: var(--radius-pill); background: var(--fill); }
+/* Base tick: the committed value (or the scenario's base) the founder can return to. */
+:is(.fn-slider-tick, .fn-rangeslider-tick) { position: absolute; top: 5px; left: var(--fn-slider-base, var(--fn-rangeslider-base, 50%)); width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: var(--fg-2); box-shadow: 0 0 0 1.5px var(--surface); pointer-events: none; }
+:is(.fn-slider-thumb, .fn-rangeslider-thumb) {
+  position: absolute; z-index: 1; top: 5px; width: 18px; height: 18px; margin-left: -9px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 0 0 4px var(--fg), var(--shadow-sm); cursor: grab; touch-action: none;
+  transition: left var(--duration-spring) var(--spring), transform var(--duration-press) ease-out;
+}
+:is(.fn-slider-thumb, .fn-rangeslider-thumb)::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
+.fn-slider-thumb { left: var(--fn-slider-at, 0%); }
+.fn-rangeslider-thumb[data-thumb="lo"] { left: var(--fn-rangeslider-lo, 0%); }
+.fn-rangeslider-thumb[data-thumb="hi"] { left: var(--fn-rangeslider-hi, 100%); }
+:is(.fn-slider-thumb, .fn-rangeslider-thumb):hover { transform: scale(1.08); }
+:is(.fn-slider, .fn-rangeslider)[data-dragging] :is(.fn-slider-thumb, .fn-rangeslider-thumb, .fn-slider-fill, .fn-rangeslider-fill) { transition: none; }
+:is(.fn-slider, .fn-rangeslider)[data-dragging] :is(.fn-slider-thumb, .fn-rangeslider-thumb)[data-active] { transform: scale(1.14); cursor: grabbing; }
+/* Scale labels under the rail: ends, the base, the band. */
+:is(.fn-slider-scale, .fn-rangeslider-scale) { position: relative; height: 16px; margin: 0 9px; font: 500 11px/16px var(--font-sans); font-variant-numeric: tabular-nums lining-nums; color: var(--fg-3); }
+:is(.fn-slider-scale, .fn-rangeslider-scale) > span { position: absolute; top: 0; white-space: nowrap; transform: translateX(-50%); }
+:is(.fn-slider-scale, .fn-rangeslider-scale) > span:first-child { left: -9px; transform: none; }
+:is(.fn-slider-scale, .fn-rangeslider-scale) > span:last-child { right: -9px; transform: none; }
+:is(.fn-slider-scale, .fn-rangeslider-scale) > [data-at] { left: var(--fn-slider-base, var(--fn-rangeslider-base, 50%)); color: var(--fg-2); }
+.fn-slider-note { margin: var(--space-2) 0 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+/* Disabled */
+:is(.fn-slider, .fn-rangeslider)[aria-disabled="true"] :is(.fn-slider-rail, .fn-rangeslider-rail) { cursor: default; }
+:is(.fn-slider, .fn-rangeslider)[aria-disabled="true"] :is(.fn-slider-fill, .fn-rangeslider-fill) { background: var(--fg-3); }
+:is(.fn-slider, .fn-rangeslider)[aria-disabled="true"] :is(.fn-slider-thumb, .fn-rangeslider-thumb) { box-shadow: inset 0 0 0 4px var(--fg-3); cursor: default; transform: none; }
+:is(.fn-slider, .fn-rangeslider)[aria-disabled="true"] :is(.fn-slider-value, .fn-rangeslider-value) { color: var(--fg-3); }
+/* RangeSlider legend: Low · Base · High */
+.fn-rangeslider-legend { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-14); margin-top: var(--space-4); font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-rangeslider-legend b { font: 600 13px/1.3 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); margin-left: var(--space-4); }
+
+/* =====================================================================
+   AssumptionCard · the PoC's key input card: NumberField + Slider in sync, benchmark band,
+   AI-proposed marker with source and date, live impact that rolls, certainty tag
+   ===================================================================== */
+.fn-assumptioncard { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-10); min-width: 0; padding: var(--space-14) var(--space-16) var(--space-14); background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); transition: box-shadow 0.25s ease; }
+.fn-assumptioncard:hover, .fn-assumptioncard:focus-within { box-shadow: var(--shadow-md); }
+.fn-assumptioncard-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); min-width: 0; }
+.fn-assumptioncard-label { margin: 0; font: 600 14px/1.3 var(--font-sans); color: var(--fg); }
+.fn-assumptioncard-help { margin: calc(-1 * var(--space-6)) 0 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-assumptioncard-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-8) var(--space-16); }
+.fn-assumptioncard-body > .fn-numberfield { flex: 0 0 132px; }
+.fn-assumptioncard-body > .fn-slider { flex: 1 1 160px; padding-top: 3px; }
+/* The AI-proposed marker sits above the track at the proposed value: the glasses glyph on a short stem. */
+.fn-assumptioncard-ai { position: absolute; top: -9px; left: var(--fn-assumptioncard-ai, 50%); width: 17px; margin-left: -8.5px; height: 14px; pointer-events: none; color: var(--fg); }
+.fn-assumptioncard-ai .fn-tag-glyph { display: block; }
+.fn-assumptioncard-ai::after { content: ""; position: absolute; top: 10px; left: 8px; width: 1px; height: 4px; background: var(--fg-2); }
+.fn-assumptioncard .fn-slider-rail { margin-top: 8px; }
+.fn-assumptioncard-bench { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-6); margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-assumptioncard-bench b { font-weight: 600; color: var(--fg); }
+.fn-assumptioncard-status { font-weight: 600; color: var(--fg-2); }
+.fn-assumptioncard-status[data-tone="caution"] { color: var(--caution); }
+.fn-assumptioncard-status[data-tone="pos"] { color: var(--pos); }
+.fn-assumptioncard-source { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6) var(--space-10); margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-assumptioncard-source-text { display: inline-flex; align-items: center; gap: var(--space-6); min-width: 0; }
+.fn-assumptioncard-source-text .fn-tag-glyph { color: var(--fg); }
+.fn-assumptioncard-source-text b { font-weight: 600; color: var(--fg); }
+/* Live impact: "Runway 8.4 → 9.1 mo  ▲ 0.7". The new figure rolls (fn-roll). */
+.fn-assumptioncard-impact { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4) var(--space-10); padding: 8px 11px; border-radius: var(--radius-10); background: var(--fill-2); font: 400 13px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-assumptioncard-impact-value { --fn-roll-h: 1.25em; font: 600 15px/1.25 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); white-space: nowrap; }
+.fn-assumptioncard-impact-arrow { font-family: var(--font-sans); font-weight: 400; color: var(--fg-2); margin: 0 0.2em; }
+.fn-assumptioncard-impact-unit { font: 500 12.5px/1 var(--font-sans); color: var(--fg-2); margin-left: 0.2em; }
+.fn-assumptioncard-impact-left { display: inline-flex; align-items: baseline; gap: var(--space-8); }
+.fn-assumptioncard [hidden] { display: none !important; }
+/* Disabled (locked by a scenario) */
+.fn-assumptioncard[aria-disabled="true"] { box-shadow: var(--shadow-sm); }
+.fn-assumptioncard[aria-disabled="true"] .fn-assumptioncard-label { color: var(--fg-2); }
+
+/* =====================================================================
+   Select · a popup button and an Apple-style menu on pop material
+   ===================================================================== */
+.fn-select { position: relative; display: inline-block; min-width: 0; vertical-align: middle; }
+.fn-select-button { width: 100%; padding-right: var(--space-8); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fn-select-button:active:not(:disabled):not([aria-disabled="true"]) { background: var(--fill-press); }
+.fn-select-value { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-select-value[data-placeholder] { color: var(--fg-3); }
+.fn-select-button .fn-ic, .fn-combobox-toggle .fn-ic { width: 14px; height: 14px; color: var(--fg-2); }
+/* Menu (shared with Combobox) */
+:is(.fn-select-menu, .fn-combobox-menu) {
+  --g: var(--pop); --gs: var(--pop-solid); --gb: 24px;
+  position: absolute; z-index: 50; top: calc(100% + var(--space-4)); left: 0; min-width: 100%; max-width: min(360px, 92vw); max-height: 288px;
+  margin: 0; padding: 5px; overflow-y: auto; overscroll-behavior: contain; list-style: none; border-radius: var(--radius-10); box-shadow: var(--shadow-lg); color: var(--fg);
+  opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transform-origin: 24px 0;
+  transition: opacity 0.12s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+:is(.fn-select, .fn-combobox)[data-open] :is(.fn-select-menu, .fn-combobox-menu) { opacity: 1; visibility: visible; transform: none; transition: opacity 0.14s ease, transform 0.45s var(--spring), visibility 0s; }
+:is(.fn-select-menu, .fn-combobox-menu)[data-up] { top: auto; bottom: calc(100% + var(--space-4)); transform-origin: 24px 100%; }
+:is(.fn-select-group, .fn-combobox-group) { padding: var(--space-6) var(--space-8) var(--space-4) 28px; font: 600 11.5px/1.2 var(--font-sans); color: var(--fg-3); }
+:is(.fn-select-option, .fn-combobox-option, .fn-combobox-create) {
+  display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: var(--space-6);
+  min-height: 28px; padding: var(--space-4) var(--space-10) var(--space-4) var(--space-6); border-radius: var(--radius-6);
+  font: 400 13.5px/1.3 var(--font-sans); color: var(--fg); cursor: default; scroll-margin: 5px;
+}
+:is(.fn-select-option, .fn-combobox-option, .fn-combobox-create)[data-active] { background: var(--fill-press); }
+:is(.fn-select-option, .fn-combobox-option)[aria-disabled="true"] { color: var(--fg-3); }
+:is(.fn-select-check, .fn-combobox-check) { width: 14px; height: 14px; opacity: 0; color: var(--fg); stroke-width: 2.2; }
+:is(.fn-select-option, .fn-combobox-option)[aria-selected="true"] :is(.fn-select-check, .fn-combobox-check) { opacity: 1; }
+:is(.fn-select-option-text, .fn-combobox-option-text) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.fn-select-option-meta, .fn-combobox-option-meta) { font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); white-space: nowrap; }
+:is(.fn-select-sep, .fn-combobox-sep) { height: 0.5px; margin: 5px var(--space-8); background: var(--sep-strong); }
+:is(.fn-select-option, .fn-combobox-option):lang(bn) { font-family: var(--font-bn); font-size: 14.5px; }
+
+/* =====================================================================
+   Combobox · type to filter a long list, or create a new entry
+   ===================================================================== */
+.fn-combobox { position: relative; display: inline-block; min-width: 0; vertical-align: middle; }
+.fn-combobox-box { width: 100%; padding-right: var(--space-2); cursor: text; }
+.fn-combobox-box > .fn-ic { width: 14px; height: 14px; color: var(--fg-2); }
+.fn-combobox-toggle { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; margin: 0; border: 0; border-radius: var(--radius-6); background: transparent; color: var(--fg-2); cursor: pointer; }
+.fn-combobox-toggle:hover { background: var(--fill); color: var(--fg); }
+.fn-combobox-match { background: transparent; color: inherit; font-weight: 700; }
+.fn-combobox-create { color: var(--fg); }
+.fn-combobox-create .fn-ic { width: 14px; height: 14px; color: var(--fg-2); }
+.fn-combobox-create b { font-weight: 600; }
+.fn-combobox-empty { padding: var(--space-8) var(--space-10) var(--space-8) 28px; font: 400 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+
+/* =====================================================================
+   Switch · Apple style; the thumb springs. Markup: label.fn-switch > input[role=switch] + track + text
+   ===================================================================== */
+.fn-switch { position: relative; display: flex; align-items: flex-start; gap: var(--space-12); min-height: 28px; padding: 3px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(.fn-switch-input, .fn-checkbox-input, .fn-radiogroup-input) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; pointer-events: none; }
+.fn-switch-track { position: relative; flex: none; width: 38px; height: 22px; border-radius: var(--radius-pill); background: var(--fill-press); transition: background-color 0.25s ease; }
+.fn-switch-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: var(--radius-pill); background: var(--seg-thumb); box-shadow: var(--shadow-thumb); transition: transform var(--duration-spring) var(--spring), width 0.25s var(--spring); }
+.fn-switch-input:checked + .fn-switch-track { background: var(--fg); }
+.fn-switch-input:checked + .fn-switch-track .fn-switch-thumb { transform: translateX(16px); }
+.fn-switch:active .fn-switch-thumb { width: 22px; }
+.fn-switch:active .fn-switch-input:checked + .fn-switch-track .fn-switch-thumb { transform: translateX(12px); }
+.fn-switch-input:focus-visible + .fn-switch-track { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fn-switch-text { display: grid; gap: 1px; min-width: 0; padding-top: 1px; }
+.fn-switch-title { font: 500 13.5px/1.35 var(--font-sans); color: var(--fg); }
+.fn-switch-sub { font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-switch-sub b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums lining-nums; }
+/* Trailing: text first, switch at the end (settings rows). */
+.fn-switch--end { flex-direction: row-reverse; justify-content: space-between; }
+.fn-switch--sm .fn-switch-track { width: 32px; height: 18px; }
+.fn-switch--sm .fn-switch-thumb { width: 14px; height: 14px; }
+.fn-switch--sm .fn-switch-input:checked + .fn-switch-track .fn-switch-thumb { transform: translateX(14px); }
+.fn-switch--sm:active .fn-switch-thumb { width: 17px; }
+.fn-switch--sm:active .fn-switch-input:checked + .fn-switch-track .fn-switch-thumb { transform: translateX(11px); }
+.fn-switch--sm { min-height: 28px; padding-top: 5px; }
+/* Disabled */
+.fn-switch:has(.fn-switch-input:disabled) { cursor: default; }
+.fn-switch-input:disabled + .fn-switch-track { background: var(--fill-2); }
+.fn-switch-input:disabled:checked + .fn-switch-track { background: var(--fg-3); }
+.fn-switch-input:disabled + .fn-switch-track .fn-switch-thumb { box-shadow: none; }
+.fn-switch:has(.fn-switch-input:disabled) :is(.fn-switch-title, .fn-switch-sub) { color: var(--fg-3); }
+.fn-switch:has(.fn-switch-input:disabled):active .fn-switch-thumb { width: 18px; }
+
+/* =====================================================================
+   Checkbox · 18px box, ink when checked (from the B10 comparison panel), indeterminate dash, card variant
+   ===================================================================== */
+.fn-checkbox { position: relative; display: flex; align-items: flex-start; gap: var(--space-10); min-height: 28px; padding: 5px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(.fn-checkbox-box, .fn-radiogroup-dot) { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 0.5px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg-3); transition: background-color 0.2s, box-shadow 0.25s var(--spring); }
+.fn-checkbox-box { border-radius: 5px; }
+.fn-checkbox-mark { width: 12px; height: 12px; fill: none; stroke: var(--page); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.4s var(--spring); }
+.fn-checkbox-dash { display: none; width: 9px; height: 2px; border-radius: 1px; background: var(--page); }
+.fn-checkbox-input:checked + .fn-checkbox-box, .fn-checkbox-input:indeterminate + .fn-checkbox-box { background: var(--fg); box-shadow: none; }
+.fn-checkbox-input:checked + .fn-checkbox-box .fn-checkbox-mark { opacity: 1; transform: none; }
+.fn-checkbox-input:indeterminate + .fn-checkbox-box .fn-checkbox-mark { display: none; }
+.fn-checkbox-input:indeterminate + .fn-checkbox-box .fn-checkbox-dash { display: block; }
+.fn-checkbox-input:focus-visible + .fn-checkbox-box { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fn-checkbox-input[aria-invalid="true"]:not(:checked) + .fn-checkbox-box { box-shadow: inset 0 0 0 1.5px var(--risk); }
+:is(.fn-checkbox-text, .fn-radiogroup-text) { display: grid; gap: 1px; min-width: 0; }
+:is(.fn-checkbox-title, .fn-radiogroup-title) { font: 500 13.5px/1.35 var(--font-sans); color: var(--fg); }
+:is(.fn-checkbox-sub, .fn-radiogroup-sub) { font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+:is(.fn-checkbox-title, .fn-radiogroup-title):lang(bn) { font-size: 14.5px; line-height: 1.5; }
+/* Card: the tile from the B10 comparison panel. */
+:is(.fn-checkbox--card, .fn-radiogroup--cards .fn-radiogroup-option) { padding: var(--space-10) var(--space-12); border-radius: var(--radius-10); background: var(--fill-2); transition: background-color 0.15s, box-shadow 0.2s; }
+:is(.fn-checkbox--card, .fn-radiogroup--cards .fn-radiogroup-option):hover { background: var(--fill); }
+/* Disabled */
+:is(.fn-checkbox, .fn-radiogroup-option):has(:disabled) { cursor: default; }
+:is(.fn-checkbox-input, .fn-radiogroup-input):disabled + :is(.fn-checkbox-box, .fn-radiogroup-dot) { background: var(--fill-2); box-shadow: inset 0 0 0 1.5px var(--sep-strong); }
+.fn-checkbox-input:disabled:is(:checked, :indeterminate) + .fn-checkbox-box { background: var(--fg-3); box-shadow: none; }
+:is(.fn-checkbox, .fn-radiogroup-option):has(:disabled) :is(.fn-checkbox-title, .fn-checkbox-sub, .fn-radiogroup-title, .fn-radiogroup-sub) { color: var(--fg-3); }
+
+/* =====================================================================
+   RadioGroup · fieldset of options; ringed dot like the slider thumb; row and card layouts
+   ===================================================================== */
+.fn-radiogroup { display: grid; gap: 0; min-width: 0; margin: 0; padding: 0; border: 0; }
+.fn-radiogroup-legend { float: left; width: 100%; margin: 0 0 var(--space-4); padding: 0; font: 500 13px/1.3 var(--font-sans); color: var(--fg); }
+.fn-radiogroup-legend + * { clear: both; }
+.fn-radiogroup-legend.fn-sr { float: none; width: 1px; margin: 0; }
+.fn-radiogroup-option { position: relative; display: flex; align-items: flex-start; gap: var(--space-10); min-height: 28px; padding: 5px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fn-radiogroup-dot { border-radius: 50%; }
+.fn-radiogroup-input:checked + .fn-radiogroup-dot { box-shadow: inset 0 0 0 5px var(--fg); }
+.fn-radiogroup-input:focus-visible + .fn-radiogroup-dot { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fn-radiogroup-input[aria-invalid="true"]:not(:checked) + .fn-radiogroup-dot { box-shadow: inset 0 0 0 1.5px var(--risk); }
+.fn-radiogroup-input:disabled:checked + .fn-radiogroup-dot { box-shadow: inset 0 0 0 5px var(--fg-3); }
+.fn-radiogroup-options { display: grid; gap: 0; min-width: 0; }
+.fn-radiogroup--row .fn-radiogroup-options { display: flex; flex-wrap: wrap; gap: 0 var(--space-18); }
+.fn-radiogroup--cards .fn-radiogroup-options { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-8); }
+.fn-radiogroup--cards .fn-radiogroup-option:has(:checked) { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--fg), var(--shadow-sm); }
+.fn-radiogroup-error { display: flex; gap: 5px; margin: var(--space-4) 0 0; font: 500 12px/1.45 var(--font-sans); color: var(--risk); }
+.fn-radiogroup-error .fn-ic { width: 14px; height: 14px; margin-top: 1px; }
+
+/* =====================================================================
+   MonthPicker · month grid, year stepper, Jul–Jun fiscal-year rule, Bangla months.
+   DatePicker is the --date variant: DD/MM/YYYY field + day grid (week from Sunday, Fri–Sat weekend).
+   ===================================================================== */
+.fn-monthpicker { position: relative; display: inline-block; min-width: 0; vertical-align: middle; }
+.fn-monthpicker-button { min-width: 188px; width: 100%; padding-right: var(--space-8); cursor: pointer; font-variant-numeric: tabular-nums lining-nums; -webkit-tap-highlight-color: transparent; }
+.fn-monthpicker-button > .fn-ic, .fn-monthpicker-field > .fn-ic { width: 15px; height: 15px; color: var(--fg-2); }
+.fn-monthpicker-value { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fn-monthpicker-field { min-width: 188px; width: 100%; padding-right: var(--space-2); font: 500 14.5px/1.2 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+.fn-monthpicker-field .fn-iconbutton { width: 28px; height: 28px; }
+.fn-monthpicker-pop {
+  --g: var(--pop); --gs: var(--pop-solid); --gb: 24px;
+  position: absolute; z-index: 50; top: calc(100% + var(--space-6)); left: 0; width: 276px; padding: var(--space-10) var(--space-10) var(--space-8);
+  border-radius: var(--radius-14); box-shadow: var(--shadow-lg); color: var(--fg);
+  opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transform-origin: 32px 0;
+  transition: opacity 0.12s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.fn-monthpicker[data-open] .fn-monthpicker-pop { opacity: 1; visibility: visible; transform: none; transition: opacity 0.14s ease, transform 0.45s var(--spring), visibility 0s; }
+.fn-monthpicker-head { display: flex; align-items: center; gap: var(--space-4); padding: 0 0 var(--space-6) var(--space-6); }
+.fn-monthpicker-title { flex: 1; min-width: 0; font: 600 15px/1.2 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; color: var(--fg); }
+.fn-monthpicker-title:lang(bn) { font-family: var(--font-bn); font-size: 16px; line-height: 1.5; }
+.fn-monthpicker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+:is(.fn-monthpicker-month, .fn-monthpicker-day) {
+  height: 32px; min-width: 0; padding: 0 var(--space-4); margin: 0; border: 0; border-radius: var(--radius-7); background: transparent;
+  color: var(--fg); font: 500 13px/1 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background-color 0.12s, color 0.12s, transform var(--duration-press) ease-out;
+}
+:is(.fn-monthpicker-month, .fn-monthpicker-day):lang(bn) { font-family: var(--font-bn); font-size: 13.5px; }
+:is(.fn-monthpicker-month, .fn-monthpicker-day):hover { background: var(--fill); }
+:is(.fn-monthpicker-month, .fn-monthpicker-day):active { transform: scale(0.96); }
+:is(.fn-monthpicker-month, .fn-monthpicker-day)[data-today] { box-shadow: inset 0 0 0 1px var(--fg-3); }
+:is(.fn-monthpicker-month, .fn-monthpicker-day)[aria-selected="true"], :is(.fn-monthpicker-month, .fn-monthpicker-day)[aria-pressed="true"] { background: var(--fg); color: var(--surface); box-shadow: none; font-weight: 600; }
+:is(.fn-monthpicker-month, .fn-monthpicker-day)[aria-disabled="true"] { color: var(--fg-3); background: transparent; cursor: default; transform: none; }
+/* Fiscal-year rule between Jun and Jul: "FY28 · Jul 2027 – Jun 2028". */
+.fn-monthpicker-fy { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-8); margin: var(--space-4) 0; font: 600 11px/1.2 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; color: var(--fg-3); white-space: nowrap; }
+.fn-monthpicker-fy::before, .fn-monthpicker-fy::after { content: ""; flex: 1; height: 0.5px; background: var(--sep-strong); }
+.fn-monthpicker-fy:lang(bn) { font-family: var(--font-bn); font-size: 12px; }
+.fn-monthpicker-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-8); padding: var(--space-8) 0 0 var(--space-6); border-top: 0.5px solid var(--sep); font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); }
+/* DatePicker */
+.fn-monthpicker--date .fn-monthpicker-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.fn-monthpicker-dow { display: grid; place-items: center; height: 22px; font: 600 11px/1 var(--font-sans); color: var(--fg-3); }
+.fn-monthpicker-dow[data-weekend], .fn-monthpicker-day[data-weekend]:not([aria-selected="true"]) { color: var(--fg-2); }
+.fn-monthpicker-day { height: 32px; padding: 0; }
+.fn-monthpicker-blank { height: 32px; }
+.fn-monthpicker-error { display: flex; gap: 5px; margin: var(--space-6) 0 0; font: 500 12px/1.45 var(--font-sans); color: var(--risk); }
+.fn-monthpicker-error .fn-ic { width: 14px; height: 14px; margin-top: 1px; }
+
+/* =====================================================================
+   FileDrop · drop zone → reading (progress) → parsed-fields preview, or a named failure
+   ===================================================================== */
+.fn-filedrop { position: relative; display: grid; min-width: 0; min-height: 176px; border-radius: var(--radius-14); background: var(--fill-2); box-shadow: inset 0 0 0 1.5px var(--line-control); color: var(--fg); transition: background-color 0.2s, box-shadow 0.2s, transform 0.45s var(--spring); }
+.fn-filedrop[data-state="idle"], .fn-filedrop[data-state="over"] { border: 1.5px dashed var(--fg-3); box-shadow: none; }
+.fn-filedrop[data-state="over"] { background: var(--fill); border-color: var(--fg); transform: scale(1.01); }
+.fn-filedrop:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fn-filedrop[data-state="done"] { background: var(--surface); box-shadow: var(--shadow-sm); }
+:is(.fn-filedrop-idle, .fn-filedrop-busy, .fn-filedrop-done, .fn-filedrop-error) { display: none; min-width: 0; }
+.fn-filedrop:is([data-state="idle"], [data-state="over"]) .fn-filedrop-idle { display: grid; }
+.fn-filedrop[data-state="busy"] .fn-filedrop-busy, .fn-filedrop[data-state="done"] .fn-filedrop-done, .fn-filedrop[data-state="error"] .fn-filedrop-error { display: grid; }
+.fn-filedrop-idle, .fn-filedrop-error { place-items: center; align-content: center; gap: var(--space-6); padding: var(--space-18) var(--space-16); text-align: center; }
+.fn-filedrop-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: var(--space-4); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-sm); color: var(--fg-2); transition: transform 0.45s var(--spring); }
+.fn-filedrop-icon .fn-ic { width: 18px; height: 18px; }
+.fn-filedrop[data-state="over"] .fn-filedrop-icon { transform: translateY(-3px); color: var(--fg); }
+.fn-filedrop-title { margin: 0; font: 600 14px/1.3 var(--font-sans); color: var(--fg); text-wrap: balance; }
+.fn-filedrop-sub { margin: 0; font: 400 12.5px/1.45 var(--font-sans); color: var(--fg-2); text-wrap: balance; }
+.fn-filedrop-types { margin: var(--space-4) 0 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-filedrop-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-8); margin-top: var(--space-6); }
+/* Busy */
+.fn-filedrop-busy { align-content: center; gap: var(--space-10); padding: var(--space-18) var(--space-18); }
+.fn-filedrop-file { display: flex; align-items: center; gap: var(--space-10); min-width: 0; }
+.fn-filedrop-file > .fn-ic { width: 18px; height: 18px; color: var(--fg-2); }
+.fn-filedrop-name { flex: 1 1 auto; min-width: 0; font: 600 13.5px/1.3 var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-filedrop-size { font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.fn-filedrop-progress { position: relative; height: 4px; border-radius: var(--radius-2); background: var(--fill-press); overflow: hidden; }
+.fn-filedrop-bar { position: absolute; inset: 0 auto 0 0; width: var(--fn-filedrop-p, 0%); border-radius: var(--radius-2); background: var(--fg); transition: width 0.4s var(--ease-count); }
+.fn-filedrop-status { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); font-variant-numeric: tabular-nums lining-nums; }
+.fn-filedrop-status > span { display: inline-flex; align-items: center; gap: var(--space-8); min-width: 0; }
+/* Done: the parsed-fields preview */
+.fn-filedrop-done { gap: var(--space-10); padding: var(--space-14) var(--space-14) var(--space-14); }
+.fn-filedrop-head { display: flex; align-items: center; gap: var(--space-10); min-width: 0; }
+.fn-filedrop-head .fn-filedrop-title { flex: 1; min-width: 0; text-align: left; }
+.fn-filedrop-list { margin: 0; padding: 0; list-style: none; border-radius: var(--radius-10); background: var(--fill-2); }
+.fn-filedrop-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-10); min-height: 34px; padding: var(--space-4) 11px; font: 400 13px/1.35 var(--font-sans); }
+.fn-filedrop-row + .fn-filedrop-row { border-top: 0.5px solid var(--sep); }
+.fn-filedrop-row .fn-checkbox { min-height: 0; padding: 0; }
+.fn-filedrop-label { color: var(--fg-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-filedrop-value { font: 600 14px/1.2 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); white-space: nowrap; text-align: right; }
+.fn-filedrop-cur { font-family: var(--font-bn); font-stretch: 100%; font-weight: 500; }
+.fn-filedrop-where { min-width: 32px; font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); text-align: right; white-space: nowrap; }
+.fn-filedrop-row[data-off] :is(.fn-filedrop-label, .fn-filedrop-value, .fn-filedrop-where) { color: var(--fg-3); text-decoration: line-through; text-decoration-color: var(--fg-3); }
+.fn-filedrop-done .fn-filedrop-actions { justify-content: flex-start; margin-top: 0; }
+.fn-filedrop-note { margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+/* Error */
+.fn-filedrop[data-state="error"] { box-shadow: inset 0 0 0 1.5px var(--risk); background: var(--surface); }
+.fn-filedrop-error .fn-filedrop-title { color: var(--risk); }
+
+/* =====================================================================
+   VoiceField · a mic inside the field: hold → listening (glasses + waveform) → read-back → commit
+   ===================================================================== */
+.fn-voicefield-wrap { position: relative; min-width: 0; }
+.fn-voicefield { padding-right: 1px; font: 500 14.5px/1.2 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+.fn-voicefield-cur { flex: none; margin-right: -2px; font-family: var(--font-bn); font-stretch: 100%; font-weight: 500; }
+.fn-voicefield .fn-iconbutton { flex: none; }
+.fn-voicefield-live { display: none; flex: 1 1 auto; align-items: center; gap: var(--space-8); min-width: 0; height: 100%; font: 400 13.5px/1.2 var(--font-sans); color: var(--fg-2); }
+.fn-voicefield-live .fn-glasses { --fn-glasses-size: 26px; overflow: visible; }
+.fn-voicefield-wave { display: inline-flex; align-items: center; gap: 2px; height: 16px; flex: none; }
+.fn-voicefield-bar { width: 3px; height: 14px; border-radius: var(--radius-2); background: var(--fg); animation: fn-voicefield-wave 0.9s ease-in-out infinite; }
+.fn-voicefield-bar:nth-child(2) { animation-delay: 0.12s; }
+.fn-voicefield-bar:nth-child(3) { animation-delay: 0.24s; }
+.fn-voicefield-bar:nth-child(4) { animation-delay: 0.36s; }
+.fn-voicefield-bar:nth-child(5) { animation-delay: 0.48s; }
+@keyframes fn-voicefield-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.fn-voicefield-heard-live { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.fn-voicefield-heard-live:lang(bn) { font-family: var(--font-bn); font-size: 14.5px; }
+.fn-voicefield-interim { color: var(--fg-2); }
+.fn-voicefield[data-state="listening"] :is(.fn-voicefield-input, .fn-voicefield-cur) { display: none; }
+.fn-voicefield[data-state="listening"] .fn-voicefield-live { display: flex; }
+/* Read-back popover under the field */
+.fn-voicefield-readback {
+  --g: var(--pop); --gs: var(--pop-solid); --gb: 24px;
+  position: absolute; z-index: 40; top: calc(32px + var(--space-6)); left: 0; right: 0; min-width: 260px; display: grid; gap: var(--space-8);
+  padding: var(--space-12) var(--space-14); border-radius: var(--radius-14); box-shadow: var(--shadow-lg); color: var(--fg);
+  opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transform-origin: 50% 0;
+  transition: opacity 0.12s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+.fn-voicefield-wrap[data-state="readback"] .fn-voicefield-readback { opacity: 1; visibility: visible; transform: none; transition: opacity 0.14s ease, transform 0.45s var(--spring), visibility 0s; }
+.fn-voicefield-heard { display: flex; align-items: center; gap: var(--space-8); font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-voicefield-heard b { color: var(--fg); font-weight: 600; }
+.fn-voicefield-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-8); }
+.fn-voicefield-said { font: 400 14px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-voicefield-arrow { color: var(--fg-2); }
+.fn-voicefield-fig { font: 600 22px/1.1 var(--font-fig); font-stretch: 82%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); white-space: nowrap; }
+.fn-voicefield-bn { font: 400 14px/1.5 var(--font-bn); color: var(--fg-2); }
+.fn-voicefield-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-2); }
+.fn-voicefield-keys { display: flex; flex-wrap: wrap; gap: var(--space-10); margin-left: auto; font: 400 11.5px/1.3 var(--font-sans); color: var(--fg-3); }
+.fn-voicefield-keys > span { display: inline-flex; align-items: center; gap: var(--space-4); }
+.fn-voicefield-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); min-height: 28px; margin: var(--space-4) 0 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+.fn-voicefield-note .fn-ic { width: 14px; height: 14px; color: var(--pos); }
+@media (prefers-reduced-motion: reduce) {
+  .fn-voicefield-bar:nth-child(odd) { transform: scaleY(0.5); }
+}
+
+/* =====================================================================
+   TextArea · notes and the rationale behind an assumption; grows with its text
+   ===================================================================== */
+.fn-textarea { display: block; height: auto; padding: 7px var(--space-10) var(--space-6); cursor: text; }
+.fn-textarea-input { display: block; width: 100%; height: auto; min-height: calc(2 * 1.45em); max-height: calc(8 * 1.45em); resize: none; overflow-y: auto; font: 400 13.5px/1.45 var(--font-sans); field-sizing: content; scrollbar-width: thin; }
+.fn-textarea-input:lang(bn) { font-family: var(--font-bn); font-size: 15px; line-height: 1.65; min-height: calc(2 * 1.65em); max-height: calc(8 * 1.65em); }
+.fn-textarea-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-4); font: 400 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-textarea-count { margin-left: auto; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.fn-textarea-count[data-over] { color: var(--risk); font-weight: 600; }
+
+/* =====================================================================
+   GridEditor · a compact spreadsheet for a monthly series (12 months × 3–4 rows)
+   ===================================================================== */
+.fn-grideditor { min-width: 0; background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: var(--space-6) var(--space-6) var(--space-4); color: var(--fg); }
+.fn-grideditor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); padding: var(--space-6) var(--space-8) var(--space-10); }
+.fn-grideditor-title { margin: 0; font: 600 14px/1.3 var(--font-sans); color: var(--fg); }
+.fn-grideditor-meta { font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-grideditor-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); margin-left: auto; }
+.fn-grideditor-scroll { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border-radius: var(--radius-8); }
+.fn-grideditor-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font: 500 13.5px/1 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+.fn-grideditor-table:focus-visible { outline: none; }
+.fn-grideditor-table :is(th, td) { position: relative; height: 32px; min-width: 60px; padding: 0 var(--space-10); text-align: right; white-space: nowrap; border-bottom: 0.5px solid var(--sep); }
+.fn-grideditor-table thead th { height: 28px; font: 600 12px/1.2 var(--font-sans); color: var(--fg-2); border-bottom: 0.5px solid var(--sep-strong); vertical-align: bottom; padding-bottom: var(--space-6); }
+.fn-grideditor-table thead tr:first-child th { height: 26px; border-bottom: 0; padding-bottom: 0; vertical-align: middle; text-align: left; }
+.fn-grideditor-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+/* Frozen first column */
+.fn-grideditor-rowhead { position: sticky; left: 0; z-index: 2; min-width: 138px; text-align: left !important; background: var(--surface); box-shadow: inset -0.5px 0 0 var(--sep-strong); font: 500 13px/1.25 var(--font-sans); color: var(--fg); }
+.fn-grideditor-scroll[data-scrolled] .fn-grideditor-rowhead { box-shadow: inset -0.5px 0 0 var(--sep-strong), 6px 0 10px -8px var(--scrim); }
+.fn-grideditor-unit { margin-left: var(--space-4); font: 400 12px/1 var(--font-sans); color: var(--fg-2); }
+.fn-grideditor-cur { font-family: var(--font-bn); font-weight: 500; }
+/* Cells */
+.fn-grideditor-cell { cursor: cell; transition: background-color 0.2s; }
+.fn-grideditor-cell[data-kind="actual"] { background: var(--fill-2); }
+.fn-grideditor-cell[data-kind="ai"] { background: var(--ember-soft); }
+.fn-grideditor-cell[data-kind="ai"]::after { content: ""; position: absolute; top: 0; right: 0; border-top: 6px solid var(--fg-2); border-left: 6px solid transparent; }
+.fn-grideditor-cell[data-kind="computed"] { color: var(--fg-2); cursor: default; }
+.fn-grideditor-table :is(th, td)[data-edge] { box-shadow: inset 1px 0 0 var(--sep-strong); }
+.fn-grideditor-table .fn-grideditor-cell[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--fg-3); z-index: 1; }
+.fn-grideditor-table:focus .fn-grideditor-cell[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--focus); }
+.fn-grideditor-cell[aria-invalid="true"] { color: var(--risk); }
+.fn-grideditor-cell[data-flash] { animation: fn-grideditor-flash 0.9s ease-out; }
+@keyframes fn-grideditor-flash { 0% { background-color: var(--fill-press); } 100% { background-color: transparent; } }
+.fn-grideditor-edit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 var(--space-10); margin: 0; border: 0; border-radius: 0; background: var(--surface); box-shadow: inset 0 0 0 2px var(--focus); color: var(--fig); font: inherit; text-align: right; outline: none; }
+.fn-grideditor-edit:focus-visible { outline: none; }
+.fn-grideditor-table td .fn-roll { --fn-roll-h: 1.2em; }
+/* Status line: what changed, with Undo; key hints */
+.fn-grideditor-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-12); min-height: 36px; padding: var(--space-4) var(--space-8) 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-grideditor-said { flex: 1 1 220px; min-width: 0; }
+.fn-grideditor-said b { color: var(--fg); font-weight: 600; }
+.fn-grideditor [hidden] { display: none !important; }
+.fn-grideditor-keys { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-10); color: var(--fg-2); }
+.fn-grideditor-keys > span { display: inline-flex; align-items: center; gap: var(--space-4); white-space: nowrap; }
+
+/* Reduced motion: 00-base.css stops every animation and transition inside .fn, so thumbs, menus, popovers, the
+   switch and the drop zone move in place; the waveform holds still (above). Nothing else is needed here. */

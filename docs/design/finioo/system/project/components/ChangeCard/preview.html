@@ -1,0 +1,223 @@
+<!-- @dsCard group="AI" height=470 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; align-items: start; }
+  .pv-col { display: grid; gap: 12px; min-width: 0; }
+  .pv-label { margin: 0 0 -2px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bn { margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--sep); font: 400 15px/1.65 var(--font-bn); color: var(--fg); }
+  @media (max-width: 720px) { .pv { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M7 7.5h10v3a5 5 0 0 1-10 0z M12 15.5v5"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-col">
+    <p class="pv-label">Applied, with Undo ⇄ Redo (or press ⌘Z / ⇧⌘Z)</p>
+    <div class="fn-changecard" id="chg" role="group" aria-labelledby="chg-title" data-undone="false">
+      <div class="fn-changecard-head">
+        <span class="fn-changecard-ok"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <b class="fn-changecard-title" id="chg-title"><span class="fn-word">2 changes applied</span></b>
+        <time class="fn-changecard-time">just now</time>
+      </div>
+      <div class="fn-changecard-by"><svg class="fn-ic" aria-hidden="true"><use href="#i-person"/></svg><span><b>By you</b> · in this chat</span></div>
+      <ul class="fn-changecard-rows">
+        <li class="fn-changecard-row"><span class="fn-changecard-label">Runway</span><span class="fn-changecard-value">7.2<span class="fn-changecard-arrow">→</span>8.4 mo</span></li>
+        <li class="fn-changecard-row"><span class="fn-changecard-label">Cash-zero</span><span class="fn-changecard-value">Apr<span class="fn-changecard-arrow">→</span>Jun 2027</span></li>
+        <li class="fn-changecard-row"><span class="fn-changecard-label">2 hires</span><span class="fn-changecard-value">Feb<span class="fn-changecard-arrow">→</span>Apr 2027</span></li>
+      </ul>
+      <div class="fn-changecard-foot">
+        <span class="fn-changecard-note" id="chg-note">Nothing else was touched.</span>
+        <button type="button" class="fn-button" id="chg-undo" aria-keyshortcuts="Meta+Z"><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg><span class="fn-word" id="chg-undo-l">Undo</span><span class="fn-keyhint" id="chg-kbd" aria-hidden="true">⌘Z</span></button>
+      </div>
+      <span class="fn-sr" aria-live="polite" id="chg-live"></span>
+    </div>
+
+    <p class="pv-label">Attribution: who made the change</p>
+    <div class="fn-changecard" role="group" aria-label="1 change applied by Claude via MCP">
+      <div class="fn-changecard-head">
+        <span class="fn-changecard-ok"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <b class="fn-changecard-title">1 change applied</b>
+        <time class="fn-changecard-time" datetime="2026-10-02">02/10/2026</time>
+      </div>
+      <div class="fn-changecard-by"><svg class="fn-ic" aria-hidden="true"><use href="#i-plug"/></svg><span><b>By Claude via MCP</b> · from your own Claude</span></div>
+      <ul class="fn-changecard-rows">
+        <li class="fn-changecard-row"><span class="fn-changecard-label">Hires in Feb 2027</span><span class="fn-changecard-value">0<span class="fn-changecard-arrow">→</span>2</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pv-col">
+    <p class="pv-label">Linked figures roll when you undo</p>
+    <div class="fn-heronumber" role="group" aria-label="Runway">
+      <div class="fn-heronumber-label">Runway</div>
+      <div class="fn-heronumber-fig" data-size="66"><span class="fn-roll" id="lk-run">8.4</span><span class="fn-heronumber-unit">months</span></div>
+      <div class="fn-heronumber-sub">Cash-zero <b><span class="fn-word" id="lk-zero">Jun</span> 2027</b> · ৳38.5 L today</div>
+      <div class="pv-bn" lang="bn">আপনার রানওয়ে এখন <span class="fn-roll fn-num-bn" id="lk-bn">৮.৪</span> মাস। ক্যাশ শেষ হবে <span class="fn-word" id="lk-bn-m">জুন</span> ২০২৭-এ।</div>
+    </div>
+
+    <p class="pv-label">By Finioo, after you tapped Use</p>
+    <div class="fn-changecard" role="group" aria-label="1 change applied by Finioo">
+      <div class="fn-changecard-head">
+        <span class="fn-changecard-ok"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <b class="fn-changecard-title">1 change applied</b>
+        <time class="fn-changecard-time">2 min ago</time>
+      </div>
+      <div class="fn-changecard-by"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg><span><b>By Finioo</b> · you tapped Use 2.5%</span></div>
+      <ul class="fn-changecard-rows">
+        <li class="fn-changecard-row"><span class="fn-changecard-label">Monthly churn</span><span class="fn-changecard-value">not set<span class="fn-changecard-arrow">→</span>2.5%</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script data-fn-roll>
+/* fnRoll · Finioo rolling digits and word cross-fade. Canonical source: system/src/js/roll.js.
+   Previews cannot import, so each preview that rolls inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts. Styles: .fn-roll and .fn-word in 00-base.css.
+
+   Markup: the figure is plain text, so it reads correctly before (or without) the script.
+     <span class="fn-roll" data-roll-count="140" data-roll-label="minus 5.4">(5.4)</span>
+     <span class="fn-word">Jun</span>
+   data-roll-count  count up from zeros on mount, after this many ms (right-most digit first, 70ms stagger).
+   data-roll-label  what screen readers hear instead of the shown text (signs, brackets).
+
+   API (no framework, no dependencies):
+     fnRoll.mount(root?)          render every .fn-roll and .fn-word under root; count up the [data-roll-count]
+                                  ones. Call it again to replay the count-up.
+     fnRoll.roll(el, "7.2")       change a figure: digits roll up for an increase, down for a decrease
+                                  (spring, duration-spring). An interrupted roll continues from where it is.
+     fnRoll.countUp(el, delayMs)  count one figure up from zeros (duration-count, ease-count).
+     fnRoll.word(el, "Apr", dir)  cross-fade a word; dir 1 moves up (default), -1 moves down.
+     fnRoll.reduced()             true under prefers-reduced-motion.
+   Latin (0-9) and Bangla (০-৯) digits both roll; each digit keeps its own script.
+   Under prefers-reduced-motion every value and word is shown at once: nothing counts, rolls or slides. */
+const fnRoll = (() => {
+  "use strict";
+  const LATIN = "0123456789", BANGLA = "০১২৩৪৫৬৭৮৯", STAGGER = 70;
+  const digit = (c) => { let i = LATIN.indexOf(c); if (i > -1) return [i, LATIN]; i = BANGLA.indexOf(c); return i > -1 ? [i, BANGLA] : null; };
+  const digitsOf = (s) => [...s].map(digit).filter(Boolean).map((d) => d[0]);
+  const valueOf = (s) => { const n = parseFloat([...s].map((c) => { const d = digit(c); return d ? d[0] : c === "." ? "." : ""; }).join("")) || 0; return /[(−-]/.test(s) ? -n : n; };
+  const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const span = (cls, text) => { const s = document.createElement("span"); if (cls) s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+  const msOf = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : v.endsWith("ms") ? n : n * 1000; };
+  const place = (slot, i, animate) => {
+    const strip = slot.lastChild, y = `translateY(calc(${-i} * var(--fn-roll-h, 1.25em)))`;
+    if (animate) { strip.style.transform = y; return; }
+    strip.style.transition = "none"; strip.style.transform = y; void strip.offsetHeight; strip.style.transition = "";
+  };
+
+  function roll(el, text, opt = {}) {
+    text = String(text);
+    const prev = el._fnRoll; el._fnRoll = text;
+    const chars = [...text], goal = digitsOf(text);
+    const shape = chars.map((c) => (digit(c) ? "d" : c)).join("");
+    if (el._fnShape !== shape) {
+      el._fnShape = shape; el.textContent = "";
+      const shown = span(); shown.setAttribute("aria-hidden", "true");
+      chars.forEach((c) => {
+        const d = digit(c);
+        if (!d) { shown.append(span("", c)); return; }
+        const slot = span("fn-roll-slot"), strip = span("fn-roll-strip");
+        [...(d[1] + d[1])].forEach((x) => strip.append(span("", x)));
+        slot.append(span("fn-roll-ph", c), strip); shown.append(slot);
+      });
+      el.append(span("fn-sr"), shown);
+      const from = prev === undefined ? [] : digitsOf(prev);
+      el.querySelectorAll(".fn-roll-slot").forEach((slot, i) => { const f = from[from.length - goal.length + i]; slot._fnAt = f === undefined ? goal[i] : f; place(slot, slot._fnAt, false); });
+    }
+    el.firstChild.textContent = opt.label || el.dataset.rollLabel || text;
+    const slots = [...el.querySelectorAll(".fn-roll-slot")];
+    if (opt.instant || prev === undefined || reduced()) { slots.forEach((slot, i) => { slot._fnAt = goal[i]; place(slot, goal[i], false); }); return; }
+    const up = opt.up ?? valueOf(text) >= valueOf(prev);
+    slots.forEach((slot, i) => {
+      let at = slot._fnAt, to; const t = goal[i];
+      if (up) { if (at > 9) { at -= 10; place(slot, at, false); } to = t >= at ? t : t + 10; }
+      else { if (at < 10) { at += 10; place(slot, at, false); } to = t + 10 <= at ? t + 10 : t; }
+      slot._fnAt = to; requestAnimationFrame(() => place(slot, to, true));
+    });
+  }
+
+  function countUp(el, delay = 0) {
+    const goal = el._fnRoll ?? el.textContent.trim();
+    if (reduced()) { roll(el, goal, { instant: true }); return; }
+    roll(el, [...goal].map((c) => { const d = digit(c); return d ? d[1][0] : c; }).join(""), { instant: true, label: el.dataset.rollLabel || goal });
+    el.setAttribute("data-counting", "");
+    const strips = [...el.querySelectorAll(".fn-roll-strip")], n = strips.length;
+    strips.forEach((s, i) => { s.style.transitionDelay = delay + (n - 1 - i) * STAGGER + "ms"; });
+    requestAnimationFrame(() => roll(el, goal, { up: true }));
+    clearTimeout(el._fnTimer);
+    el._fnTimer = setTimeout(() => { el.removeAttribute("data-counting"); strips.forEach((s) => { s.style.transitionDelay = ""; }); }, delay + n * STAGGER + msOf("--duration-count", 1000) + 150);
+  }
+
+  function word(el, text, dir = 1) {
+    text = String(text);
+    if (el._fnWord === text) return;
+    const first = el._fnWord === undefined; el._fnWord = text;
+    const old = el.querySelector("[data-current]"), next = span("", text);
+    if (first || !old) { el.textContent = ""; next.setAttribute("data-current", ""); el.append(next); return; }
+    el.append(next);
+    if (reduced()) { old.remove(); next.setAttribute("data-current", ""); return; }
+    next.style.transition = "none"; next.style.transform = `translateY(${dir * 90}%)`; next.style.opacity = "0"; void next.offsetHeight;
+    next.style.transition = ""; next.setAttribute("data-current", ""); next.style.transform = ""; next.style.opacity = "";
+    old.removeAttribute("data-current"); old.setAttribute("aria-hidden", "true");
+    old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), msOf("--duration-spring", 600) + 100);
+  }
+
+  function mount(root = document) {
+    root.querySelectorAll(".fn-word").forEach((el) => { if (el._fnWord === undefined) word(el, el.textContent.trim()); });
+    root.querySelectorAll(".fn-roll").forEach((el) => {
+      if (el._fnRoll === undefined) roll(el, el.textContent.trim());
+      if (el.hasAttribute("data-roll-count")) countUp(el, Number(el.dataset.rollCount) || 0);
+    });
+  }
+
+  return { mount, roll, countUp, word, reduced };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnRoll;
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  fnRoll.mount();
+
+  const card = $("#chg"), undo = $("#chg-undo"), kbd = $("#chg-kbd"), live = $("#chg-live");
+  let applied = true;
+  function setApplied(v) {
+    if (v === applied) return; applied = v;
+    const dir = v ? 1 : -1;
+    card.dataset.undone = String(!v);
+    fnRoll.word($("#chg-title .fn-word"), v ? "2 changes applied" : "2 changes undone", dir);
+    fnRoll.word($("#chg-undo-l"), v ? "Undo" : "Redo", dir);
+    kbd.textContent = v ? "⌘Z" : "⇧⌘Z";
+    undo.setAttribute("aria-keyshortcuts", v ? "Meta+Z" : "Shift+Meta+Z");
+    $("#chg-note").textContent = v ? "Nothing else was touched." : "Hires are back in February.";
+    fnRoll.roll($("#lk-run"), v ? "8.4" : "7.2");
+    fnRoll.roll($("#lk-bn"), v ? "৮.৪" : "৭.২");
+    fnRoll.word($("#lk-zero"), v ? "Jun" : "Apr", dir);
+    fnRoll.word($("#lk-bn-m"), v ? "জুন" : "এপ্রিল", dir);
+    live.textContent = v ? "Redone. Runway 8.4 months, cash-zero June 2027." : "Undone. Runway 7.2 months, cash-zero April 2027.";
+  }
+  undo.addEventListener("click", () => setApplied(!applied));
+  document.addEventListener("keydown", (e) => {
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z") return;
+    e.preventDefault(); setApplied(e.shiftKey);
+  });
+})();
+</script>
+</body>
+</html>

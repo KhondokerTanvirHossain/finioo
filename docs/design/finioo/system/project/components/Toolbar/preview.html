@@ -1,0 +1,95 @@
+<!-- @dsCard group="Navigation" height=308 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 18px 20px 20px; display: grid; gap: 10px; }
+  .pv-label { font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); margin: 4px 2px 0; }
+  .pv-panel { position: relative; height: 128px; overflow: hidden; border-radius: var(--radius-10); background: var(--canvas); box-shadow: 0 0 0 0.5px var(--sep); min-width: 820px; }
+  .pv-scroll { position: absolute; inset: 0; padding: 38px 28px 0; display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 12px; }
+  .pv-kpi { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 13px 16px 14px; }
+  .pv-kpi .pv-l { font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-kpi .pv-v { font-size: 35px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--fig); font-stretch: 82%; margin-top: 4px; }
+  .pv-kpi .pv-u { font: 500 16px/1 var(--font-sans); color: var(--fg-2); margin-left: 4px; letter-spacing: 0; }
+  .pv-kpi .pv-cur { font-family: var(--font-bn); font-size: 30px; }
+  .pv-wrap { overflow-x: auto; padding-bottom: 2px; }
+  .pv-toolbar { position: absolute; top: 0; left: 0; right: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <span class="pv-label">Example model · content scrolls under the frosted toolbar</span>
+  <div class="pv-wrap">
+    <div class="pv-panel">
+      <div class="pv-scroll" aria-hidden="true">
+        <div class="pv-kpi"><div class="pv-l">Runway</div><div class="pv-v fn-num">8.4<span class="pv-u">mo</span></div></div>
+        <div class="pv-kpi"><div class="pv-l">MRR</div><div class="pv-v fn-num"><span class="pv-cur" lang="bn">৳</span>1.56<span class="pv-u">L</span></div></div>
+        <div class="pv-kpi"><div class="pv-l">Churn</div><div class="pv-v fn-num">2.5<span class="pv-u">%</span></div></div>
+      </div>
+      <header class="fn-toolbar fn-glass pv-toolbar">
+        <div class="fn-toolbar-title"><span class="fn-toolbar-name">Clinic SaaS</span><span class="fn-tag fn-tag--neutral">Example model</span></div>
+        <div class="fn-tabs fn-segmented fn-segmented--sm" role="tablist" aria-label="Model tabs">
+          <button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="true" tabindex="0" aria-keyshortcuts="G H">Home<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then H</span></button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G B">Build<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then B</span></button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G R">Results<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then R</span></button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G S">Scenarios<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then S</span></button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G F">Funding<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then F</span></button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G O">Outputs<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then O</span></button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G Y">History<span class="fn-keyhint fn-keyhint--below" aria-hidden="true">G then Y</span></button>
+        </div>
+        <div class="fn-toolbar-actions">
+          <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="Search or ask" aria-keyshortcuts="Meta+K"><svg class="fn-ic" aria-hidden="true"><use href="#i-search"/></svg><span class="fn-keyhint" aria-hidden="true">⌘K</span></button>
+          <button type="button" class="fn-button fn-button--ghost"><svg class="fn-ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <span class="pv-label">Draft model · a long name truncates; tabs and actions keep their size</span>
+  <div class="pv-wrap">
+    <div class="pv-panel" style="height: 64px">
+      <header class="fn-toolbar fn-glass pv-toolbar">
+        <div class="fn-toolbar-title"><span class="fn-toolbar-name" title="Shanti General Hospital · 250 beds · Mirpur, Dhaka">Shanti General Hospital · 250 beds · Mirpur, Dhaka</span><span class="fn-tag fn-tag--neutral">Draft</span></div>
+        <div class="fn-tabs fn-segmented fn-segmented--sm" role="tablist" aria-label="Model tabs">
+          <button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1">Home</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1">Build</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1">Results</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1">Scenarios</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="true" tabindex="0">Funding</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1">Outputs</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1">History</button>
+        </div>
+        <div class="fn-toolbar-actions">
+          <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="Search or ask"><svg class="fn-ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button type="button" class="fn-button fn-button--ghost"><svg class="fn-ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+        </div>
+      </header>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  document.querySelectorAll(".fn-tabs").forEach((seg) => {
+    const tabs = [...seg.querySelectorAll('[role="tab"]')];
+    const th = document.createElement("span"); th.className = "fn-segmented-thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+    const move = (anim) => {
+      const on = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+      if (!anim) th.classList.add("fn-segmented-thumb--instant");
+      th.style.width = on.offsetWidth + "px"; th.style.transform = `translateX(${on.offsetLeft}px)`;
+      if (!anim) { void th.offsetWidth; th.classList.remove("fn-segmented-thumb--instant"); }
+    };
+    const select = (t, focus) => { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; }); if (focus) t.focus(); move(true); };
+    seg.addEventListener("click", (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
+    seg.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      const n = e.key === "ArrowRight" ? tabs[(i + 1) % tabs.length] : e.key === "ArrowLeft" ? tabs[(i + tabs.length - 1) % tabs.length] : null;
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+    move(false);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move(false));
+    window.addEventListener("load", () => move(false));
+  });
+})();
+</script>
+</body>
+</html>

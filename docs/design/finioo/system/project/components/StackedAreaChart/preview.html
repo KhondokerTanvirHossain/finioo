@@ -1,0 +1,117 @@
+<!-- @dsCard group="Charts" height=372 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackedAreaChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Three streams over 12 months · reveals left to right; the crosshair snaps to a month · example values</p>
+      <button type="button" class="fn-button" data-replay="sa-1"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-stackedareachart" id="sa-1" data-chart>
+      <div class="fn-stackedareachart-head"><h3><span id="sa-1-t">Revenue mix</span></h3><div class="fn-stackedareachart-meta"><span class="fn-tag fn-tag--forecast">Forecast</span><span>Monthly · <span lang="bn">৳</span> lakh</span></div></div>
+      <svg class="fn-stackedareachart-svg" viewBox="0 0 816 196" role="group" aria-labelledby="sa-1-t sa-1-sum"><line class="fn-stackedareachart-grid" x1="46" x2="676" y1="176" y2="176"></line><text class="fn-stackedareachart-ax" x="38" y="180" text-anchor="end">0</text><line class="fn-stackedareachart-grid" x1="46" x2="676" y1="135" y2="135"></line><text class="fn-stackedareachart-ax" x="38" y="139" text-anchor="end"><tspan class="fn-stackedareachart-cur">৳</tspan>1 L</text><line class="fn-stackedareachart-grid" x1="46" x2="676" y1="94" y2="94"></line><text class="fn-stackedareachart-ax" x="38" y="98" text-anchor="end"><tspan class="fn-stackedareachart-cur">৳</tspan>2 L</text><line class="fn-stackedareachart-grid" x1="46" x2="676" y1="53" y2="53"></line><text class="fn-stackedareachart-ax" x="38" y="57" text-anchor="end"><tspan class="fn-stackedareachart-cur">৳</tspan>3 L</text><line class="fn-stackedareachart-grid" x1="46" x2="676" y1="12" y2="12"></line><text class="fn-stackedareachart-ax" x="38" y="16" text-anchor="end"><tspan class="fn-stackedareachart-cur">৳</tspan>4 L</text><text class="fn-stackedareachart-ax" x="46" y="192" text-anchor="middle">Oct 2026</text><text class="fn-stackedareachart-ax" x="103.3" y="192" text-anchor="middle">Nov</text><text class="fn-stackedareachart-ax" x="160.5" y="192" text-anchor="middle">Dec</text><text class="fn-stackedareachart-ax" x="217.8" y="192" text-anchor="middle">Jan 2027</text><text class="fn-stackedareachart-ax" x="275.1" y="192" text-anchor="middle">Feb</text><text class="fn-stackedareachart-ax" x="332.4" y="192" text-anchor="middle">Mar</text><text class="fn-stackedareachart-ax" x="389.6" y="192" text-anchor="middle">Apr</text><text class="fn-stackedareachart-ax" x="446.9" y="192" text-anchor="middle">May</text><text class="fn-stackedareachart-ax" x="504.2" y="192" text-anchor="middle">Jun</text><text class="fn-stackedareachart-ax" x="561.5" y="192" text-anchor="middle">Jul</text><text class="fn-stackedareachart-ax" x="618.7" y="192" text-anchor="middle">Aug</text><text class="fn-stackedareachart-ax" x="676" y="192" text-anchor="middle">Sep</text><g class="fn-stackedareachart-areas"><path class="fn-stackedareachart-band" data-c="4" d="M46,114.5L103.3,109.6L160.5,105.1L217.8,100.6L275.1,96L332.4,91.5L389.6,87L446.9,82.5L504.2,78L561.5,73.5L618.7,69L676,64.5L676,176L618.7,176L561.5,176L504.2,176L446.9,176L389.6,176L332.4,176L275.1,176L217.8,176L160.5,176L103.3,176L46,176Z"/><path class="fn-stackedareachart-band" data-c="3" d="M46,104.7L103.3,99.7L160.5,96.9L217.8,89.1L275.1,84.6L332.4,81.7L389.6,75.5L446.9,71L504.2,64.9L561.5,62L618.7,57.5L676,51.4L676,64.5L618.7,69L561.5,73.5L504.2,78L446.9,82.5L389.6,87L332.4,91.5L275.1,96L217.8,100.6L160.5,105.1L103.3,109.6L46,114.5Z"/><path class="fn-stackedareachart-band" data-c="2" d="M46,102.2L103.3,96.9L160.5,93.6L217.8,85.4L275.1,80.5L332.4,77.2L389.6,70.6L446.9,65.7L504.2,59.1L561.5,55.9L618.7,51L676,44.4L676,51.4L618.7,57.5L561.5,62L504.2,64.9L446.9,71L389.6,75.5L332.4,81.7L275.1,84.6L217.8,89.1L160.5,96.9L103.3,99.7L46,104.7Z"/><path class="fn-stackedareachart-gap" d="M46,114.5L103.3,109.6L160.5,105.1L217.8,100.6L275.1,96L332.4,91.5L389.6,87L446.9,82.5L504.2,78L561.5,73.5L618.7,69L676,64.5"/><path class="fn-stackedareachart-gap" d="M46,104.7L103.3,99.7L160.5,96.9L217.8,89.1L275.1,84.6L332.4,81.7L389.6,75.5L446.9,71L504.2,64.9L561.5,62L618.7,57.5L676,51.4"/></g><g class="fn-stackedareachart-ends"><path class="fn-stackedareachart-lead" d="M679,120.2L685,120.2L689,120.2"/><rect class="fn-stackedareachart-swatch" data-c="4" x="692" y="116.2" width="8" height="8" rx="2"></rect><text class="fn-stackedareachart-lbl" x="705" y="124.2">Subscriptions <tspan data-num="">2.72</tspan></text><path class="fn-stackedareachart-lead" d="M679,57.9L685,57.9L689,57.9"/><rect class="fn-stackedareachart-swatch" data-c="3" x="692" y="53.9" width="8" height="8" rx="2"></rect><text class="fn-stackedareachart-lbl" x="705" y="61.9">Setup fees <tspan data-num="">0.32</tspan></text><path class="fn-stackedareachart-lead" d="M679,47.9L685,47.9L689,42.9"/><rect class="fn-stackedareachart-swatch" data-c="2" x="692" y="38.9" width="8" height="8" rx="2"></rect><text class="fn-stackedareachart-lbl" x="705" y="46.9">Add-ons <tspan data-num="">0.17</tspan></text><text class="fn-stackedareachart-lbl" data-tone="muted" x="692" y="28.9">Total <tspan data-num=""><tspan class="fn-stackedareachart-cur">৳</tspan>3.21 L</tspan></text></g><line class="fn-stackedareachart-cross" data-x="0" x1="46" x2="46" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="0" data-c="4" cx="46" cy="114.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="0" data-c="3" cx="46" cy="104.7" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="0" data-c="2" cx="46" cy="102.2" r="4"></circle><line class="fn-stackedareachart-cross" data-x="1" x1="103.3" x2="103.3" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="1" data-c="4" cx="103.3" cy="109.6" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="1" data-c="3" cx="103.3" cy="99.7" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="1" data-c="2" cx="103.3" cy="96.9" r="4"></circle><line class="fn-stackedareachart-cross" data-x="2" x1="160.5" x2="160.5" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="2" data-c="4" cx="160.5" cy="105.1" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="2" data-c="3" cx="160.5" cy="96.9" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="2" data-c="2" cx="160.5" cy="93.6" r="4"></circle><line class="fn-stackedareachart-cross" data-x="3" x1="217.8" x2="217.8" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="3" data-c="4" cx="217.8" cy="100.6" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="3" data-c="3" cx="217.8" cy="89.1" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="3" data-c="2" cx="217.8" cy="85.4" r="4"></circle><line class="fn-stackedareachart-cross" data-x="4" x1="275.1" x2="275.1" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="4" data-c="4" cx="275.1" cy="96" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="4" data-c="3" cx="275.1" cy="84.6" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="4" data-c="2" cx="275.1" cy="80.5" r="4"></circle><line class="fn-stackedareachart-cross" data-x="5" x1="332.4" x2="332.4" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="5" data-c="4" cx="332.4" cy="91.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="5" data-c="3" cx="332.4" cy="81.7" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="5" data-c="2" cx="332.4" cy="77.2" r="4"></circle><line class="fn-stackedareachart-cross" data-x="6" x1="389.6" x2="389.6" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="6" data-c="4" cx="389.6" cy="87" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="6" data-c="3" cx="389.6" cy="75.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="6" data-c="2" cx="389.6" cy="70.6" r="4"></circle><line class="fn-stackedareachart-cross" data-x="7" x1="446.9" x2="446.9" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="7" data-c="4" cx="446.9" cy="82.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="7" data-c="3" cx="446.9" cy="71" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="7" data-c="2" cx="446.9" cy="65.7" r="4"></circle><line class="fn-stackedareachart-cross" data-x="8" x1="504.2" x2="504.2" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="8" data-c="4" cx="504.2" cy="78" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="8" data-c="3" cx="504.2" cy="64.9" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="8" data-c="2" cx="504.2" cy="59.1" r="4"></circle><line class="fn-stackedareachart-cross" data-x="9" x1="561.5" x2="561.5" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="9" data-c="4" cx="561.5" cy="73.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="9" data-c="3" cx="561.5" cy="62" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="9" data-c="2" cx="561.5" cy="55.9" r="4"></circle><line class="fn-stackedareachart-cross" data-x="10" x1="618.7" x2="618.7" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="10" data-c="4" cx="618.7" cy="69" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="10" data-c="3" cx="618.7" cy="57.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="10" data-c="2" cx="618.7" cy="51" r="4"></circle><line class="fn-stackedareachart-cross" data-x="11" x1="676" x2="676" y1="12" y2="176"></line><circle class="fn-stackedareachart-dot" data-x="11" data-c="4" cx="676" cy="64.5" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="11" data-c="3" cx="676" cy="51.4" r="4"></circle><circle class="fn-stackedareachart-dot" data-x="11" data-c="2" cx="676" cy="44.4" r="4"></circle><rect class="fn-stackedareachart-hit" data-hit data-k="0" data-tip-title="Oct 2026" data-tip="[[&quot;2&quot;, &quot;0.06 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.24 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;1.50 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;1.80 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Oct 2026: 0.06 L Add-ons; 0.24 L Setup fees; 1.50 L Subscriptions; 1.80 L total revenue" x="40" y="8" width="34.6" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="1" data-tip-title="Nov 2026" data-tip="[[&quot;2&quot;, &quot;0.07 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.24 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;1.62 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;1.93 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Nov 2026: 0.07 L Add-ons; 0.24 L Setup fees; 1.62 L Subscriptions; 1.93 L total revenue" x="74.6" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="2" data-tip-title="Dec 2026" data-tip="[[&quot;2&quot;, &quot;0.08 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.20 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;1.73 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.01 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Dec 2026: 0.08 L Add-ons; 0.20 L Setup fees; 1.73 L Subscriptions; 2.01 L total revenue" x="131.9" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="3" data-tip-title="Jan 2027" data-tip="[[&quot;2&quot;, &quot;0.09 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.28 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;1.84 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.21 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Jan 2027: 0.09 L Add-ons; 0.28 L Setup fees; 1.84 L Subscriptions; 2.21 L total revenue" x="189.2" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="4" data-tip-title="Feb 2027" data-tip="[[&quot;2&quot;, &quot;0.10 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.28 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;1.95 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.33 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Feb 2027: 0.10 L Add-ons; 0.28 L Setup fees; 1.95 L Subscriptions; 2.33 L total revenue" x="246.5" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="5" data-tip-title="Mar 2027" data-tip="[[&quot;2&quot;, &quot;0.11 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.24 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.06 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.41 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Mar 2027: 0.11 L Add-ons; 0.24 L Setup fees; 2.06 L Subscriptions; 2.41 L total revenue" x="303.7" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="6" data-tip-title="Apr 2027" data-tip="[[&quot;2&quot;, &quot;0.12 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.28 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.17 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.57 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Apr 2027: 0.12 L Add-ons; 0.28 L Setup fees; 2.17 L Subscriptions; 2.57 L total revenue" x="361" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="7" data-tip-title="May 2027" data-tip="[[&quot;2&quot;, &quot;0.13 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.28 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.28 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.69 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="May 2027: 0.13 L Add-ons; 0.28 L Setup fees; 2.28 L Subscriptions; 2.69 L total revenue" x="418.3" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="8" data-tip-title="Jun 2027" data-tip="[[&quot;2&quot;, &quot;0.14 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.32 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.39 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.85 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Jun 2027: 0.14 L Add-ons; 0.32 L Setup fees; 2.39 L Subscriptions; 2.85 L total revenue" x="475.5" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="9" data-tip-title="Jul 2027" data-tip="[[&quot;2&quot;, &quot;0.15 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.28 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.50 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;2.93 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Jul 2027: 0.15 L Add-ons; 0.28 L Setup fees; 2.50 L Subscriptions; 2.93 L total revenue" x="532.8" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="10" data-tip-title="Aug 2027" data-tip="[[&quot;2&quot;, &quot;0.16 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.28 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.61 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;3.05 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Aug 2027: 0.16 L Add-ons; 0.28 L Setup fees; 2.61 L Subscriptions; 3.05 L total revenue" x="590.1" y="8" width="57.3" height="172" rx="6"></rect><rect class="fn-stackedareachart-hit" data-hit data-k="11" data-tip-title="Sep 2027" data-tip="[[&quot;2&quot;, &quot;0.17 L&quot;, &quot;Add-ons&quot;], [&quot;3&quot;, &quot;0.32 L&quot;, &quot;Setup fees&quot;], [&quot;4&quot;, &quot;2.72 L&quot;, &quot;Subscriptions&quot;], [&quot;&quot;, &quot;3.21 L&quot;, &quot;total revenue&quot;]]" role="img" aria-label="Sep 2027: 0.17 L Add-ons; 0.32 L Setup fees; 2.72 L Subscriptions; 3.21 L total revenue" x="647.4" y="8" width="34.6" height="172" rx="6"></rect></svg>
+      <p class="fn-stackedareachart-summary" id="sa-1-sum">Revenue grows from <span lang="bn">৳</span>1.80 L in Oct 2026 to <span lang="bn">৳</span>3.21 L in Sep 2027. Subscriptions are 85% of it; add-ons almost triple, from 0.06 to 0.17 L.</p>
+      <div class="fn-stackedareachart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+<script>
+/* Chart hover and focus layer (preview copy of the contract in 50-charts.css).
+   card[data-chart] > [data-tip-box]; marks [data-hit][data-k] with data-tip-title, data-tip (JSON rows: tone, value, label)
+   and an aria-label. The tooltip follows the pointer, or sits over the focused mark. One tab stop per chart; arrows move (by row and column on grids), Home/End jump, Escape hides.
+   Tooltip text is set with textContent only. */
+const fnChart = (() => {
+  "use strict";
+  const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+  function setup(card) {
+    const box = card.querySelector("[data-tip-box]");
+    const hits = [...card.querySelectorAll("[data-hit]")];
+    if (!box || !hits.length) return;
+    let cur = null;
+    const linked = (k) => card.querySelectorAll(`[data-k="${k}"], [data-x="${k}"]`);
+    const hide = () => {
+      if (!cur) return;
+      linked(cur.dataset.k).forEach((m) => m.removeAttribute("data-on"));
+      card.removeAttribute("data-active"); box.removeAttribute("data-show"); cur = null;
+    };
+    const place = (pt) => {
+      const cb = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x, top;
+      if (pt) { x = pt.clientX - cb.left; top = pt.clientY - cb.top - h - 14; if (top < 4) top = pt.clientY - cb.top + 20; }
+      else {
+        const hb = (cur.querySelector("[data-anchor]") || cur).getBoundingClientRect();
+        x = hb.left + hb.width / 2 - cb.left; top = hb.top - cb.top - h - 8;
+        if (top < 4) top = hb.bottom - cb.top + 8;
+      }
+      box.style.left = Math.max(6, Math.min(cb.width - w - 6, x - w / 2)) + "px";
+      box.style.top = top + "px";
+    };
+    const show = (hit, pt) => {
+      if (cur === hit) { if (pt) place(pt); return; }
+      hide(); cur = hit;
+      card.setAttribute("data-active", "");
+      linked(hit.dataset.k).forEach((m) => m.setAttribute("data-on", ""));
+      box.textContent = "";
+      box.append(el("b", hit.dataset.tipTitle || ""));
+      let rows = []; try { rows = JSON.parse(hit.dataset.tip || "[]"); } catch (e) { rows = []; }
+      rows.forEach(([tone, value, label]) => {
+        const row = el("span"), key = el("i");
+        if (tone) key.dataset.c = tone;
+        row.append(key, el("strong", value), el("em", label)); box.append(row);
+      });
+      place(pt);
+      box.setAttribute("data-show", "");
+    };
+    const go = (from, to) => { if (!to || to === from) return; from.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+    hits.forEach((hit, i) => {
+      hit.tabIndex = i ? -1 : 0;
+      hit.addEventListener("pointermove", (e) => show(hit, e));
+      hit.addEventListener("pointerdown", (e) => show(hit, e));
+      hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+      hit.addEventListener("focus", () => show(hit));
+      hit.addEventListener("blur", hide);
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); return; }
+        const row = hit.dataset.row, col = Number(hit.dataset.col);
+        let to = null;
+        if (row !== undefined && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          const r2 = Number(row) + (e.key === "ArrowDown" ? 1 : -1);
+          const inRow = hits.filter((h) => Number(h.dataset.row) === r2);
+          to = inRow.find((h) => Number(h.dataset.col) === col) || inRow[inRow.length - 1];
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = hits[i + 1];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = hits[i - 1];
+        else if (e.key === "Home") to = hits[0];
+        else if (e.key === "End") to = hits[hits.length - 1];
+        else return;
+        e.preventDefault(); go(hit, to);
+      });
+    });
+    card.addEventListener("pointerleave", hide);
+  }
+  const replay = (root) => { if (!root || !root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+  document.querySelectorAll("[data-chart]").forEach(setup);
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => replay(document.getElementById(b.dataset.replay))));
+  return { setup, replay };
+})();
+
+</script>
+</body>
+</html>

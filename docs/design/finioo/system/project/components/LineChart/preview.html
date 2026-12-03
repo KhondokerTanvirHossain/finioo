@@ -1,0 +1,40 @@
+<!-- @dsCard group="Charts" height=360 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Cash in the bank · draws in on mount, cash-zero marked in risk</p>
+      <button type="button" class="fn-button" id="lc-replay"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-linechart" id="lc-1">
+      <div class="fn-linechart-head"><h3>Cash in the bank</h3><div class="fn-linechart-meta"><span class="fn-tag fn-tag--forecast">Forecast</span><span>Monthly · <span lang="bn">৳</span> lakh</span></div></div>
+      <svg class="fn-linechart-svg" viewBox="0 0 816 176" role="img" aria-labelledby="lc-sum-1"><defs><linearGradient id="fn-lc-cash-1" x1="0" x2="0" y1="0" y2="1"><stop class="fn-linechart-stop" offset="0" stop-opacity="0.1"/><stop class="fn-linechart-stop" offset="1" stop-opacity="0"/></linearGradient></defs><line class="fn-linechart-grid" x1="46" x2="772" y1="152" y2="152"></line><text class="fn-linechart-ax" x="38" y="156" text-anchor="end">0</text><line class="fn-linechart-grid" x1="46" x2="772" y1="117.5" y2="117.5"></line><text class="fn-linechart-ax" x="38" y="121.5" text-anchor="end"><tspan class="fn-linechart-cur">৳</tspan>10 L</text><line class="fn-linechart-grid" x1="46" x2="772" y1="83" y2="83"></line><text class="fn-linechart-ax" x="38" y="87" text-anchor="end"><tspan class="fn-linechart-cur">৳</tspan>20 L</text><line class="fn-linechart-grid" x1="46" x2="772" y1="48.5" y2="48.5"></line><text class="fn-linechart-ax" x="38" y="52.5" text-anchor="end"><tspan class="fn-linechart-cur">৳</tspan>30 L</text><line class="fn-linechart-grid" x1="46" x2="772" y1="14" y2="14"></line><text class="fn-linechart-ax" x="38" y="18" text-anchor="end"><tspan class="fn-linechart-cur">৳</tspan>40 L</text><text class="fn-linechart-ax" x="46" y="170" text-anchor="start">Oct 2026</text><text class="fn-linechart-ax" x="118.6" y="170" text-anchor="middle">Nov</text><text class="fn-linechart-ax" x="191.2" y="170" text-anchor="middle">Dec</text><text class="fn-linechart-ax" x="263.8" y="170" text-anchor="middle">Jan 2027</text><text class="fn-linechart-ax" x="336.4" y="170" text-anchor="middle">Feb</text><text class="fn-linechart-ax" x="409" y="170" text-anchor="middle">Mar</text><text class="fn-linechart-ax" x="481.6" y="170" text-anchor="middle">Apr</text><text class="fn-linechart-ax" x="554.2" y="170" text-anchor="middle">May</text><text class="fn-linechart-ax" x="626.8" y="170" text-anchor="middle">Jun</text><text class="fn-linechart-ax" x="699.4" y="170" text-anchor="middle">Jul</text><path class="fn-linechart-area" d="M46,19.2L60.5,22.6L75,26.1L89.6,29.5L104.1,32.9L118.6,36.3L133.1,39.6L147.6,43L162.2,46.3L176.7,49.7L191.2,53L205.7,56.3L220.2,59.6L234.8,62.9L249.3,66.2L263.8,69.4L278.3,72.6L292.8,75.9L307.4,79.1L321.9,82.3L336.4,85.5L350.9,88.6L365.4,91.8L380,94.9L394.5,98.1L409,101.2L423.5,104.3L438,107.4L452.6,110.4L467.1,113.5L481.6,116.5L496.1,119.6L510.6,122.6L525.2,125.6L539.7,128.6L554.2,131.5L568.7,134.5L583.2,137.5L597.8,140.4L612.3,143.3L626.8,146.2L641.3,149.1L655.8,152L655.8,152L46,152Z" fill="url(#fn-lc-cash-1)"></path><path class="fn-linechart-line" d="M46,19.2L60.5,22.6L75,26.1L89.6,29.5L104.1,32.9L118.6,36.3L133.1,39.6L147.6,43L162.2,46.3L176.7,49.7L191.2,53L205.7,56.3L220.2,59.6L234.8,62.9L249.3,66.2L263.8,69.4L278.3,72.6L292.8,75.9L307.4,79.1L321.9,82.3L336.4,85.5L350.9,88.6L365.4,91.8L380,94.9L394.5,98.1L409,101.2L423.5,104.3L438,107.4L452.6,110.4L467.1,113.5L481.6,116.5L496.1,119.6L510.6,122.6L525.2,125.6L539.7,128.6L554.2,131.5L568.7,134.5L583.2,137.5L597.8,140.4L612.3,143.3L626.8,146.2L641.3,149.1L655.8,152" pathLength="1"></path><g class="fn-linechart-marks"><circle class="fn-linechart-pt" cx="46" cy="19.2" r="4.5"></circle><text class="fn-linechart-lbl" x="56" y="10.2"><tspan class="fn-linechart-cur">৳</tspan>38.5 L today</text><circle class="fn-linechart-zero" cx="655.8" cy="152" r="5.5"></circle><text class="fn-linechart-lbl" data-tone="risk" x="667.8" y="144">Cash-zero · Jun 2027</text></g></svg>
+      <p class="fn-linechart-summary" id="lc-sum-1">Cash falls from <span lang="bn">৳</span>38.5 L in Oct 2026 to zero in Jun 2027, 8.4 months from now.</p>
+    </div>
+  </section>
+</div>
+<script>
+const fnReplay = (root) => { if (!root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+document.getElementById("lc-replay").addEventListener("click", () => fnReplay(document.getElementById("lc-1")));
+</script>
+</body>
+</html>

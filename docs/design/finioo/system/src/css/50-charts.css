@@ -1,0 +1,284 @@
+/* Finioo components · 50 charts (groups: Charts, Figures).
+   DonutChart, WaterfallChart, StackedAreaChart, ComboChart, TornadoChart, FanChart, HeatmapChart, TimelineChart,
+   FunnelChart, ScenarioCompareChart (Charts) and CapTableView (Figures).
+   Tokens only. Every class is prefixed fn-<comp>. The look follows LineChart and BarChart (20-data.css):
+   the same card, head, axis, label halo, summary and mount motion.
+
+   Colour (dataviz method, run against the Finioo tokens):
+   - Series take the neutral ramp c1–c4 in a fixed order and never cycle. c1–c4 pass the ordinal checks
+     (monotone lightness, adjacent step >= 0.06, light end >= 2:1) on surface in both themes; c5 and c6 fall
+     below 2:1, so they are only used for the light end of a sequential scale, and then every cell carries its value.
+   - Meaning colours (pos, caution, risk) only where the mark means better, worse or failing, always with a sign or word.
+   - Ember is never a series colour. Text never wears a series colour: labels use fig, fg, fg-2 and fg-3.
+
+   Interaction contract (shared by every chart here; the preview script is the reference):
+   - card [data-chart] is the positioning box; it gets [data-active] while a mark is shown.
+   - [data-hit] marks are the focus and pointer targets: one tab stop per chart (roving tabindex), arrow keys move,
+     Home/End jump, Escape hides. Each hit has an aria-label with the same words as its tooltip.
+   - [data-k="n"] marks and labels belong to hit n: the others dim while one is active. [data-x="n"] crosshair
+     pieces only show for hit n.
+   - The tooltip is one [data-tip-box] per card (aria-hidden; the hit's aria-label carries the words).
+   Tooltips enhance and never gate: every value is also in a direct label, the summary or the table. */
+
+/* =====================================================================
+   Shared: series colours, card, head, axes, labels, summary
+   ===================================================================== */
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) {
+  --fn-c: var(--chart-bar);
+  position: relative; min-width: 0; background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: var(--space-14) var(--space-18) var(--space-16);
+}
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="1"] { --fn-c: var(--c1); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="2"] { --fn-c: var(--c2); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="3"] { --fn-c: var(--c3); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="4"] { --fn-c: var(--c4); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="5"] { --fn-c: var(--c5); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="6"] { --fn-c: var(--c6); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="bar"] { --fn-c: var(--chart-bar); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="line"] { --fn-c: var(--chart-line); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="pos"] { --fn-c: var(--pos); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="caution"] { --fn-c: var(--caution); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-c="risk"] { --fn-c: var(--risk); }
+
+:is(.fn-donutchart-head, .fn-waterfallchart-head, .fn-stackedareachart-head, .fn-combochart-head, .fn-tornadochart-head, .fn-fanchart-head, .fn-heatmapchart-head, .fn-timelinechart-head, .fn-funnelchart-head, .fn-captableview-head, .fn-scenariocomparechart-head) { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-6) var(--space-12); margin-bottom: var(--space-8); }
+:is(.fn-donutchart-head, .fn-waterfallchart-head, .fn-stackedareachart-head, .fn-combochart-head, .fn-tornadochart-head, .fn-fanchart-head, .fn-heatmapchart-head, .fn-timelinechart-head, .fn-funnelchart-head, .fn-captableview-head, .fn-scenariocomparechart-head) h3 { margin: 0; font: 600 14px/1.3 var(--font-sans); color: var(--fg); text-wrap: balance; }
+:is(.fn-donutchart-meta, .fn-waterfallchart-meta, .fn-stackedareachart-meta, .fn-combochart-meta, .fn-tornadochart-meta, .fn-fanchart-meta, .fn-heatmapchart-meta, .fn-timelinechart-meta, .fn-funnelchart-meta, .fn-captableview-meta) { display: flex; gap: var(--space-8); align-items: center; font: 400 12px/1.3 var(--font-sans); color: var(--fg-3); white-space: nowrap; }
+:is(.fn-donutchart-svg, .fn-waterfallchart-svg, .fn-stackedareachart-svg, .fn-combochart-svg, .fn-tornadochart-svg, .fn-fanchart-svg, .fn-heatmapchart-svg, .fn-timelinechart-svg, .fn-funnelchart-svg, .fn-captableview-steps, .fn-scenariocomparechart-track) { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+:is(.fn-waterfallchart-grid, .fn-stackedareachart-grid, .fn-combochart-grid, .fn-tornadochart-grid, .fn-fanchart-grid, .fn-timelinechart-grid, .fn-funnelchart-grid) { stroke: var(--sep); stroke-width: 1; }
+:is(.fn-waterfallchart-ax, .fn-stackedareachart-ax, .fn-combochart-ax, .fn-tornadochart-ax, .fn-fanchart-ax, .fn-heatmapchart-ax, .fn-timelinechart-ax) { fill: var(--fg-3); font-size: 11px; font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+:is(.fn-waterfallchart-ax, .fn-stackedareachart-ax, .fn-combochart-ax, .fn-tornadochart-ax, .fn-fanchart-ax, .fn-heatmapchart-ax, .fn-timelinechart-ax)[data-strong] { fill: var(--fg-2); font-weight: 600; }
+/* row and category names inside the SVG: fg on surface */
+:is(.fn-tornadochart-name, .fn-heatmapchart-name, .fn-timelinechart-name, .fn-funnelchart-name, .fn-captableview-name) { fill: var(--fg); font-size: 12.5px; font-weight: 500; }
+:is(.fn-waterfallchart-lbl, .fn-stackedareachart-lbl, .fn-combochart-lbl, .fn-tornadochart-lbl, .fn-fanchart-lbl, .fn-timelinechart-lbl, .fn-funnelchart-lbl, .fn-captableview-lbl) { fill: var(--fig); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+:is(.fn-waterfallchart-lbl, .fn-stackedareachart-lbl, .fn-combochart-lbl, .fn-tornadochart-lbl, .fn-fanchart-lbl, .fn-timelinechart-lbl, .fn-funnelchart-lbl, .fn-captableview-lbl)[data-tone="risk"] { fill: var(--risk); }
+:is(.fn-waterfallchart-lbl, .fn-stackedareachart-lbl, .fn-combochart-lbl, .fn-tornadochart-lbl, .fn-fanchart-lbl, .fn-timelinechart-lbl, .fn-funnelchart-lbl, .fn-captableview-lbl)[data-tone="caution"] { fill: var(--caution); }
+:is(.fn-waterfallchart-lbl, .fn-stackedareachart-lbl, .fn-combochart-lbl, .fn-tornadochart-lbl, .fn-fanchart-lbl, .fn-timelinechart-lbl, .fn-funnelchart-lbl, .fn-captableview-lbl)[data-tone="pos"] { fill: var(--pos); }
+:is(.fn-waterfallchart-lbl, .fn-stackedareachart-lbl, .fn-combochart-lbl, .fn-tornadochart-lbl, .fn-fanchart-lbl, .fn-timelinechart-lbl, .fn-funnelchart-lbl, .fn-captableview-lbl)[data-tone="muted"] { fill: var(--fg-2); font-weight: 500; }
+:is(.fn-waterfallchart-lbl, .fn-stackedareachart-lbl, .fn-combochart-lbl, .fn-tornadochart-lbl, .fn-fanchart-lbl, .fn-timelinechart-lbl, .fn-funnelchart-lbl, .fn-captableview-lbl)[data-num], .fn-stackedareachart-lbl tspan[data-num] { font-family: var(--font-fig); font-stretch: 84%; font-size: 13px; }
+/* a label set inside a filled mark: no halo, ink picked by the fill (surface on c1, c2, chart-bar, pos; fg on c4–c6) */
+:is(.fn-waterfallchart-lbl, .fn-timelinechart-lbl, .fn-captableview-lbl)[data-in] { stroke: none; fill: var(--surface); font-weight: 600; }
+:is(.fn-waterfallchart-lbl, .fn-timelinechart-lbl, .fn-captableview-lbl)[data-in="fg"] { fill: var(--fg); }
+:is(.fn-waterfallchart-cur, .fn-stackedareachart-cur, .fn-combochart-cur, .fn-fanchart-cur, .fn-scenariocomparechart-cur) { font-family: var(--font-bn); font-stretch: 100%; }
+:is(.fn-donutchart-summary, .fn-waterfallchart-summary, .fn-stackedareachart-summary, .fn-combochart-summary, .fn-tornadochart-summary, .fn-fanchart-summary, .fn-heatmapchart-summary, .fn-timelinechart-summary, .fn-funnelchart-summary, .fn-captableview-summary, .fn-scenariocomparechart-summary) { margin: var(--space-8) 0 0; font: 400 12.5px/1.45 var(--font-sans); color: var(--fg-2); }
+
+/* =====================================================================
+   Shared: hover and focus layer (hits, dimming, crosshair, tooltip)
+   ===================================================================== */
+:is(.fn-donutchart-hit, .fn-waterfallchart-hit, .fn-stackedareachart-hit, .fn-combochart-hit, .fn-tornadochart-hit, .fn-fanchart-hit, .fn-heatmapchart-hit, .fn-timelinechart-hit, .fn-funnelchart-hit, .fn-captableview-hit) { fill: transparent; stroke: transparent; stroke-width: 2; cursor: default; outline: none; }
+.fn :is(.fn-donutchart-hit, .fn-waterfallchart-hit, .fn-stackedareachart-hit, .fn-combochart-hit, .fn-tornadochart-hit, .fn-fanchart-hit, .fn-heatmapchart-hit, .fn-timelinechart-hit, .fn-funnelchart-hit, .fn-captableview-hit):focus-visible { outline: none; stroke: var(--focus); }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-k] { transition: opacity var(--duration-fade) ease; }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart)[data-active] [data-k]:not([data-on]):not([data-hit]) { opacity: 0.4; }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-x] { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+:is(.fn-donutchart, .fn-waterfallchart, .fn-stackedareachart, .fn-combochart, .fn-tornadochart, .fn-fanchart, .fn-heatmapchart, .fn-timelinechart, .fn-funnelchart, .fn-captableview, .fn-scenariocomparechart) [data-x][data-on] { opacity: 1; }
+:is(.fn-stackedareachart-cross, .fn-fanchart-cross) { stroke: var(--fg-2); stroke-width: 1; }
+:is(.fn-stackedareachart-dot, .fn-fanchart-dot) { fill: var(--fn-c); stroke: var(--surface); stroke-width: 2; }
+
+/* the tooltip: values lead, labels follow; keys are short line strokes */
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) {
+  --g: var(--pop); --gs: var(--pop-solid);
+  position: absolute; z-index: 40; left: 0; top: 0; min-width: 132px; max-width: 260px; padding: 8px 11px 9px; border-radius: var(--radius-10); box-shadow: var(--shadow-md);
+  display: grid; gap: 3px; font: 400 12px/1.35 var(--font-sans); color: var(--fg); pointer-events: none;
+  opacity: 0; transform: translateY(4px) scale(0.97); transform-origin: 50% 100%; transition: opacity 0.12s ease, transform 0.45s var(--spring);
+}
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip)[data-show] { opacity: 1; transform: none; }
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) > b { margin-bottom: 1px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) > span { display: grid; grid-template-columns: 10px auto minmax(0, 1fr); align-items: baseline; gap: var(--space-6); white-space: nowrap; }
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) i { align-self: center; width: 10px; height: 2.5px; border-radius: 2px; background: var(--fn-c); }
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) i:not([data-c]) { visibility: hidden; }
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) strong { font: 600 13px/1.2 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+:is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) em { font-style: normal; color: var(--fg-2); white-space: normal; }
+
+/* key swatches in HTML legends and scales (rect keys mirror the filled marks) */
+:is(.fn-donutchart-key, .fn-heatmapchart-key, .fn-captableview-key) { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--fn-c); }
+:is(.fn-donutchart-key, .fn-heatmapchart-key, .fn-captableview-key):is([data-c="5"], [data-c="6"]) { box-shadow: inset 0 0 0 0.5px var(--sep-strong); }
+
+@keyframes fn-charts-fade { from { opacity: 0; } }
+@keyframes fn-charts-grow-y { from { transform: scaleY(0); } }
+@keyframes fn-charts-grow-x { from { transform: scaleX(0); } }
+@keyframes fn-charts-draw { from { stroke-dashoffset: 1; } }
+@keyframes fn-charts-pop { from { opacity: 0; transform: scale(0.4); } }
+@keyframes fn-charts-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* =====================================================================
+   DonutChart · ownership or composition, at most 4 named parts + Other
+   ===================================================================== */
+.fn-donutchart-body { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: var(--space-24); align-items: center; }
+.fn-donutchart[data-size="sm"] .fn-donutchart-body { grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-16); }
+.fn-donutchart-slice { fill: none; stroke: var(--fn-c); stroke-width: 22; stroke-dasharray: 1; stroke-dashoffset: 0; animation: fn-charts-draw calc(var(--t, 600) * 1ms) var(--ease-count) calc(var(--d, 0) * 1ms + 150ms) backwards; }
+.fn-donutchart-cv { fill: var(--fig); font: 600 26px/1 var(--font-fig); font-stretch: 80%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; animation: fn-charts-fade 0.6s ease 0.7s backwards; }
+.fn-donutchart[data-size="sm"] .fn-donutchart-cv { font-size: 20px; }
+.fn-donutchart-cl { fill: var(--fg-2); font-size: 11.5px; font-weight: 500; animation: fn-charts-fade 0.6s ease 0.8s backwards; }
+.fn-donutchart-legend { margin: 0; padding: 0; list-style: none; }
+.fn-donutchart-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto auto; gap: var(--space-10); align-items: center; padding: 7px 0; border-top: 0.5px solid var(--sep); font: 400 13px/1.3 var(--font-sans); }
+.fn-donutchart-legend li:first-child { border-top: 0; }
+.fn-donutchart-legend span { color: var(--fg); }
+.fn-donutchart-legend b { text-align: right; color: var(--fig); font: 700 14px/1.2 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; }
+.fn-donutchart-legend em { min-width: 76px; text-align: right; font: 400 12px/1.2 var(--font-fig); font-stretch: 84%; font-style: normal; color: var(--fg-3); font-variant-numeric: tabular-nums lining-nums; }
+.fn-donutchart[data-size="sm"] .fn-donutchart-legend li { grid-template-columns: 10px minmax(0, 1fr) auto; padding: 4px 0; font-size: 12.5px; }
+.fn-donutchart-total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); margin-top: var(--space-4); padding-top: var(--space-8); border-top: 0.5px solid var(--sep-strong); font: 400 12.5px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-donutchart-total b { color: var(--fig); font: 700 14px/1.2 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; }
+
+/* =====================================================================
+   WaterfallChart · bridges (MRR movement, cash, profit)
+   ===================================================================== */
+.fn-waterfallchart-bar { fill: var(--chart-bar); transform-box: fill-box; transform-origin: 50% 100%; animation: fn-charts-grow-y 0.9s var(--ease-count) calc(var(--i, 0) * 70ms + 150ms) backwards; }
+.fn-waterfallchart-bar[data-kind="dec"] { transform-origin: 50% 0; }
+.fn-waterfallchart-bar[data-tone="pos"] { fill: var(--pos); }
+.fn-waterfallchart-bar[data-tone="caution"] { fill: var(--caution); }
+.fn-waterfallchart-bar[data-tone="neutral"] { fill: var(--c3); }
+.fn-waterfallchart-link { stroke: var(--sep-strong); stroke-width: 1; animation: fn-charts-fade 0.5s ease calc(var(--i, 0) * 70ms + 600ms) backwards; }
+.fn-waterfallchart-vals { animation: fn-charts-fade 0.6s ease 0.9s backwards; }
+.fn-waterfallchart-sub { fill: var(--fg-3); font-size: 11px; }
+
+/* =====================================================================
+   StackedAreaChart · mix over time (revenue streams)
+   ===================================================================== */
+.fn-stackedareachart-areas { animation: fn-charts-reveal var(--duration-draw) var(--ease-draw) 0.15s backwards; }
+.fn-stackedareachart-band { fill: var(--fn-c); }
+.fn-stackedareachart-gap { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linejoin: round; }
+.fn-stackedareachart-ends { animation: fn-charts-fade 0.6s ease 1.2s backwards; }
+.fn-stackedareachart-lead { stroke: var(--sep-strong); stroke-width: 1; fill: none; }
+.fn-stackedareachart-swatch { fill: var(--fn-c); }
+
+/* =====================================================================
+   ComboChart · amounts as bars, a rate as a line, in two bands on one x axis
+   ===================================================================== */
+.fn-combochart-bar { fill: var(--chart-bar); transform-box: fill-box; transform-origin: 50% 100%; animation: fn-charts-grow-y 0.9s var(--ease-count) calc(var(--i, 0) * 70ms + 150ms) backwards; }
+.fn-combochart-line { fill: none; stroke: var(--chart-line); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: fn-charts-draw var(--duration-draw) var(--ease-draw) 0.4s backwards; }
+.fn-combochart-pt { fill: var(--chart-line); stroke: var(--surface); stroke-width: 2.5; }
+.fn-combochart-band { fill: var(--fg-2); font-size: 11.5px; font-weight: 600; }
+.fn-combochart-vals { animation: fn-charts-fade 0.6s ease 0.9s backwards; }
+
+/* =====================================================================
+   TornadoChart · sensitivity of one output to each input
+   ===================================================================== */
+.fn-tornadochart-bar { transform-box: fill-box; transform-origin: 0 50%; fill: var(--pos); animation: fn-charts-grow-x 0.9s var(--ease-count) calc(var(--i, 0) * 70ms + 150ms) backwards; }
+.fn-tornadochart-bar[data-side="low"] { transform-origin: 100% 50%; fill: var(--caution); }
+.fn-tornadochart-base { stroke: var(--fg); stroke-width: 1.5; }
+.fn-tornadochart-safe { stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fn-tornadochart-vals { animation: fn-charts-fade 0.6s ease 0.9s backwards; }
+
+/* =====================================================================
+   FanChart · a forecast with its low–high range
+   ===================================================================== */
+.fn-fanchart-below { fill: var(--risk-soft); }
+.fn-fanchart-belowl { fill: var(--risk); font-size: 11px; font-weight: 600; }
+.fn-fanchart-zero { stroke: var(--sep-strong); stroke-width: 1; }
+.fn-fanchart-range { animation: fn-charts-reveal var(--duration-draw) var(--ease-draw) 0.15s backwards; }
+.fn-fanchart-band { fill: var(--chart-line); fill-opacity: 0.1; }
+.fn-fanchart-edge { fill: none; stroke: var(--c3); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.fn-fanchart-line { fill: none; stroke: var(--chart-line); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: fn-charts-draw var(--duration-draw) var(--ease-draw) 0.15s backwards; }
+.fn-fanchart-pt { fill: var(--chart-line); stroke: var(--surface); stroke-width: 2.5; }
+.fn-fanchart-ring { fill: var(--surface); stroke: var(--c3); stroke-width: 2; }
+.fn-fanchart-ring[data-tone="risk"] { stroke: var(--risk); stroke-width: 2.5; }
+.fn-fanchart-marks { animation: fn-charts-fade 0.6s ease 1.2s backwards; }
+
+/* =====================================================================
+   HeatmapChart · a grid of one measure (cohort retention)
+   ===================================================================== */
+.fn-heatmapchart-cell { fill: var(--fn-c); animation: fn-charts-fade 0.5s ease calc(var(--i, 0) * 45ms + 150ms) backwards; }
+.fn-heatmapchart-v { font: 600 13px/1 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; fill: var(--fg); pointer-events: none; animation: fn-charts-fade 0.5s ease calc(var(--i, 0) * 45ms + 300ms) backwards; }
+.fn-heatmapchart-v[data-in="surface"] { fill: var(--surface); }
+.fn-heatmapchart-count { fill: var(--fg-3); font-size: 11px; font-variant-numeric: tabular-nums lining-nums; }
+.fn-heatmapchart-scale { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6) var(--space-14); margin: var(--space-10) 0 0; padding: 0; list-style: none; font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-heatmapchart-scale li { display: inline-flex; align-items: center; gap: var(--space-6); font-variant-numeric: tabular-nums lining-nums; }
+.fn-heatmapchart-scale li:first-child { color: var(--fg-3); }
+
+/* =====================================================================
+   TimelineChart · phases on a calendar (Gantt): construction, a raise, hiring
+   ===================================================================== */
+.fn-timelinechart-bar { fill: var(--chart-bar); transform-box: fill-box; transform-origin: 0 50%; animation: fn-charts-grow-x 0.9s var(--ease-count) calc(var(--i, 0) * 90ms + 150ms) backwards; }
+.fn-timelinechart-bar[data-kind="run"] { fill: var(--c4); }
+.fn-timelinechart-ms { fill: var(--fg); stroke: var(--surface); stroke-width: 2; transform-box: fill-box; transform-origin: 50% 50%; animation: fn-charts-pop 0.6s var(--spring) calc(var(--i, 0) * 90ms + 500ms) backwards; }
+.fn-timelinechart-today { stroke: var(--fg); stroke-width: 1; }
+.fn-timelinechart-limit { stroke: var(--risk); stroke-width: 1.5; }
+.fn-timelinechart-vals { animation: fn-charts-fade 0.6s ease 0.9s backwards; }
+
+/* =====================================================================
+   FunnelChart · stage counts and step conversion
+   ===================================================================== */
+.fn-funnelchart-bar { fill: var(--fn-c); transform-box: fill-box; transform-origin: 0 50%; animation: fn-charts-grow-x 0.9s var(--ease-count) calc(var(--i, 0) * 70ms + 150ms) backwards; }
+.fn-funnelchart-rate { fill: var(--fig); font: 600 13px/1 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; }
+.fn-funnelchart-rate[data-tone="caution"] { fill: var(--caution); }
+.fn-funnelchart-of { fill: var(--fg-2); font-size: 12px; }
+.fn-funnelchart-of[data-tone="caution"] { fill: var(--caution); font-weight: 600; }
+.fn-funnelchart-vals { animation: fn-charts-fade 0.6s ease 0.9s backwards; }
+
+/* =====================================================================
+   CapTableView · ownership before and after a round, SAFE conversion, dilution, the total check
+   ===================================================================== */
+.fn-captableview-lead { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-4) var(--space-12); margin: var(--space-2) 0 var(--space-12); }
+.fn-captableview-leadl { font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-captableview-fig { --fn-roll-h: 1.15em; font: 600 27px/1.1 var(--font-fig); font-stretch: 82%; letter-spacing: -0.02em; color: var(--fig); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.fn-captableview-unit { margin-left: var(--space-4); font: 500 14px/1 var(--font-sans); font-stretch: 100%; letter-spacing: 0; color: var(--fg-2); }
+.fn-captableview-steps { margin-bottom: var(--space-10); }
+.fn-captableview-seg { fill: var(--fn-c); transform-box: fill-box; transform-origin: 0 50%; animation: fn-charts-grow-x 0.8s var(--ease-count) calc(var(--i, 0) * 60ms + 150ms) backwards; }
+.fn-captableview-vals { animation: fn-charts-fade 0.6s ease 0.9s backwards; }
+.fn-captableview-scroll { overflow-x: auto; contain: inline-size; margin: 0 calc(var(--space-18) * -1); padding: 0 var(--space-18); }
+.fn-captableview-table { width: 100%; min-width: 520px; border-collapse: collapse; font: 400 13px/1.25 var(--font-sans); }
+.fn-captableview-table :is(th, td) { padding: 6px var(--space-10); text-align: right; white-space: nowrap; vertical-align: top; font-variant-numeric: tabular-nums lining-nums; }
+.fn-captableview-table :is(th, td):first-child { padding-left: 0; text-align: left; }
+.fn-captableview-table :is(th, td):last-child { padding-right: 0; }
+.fn-captableview-table thead th { padding-top: 0; padding-bottom: var(--space-8); vertical-align: bottom; font: 600 12.5px/1.3 var(--font-sans); color: var(--fg); border-bottom: 0.5px solid var(--sep-strong); }
+.fn-captableview-table thead th:first-child { font: 500 12px/1.2 var(--font-sans); color: var(--fg-3); }
+.fn-captableview-table thead th small { display: block; margin-top: 2px; font: 400 11.5px/1.3 var(--font-sans); color: var(--fg-3); }
+.fn-captableview-table tbody tr { transition: background-color 0.15s; }
+.fn-captableview-table tbody tr:hover { background: var(--fill-2); }
+.fn-captableview-table tbody :is(th, td) { border-bottom: 0.5px solid var(--sep); }
+.fn-captableview-table tbody th { font-weight: 400; color: var(--fg); }
+.fn-captableview-holder { display: inline-flex; align-items: center; gap: var(--space-8); }
+.fn-captableview-table td b { display: block; font: 600 14.5px/1.25 var(--font-fig); font-stretch: 86%; color: var(--fig); }
+.fn-captableview-table td span { display: block; font: 400 12px/1.3 var(--font-fig); font-stretch: 86%; color: var(--fg-3); }
+.fn-captableview-none { color: var(--fg-3); }
+.fn-captableview-chg { font: 500 13px/1.25 var(--font-fig); font-stretch: 86%; color: var(--fg-2); }
+.fn-captableview-table tfoot :is(th, td) { padding-top: var(--space-8); border-top: 0.5px solid var(--sep-strong); }
+.fn-captableview-table tfoot th { font-weight: 600; color: var(--fg); }
+.fn-captableview-table tfoot td b { font-weight: 700; }
+.fn-captableview-check { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-10); padding: 9px var(--space-12); border-radius: var(--radius-10); background: var(--surface-2); font: 400 12.5px/1.4 var(--font-sans); color: var(--fg); }
+.fn-captableview-check .fn-ic { color: var(--pos); }
+.fn-captableview-check b { font-weight: 600; }
+.fn-captableview-check[data-state="fail"] { background: var(--risk-soft); color: var(--risk); }
+.fn-captableview-check[data-state="fail"] .fn-ic { color: var(--risk); }
+
+/* =====================================================================
+   ScenarioCompareChart · one metric across scenarios
+   ===================================================================== */
+.fn-scenariocomparechart-head { align-items: center; }
+.fn-scenariocomparechart-rows { margin: 0; padding: 0; list-style: none; }
+.fn-scenariocomparechart-row { display: grid; grid-template-columns: 176px minmax(0, 1fr) 76px 132px; align-items: center; gap: var(--space-14); min-height: 46px; padding: 0 var(--space-6); margin: 0 calc(var(--space-6) * -1); border-radius: var(--radius-8); transition: background-color 0.15s, opacity var(--duration-fade) ease; }
+.fn-scenariocomparechart-row:hover { background: var(--fill-2); }
+.fn-scenariocomparechart-row:focus-visible { background: var(--fill-2); }
+.fn-scenariocomparechart-name { display: grid; font: 600 13px/1.3 var(--font-sans); color: var(--fg); }
+.fn-scenariocomparechart-name small { font: 400 11.5px/1.35 var(--font-sans); color: var(--fg-2); }
+.fn-scenariocomparechart-track { height: 18px; }
+.fn-scenariocomparechart-rail { fill: var(--fill-2); }
+.fn-scenariocomparechart-bar { --p: 0.5; fill: var(--fn-c); transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform 0.8s var(--spring); animation: fn-charts-grow-x 0.9s var(--ease-count) calc(var(--i, 0) * 70ms + 150ms) backwards; }
+.fn-scenariocomparechart-safe { stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 4 3; transition: opacity var(--duration-fade) ease; }
+.fn-scenariocomparechart-safe[data-hidden] { opacity: 0; }
+.fn-scenariocomparechart-val { --fn-roll-h: 1.2em; text-align: right; white-space: nowrap; font: 600 19px/1.2 var(--font-fig); font-stretch: 82%; letter-spacing: -0.01em; color: var(--fig); font-variant-numeric: tabular-nums lining-nums; }
+.fn-scenariocomparechart-val small { margin-left: 3px; font: 500 12.5px/1 var(--font-sans); font-stretch: 100%; letter-spacing: 0; color: var(--fg-2); }
+.fn-scenariocomparechart-val .fn-scenariocomparechart-cur { margin-right: 1px; font-size: 16px; font-weight: 500; }
+.fn-scenariocomparechart-scale { position: relative; height: 16px; margin: var(--space-2) 0 0 calc(176px + var(--space-14)); margin-right: calc(76px + 132px + var(--space-14) * 2); font: 500 11px/1.4 var(--font-fig); font-stretch: 84%; color: var(--fg-3); font-variant-numeric: tabular-nums lining-nums; }
+.fn-scenariocomparechart-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.fn-scenariocomparechart-scale span:first-child { transform: none; }
+.fn-scenariocomparechart-scale span:last-child { transform: translateX(-100%); }
+.fn-scenariocomparechart-scale .fn-scenariocomparechart-safel { color: var(--fg-2); font-weight: 600; }
+
+/* =====================================================================
+   Narrow layouts
+   ===================================================================== */
+@media (max-width: 720px) {
+  .fn-donutchart-body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .fn-donutchart-body > svg { max-width: 184px; }
+  .fn-donutchart-legend { width: 100%; }
+  .fn-scenariocomparechart-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-4); padding-block: var(--space-8); }
+  .fn-scenariocomparechart-track { grid-column: 1 / -1; grid-row: 2; }
+  .fn-scenariocomparechart-row > .fn-delta { grid-column: 1 / -1; }
+  .fn-scenariocomparechart-scale { margin-left: 0; margin-right: 0; }
+  .fn-captableview-table :is(th, td) { padding-inline: var(--space-6); }
+}
+
+/* Reduced motion: the base stops every animation and transition under .fn, so marks, labels and values show at once.
+   The tooltip keeps a plain fade. */
+@media (prefers-reduced-motion: reduce) {
+  .fn :is(.fn-donutchart-tip, .fn-waterfallchart-tip, .fn-stackedareachart-tip, .fn-combochart-tip, .fn-tornadochart-tip, .fn-fanchart-tip, .fn-heatmapchart-tip, .fn-timelinechart-tip, .fn-funnelchart-tip, .fn-captableview-tip, .fn-scenariocomparechart-tip) { transform: none !important; }
+}

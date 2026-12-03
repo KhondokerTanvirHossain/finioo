@@ -1,0 +1,432 @@
+<meta charset="utf-8">
+<title>Finioo Brand Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of brand sections. The page chrome stays neutral (like the product will); the brand colours live inside the specimens. */
+:root {
+  --bg: #fbfbfc;
+  --surface: #ffffff;
+  --fg: #0b0c0e;
+  --fg-2: #50545c;
+  --line: #e4e5e8;
+  --chip: #f1f2f4;
+  /* Brand, from the designer's sheets */
+  --fox-green: #1d4a36;
+  --fox-orange: #e8862a;
+  --fox-orange-deep: #c96a14;
+  --fox-cream: #fbf7ef;
+  --fox-white: #fffaf2;
+  --fox-ink: #17241e;
+  --night: #0d1210;
+  --night-ink: #f3efe6;
+  /* Live-preview tokens (follow the page theme) */
+  --mm-ink: var(--fg);
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --brand: "Outfit", "Geist", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c0d0f; --surface: #141518; --fg: #ececee; --fg-2: #a3a6ad; --line: #26282d; --chip: #1c1e22; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c0d0f; --surface: #141518; --fg: #ececee; --fg-2: #a3a6ad; --line: #26282d; --chip: #1c1e22; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+header { display: grid; gap: 10px; max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+h1 { font: 600 34px/1.15 var(--sans); letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+h2 { font: 600 22px/1.3 var(--sans); letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+h3 { font: 600 15px/1.4 var(--sans); margin: 0; }
+p { margin: 0; }
+.muted { color: var(--fg-2); }
+section { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; max-width: 72ch; }
+.grid { display: grid; gap: 12px; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.cap { font: 500 12px/1.4 var(--mono); color: var(--fg-2); letter-spacing: .02em; }
+
+/* Specimen tiles: fixed brand grounds, independent of page theme */
+.tile { border-radius: 12px; min-height: 150px; display: grid; place-items: center; padding: 20px; }
+.t-cream { background: var(--fox-cream); color: var(--fox-green); }
+.t-white { background: #ffffff; color: var(--fox-ink); box-shadow: inset 0 0 0 1px #e7e3da; }
+.t-night { background: var(--night); color: var(--night-ink); }
+.t-green { background: var(--fox-green); color: var(--fox-white); }
+.wm { width: min(360px, 100%); height: auto; overflow: visible; }
+.wm text { font-family: var(--brand); font-weight: 600; }
+
+/* App icons */
+.icons { display: flex; gap: 18px; align-items: end; flex-wrap: wrap; }
+.icon { border-radius: 22.5%; display: grid; place-items: center; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.06); }
+.icon svg { width: 100%; height: 100%; }
+.i-lg { width: 112px; height: 112px; } .i-md { width: 64px; height: 64px; } .i-sm { width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.icon-opt { display: grid; gap: 10px; }
+.pick { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--fg); color: var(--bg); border-radius: 999px; padding: 5px 9px; justify-self: start; }
+
+/* Mini mascot: the glasses */
+.mm-stage { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; }
+.mm-hero { border-radius: 16px; min-height: 240px; display: grid; place-items: center; padding: 24px; background: var(--chip); }
+.mm { width: 220px; height: auto; overflow: visible; color: var(--mm-ink); }
+.mm .lens { fill: none; stroke: currentColor; stroke-width: 7; }
+.mm .bridge { stroke: var(--fox-orange); stroke-width: 7; stroke-linecap: round; }
+.mm .ring { fill: none; stroke: var(--fox-orange); stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mm .pupils { transform-box: view-box; transition: transform 380ms cubic-bezier(.3,1.4,.5,1); }
+.mm .pupil { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform 300ms cubic-bezier(.3,1.4,.5,1), opacity 160ms; }
+.mm .happy { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; opacity: 0; transition: opacity 160ms; }
+.mm .frame { transform-box: view-box; transform-origin: 60px 30px; }
+.mm .ear { fill: var(--fox-orange); opacity: 0; transition: opacity 200ms; }
+.mm.show-ears .ear { opacity: 1; }
+/* states */
+.mm[data-state="idle"] .pupil { animation: blink 4.2s infinite; }
+.mm[data-state="glance"] .pupils { transform: translate(8px, 2px); }
+.mm[data-state="glance"] .pupil { animation: blink 4.2s 1s infinite; }
+.mm[data-state="think"] .pupils { animation: think 2.4s ease-in-out infinite; }
+.mm[data-state="think"] .pupil { transform: scaleY(.45); }
+.mm[data-state="listen"] .ring { animation: ring 1.6s ease-out infinite; }
+.mm[data-state="listen"] .ring.r2 { animation-delay: .8s; }
+.mm[data-state="listen"] .bridge { animation: glow 1.6s ease-in-out infinite; }
+.mm[data-state="alert"] .pupil { transform: scale(1.45); }
+.mm[data-state="alert"] .frame { animation: hop 520ms cubic-bezier(.3,.7,.4,1) 1; }
+.mm[data-state="happy"] .pupil { opacity: 0; }
+.mm[data-state="happy"] .happy { opacity: 1; }
+.mm[data-state="happy"] .frame { animation: hop 620ms cubic-bezier(.3,.7,.4,1) 2; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 95.5% { transform: scaleY(.08) } }
+@keyframes think { 0%, 100% { transform: translate(-6px, -5px) } 50% { transform: translate(5px, -6px) } }
+@keyframes ring { 0% { opacity: .9; transform: scale(1) } 100% { opacity: 0; transform: scale(1.55) } }
+@keyframes glow { 0%, 100% { stroke: var(--fox-orange) } 50% { stroke: var(--fox-orange-deep) } }
+@keyframes hop { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-6px) } 65% { transform: translateY(1px) } }
+
+.states { display: grid; gap: 8px; align-content: start; }
+.st { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; }
+.st:hover { background: var(--chip); }
+.st .mm { width: 84px; }
+.st[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.st b { font: 600 14px/1.3 var(--sans); }
+.st span { font-size: 13px; color: var(--fg-2); line-height: 1.45; }
+.toggle { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--fg-2); }
+.toggle input { width: 16px; height: 16px; accent-color: var(--fox-orange); }
+
+/* Fox head */
+.fox { width: 100%; max-width: 150px; height: auto; overflow: visible; }
+.fox .fur { fill: var(--fox-orange); }
+.fox .fur-deep { fill: var(--fox-orange-deep); }
+.fox .cream { fill: var(--fox-white); }
+.fox .ink { fill: var(--fox-ink); }
+.fox .lens { fill: rgba(255,255,255,.35); stroke: var(--fox-ink); stroke-width: 5; }
+.fox .bridge { stroke: var(--fox-ink); stroke-width: 5; stroke-linecap: round; }
+.fox .pupil { fill: var(--fox-ink); transform-box: fill-box; transform-origin: center; }
+.fox .happy { fill: none; stroke: var(--fox-ink); stroke-width: 4.5; stroke-linecap: round; }
+.fox-tile { border-radius: 12px; display: grid; place-items: center; padding: 18px 12px 10px; }
+
+/* In-app preview */
+.app-prev { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); min-height: 300px; }
+.chat { border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.chat-h { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.chat-h .mm { width: 46px; }
+.chat-h b { font: 600 14px var(--sans); }
+.chat-h small { display: block; font-size: 12px; color: var(--fg-2); }
+.msgs { padding: 14px; display: grid; gap: 10px; align-content: start; font-size: 14px; }
+.bub { max-width: 90%; padding: 8px 12px; border-radius: 14px; background: var(--chip); }
+.bub.me { justify-self: end; background: var(--fg); color: var(--bg); }
+.compose { margin: 10px 14px 14px; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: 13px; color: var(--fg-2); display: flex; justify-content: space-between; gap: 10px; }
+kbd { font: 500 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--fg-2); }
+.panel { padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.kpi small { display: block; font-size: 12px; color: var(--fg-2); }
+.kpi b { font: 600 22px/1.3 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kpi .dn { color: #c2410c; font-size: 12px; font-weight: 500; }
+.rec { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 14px; }
+.btn { border: 0; border-radius: 8px; padding: 6px 12px; font: 600 13px var(--sans); background: var(--fg); color: var(--bg); cursor: pointer; white-space: nowrap; }
+
+/* Palette */
+.sw { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.sw .chip-c { height: 74px; }
+.sw .meta { padding: 10px 12px; display: grid; gap: 2px; background: var(--surface); }
+.sw .meta b { font-size: 14px; }
+.sw .meta code { font: 500 12px var(--mono); color: var(--fg-2); }
+
+.note { background: var(--chip); border-radius: 12px; padding: 12px 16px; max-width: 76ch; }
+footer { color: var(--fg-2); font-size: 14px; max-width: 76ch; border-top: 1px solid var(--line); padding-top: 20px; }
+:focus-visible { outline: 3px solid var(--fox-orange); outline-offset: 2px; border-radius: 10px; }
+
+@media (max-width: 820px) {
+  .g4, .g5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: minmax(0, 1fr); }
+  .mm-stage, .app-prev { grid-template-columns: minmax(0, 1fr); }
+  .chat { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 480px) { h1 { font-size: 27px; } .kpis { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm *, .mm, .fox * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<!-- Reusable symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Fox head, flat geometric, in the designer's style; eyes are separate so they can take states -->
+    <symbol id="fox-head" viewBox="0 0 200 190">
+      <path fill="#e8862a" d="M28 18 L72 70 L128 70 L172 18 L178 98 Q176 118 160 130 L100 176 L40 130 Q24 118 22 98 Z"/>
+      <path fill="#c96a14" d="M40 36 L66 68 L52 74 Z M160 36 L134 68 L148 74 Z"/>
+      <path fill="#fffaf2" d="M30 104 Q62 102 82 124 L100 150 L118 124 Q138 102 170 104 Q166 124 150 136 L100 176 L50 136 Q34 124 30 104 Z"/>
+      <ellipse fill="#17241e" cx="100" cy="148" rx="9" ry="6.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Finioo · Brand · Round 2</span>
+    <h1>The fox with glasses, as a working system</h1>
+    <p class="muted">Built from the designer's sheets: the fox, the glasses as the "oo", forest green and fox orange. This page turns that idea into a wordmark, app icons, an animated in-app mascot and a fox head with expressions. It is a first vector pass for the designer to correct, not a replacement for her drawing.</p>
+  </header>
+
+  <!-- 1. Wordmark -->
+  <section aria-labelledby="s-wm">
+    <div class="sec-head">
+      <h2 id="s-wm">1 · Wordmark</h2>
+      <p class="muted">"Fini" in a geometric sans; the "oo" are the fox's glasses, joined by an orange bridge. The bridge is the brand's single accent. Top row: plain glasses. Bottom row: with small fox ear tips, for places where the fox needs to be recognised without the mascot.</p>
+    </div>
+    <div class="grid g4" id="wm-plain"></div>
+    <div class="grid g4" id="wm-ears"></div>
+    <p class="cap">Lettering uses the Outfit typeface as a stand-in. The final logo will be outlined vector paths, so it never depends on a font.</p>
+  </section>
+
+  <!-- 2. App icon -->
+  <section aria-labelledby="s-icon">
+    <div class="sec-head">
+      <h2 id="s-icon">2 · App icon</h2>
+      <p class="muted">The glasses on their own, as you asked, and the same with ear tips so it reads as the fox, not an optician. Each option is shown at home-screen size, dock size and favicon size.</p>
+    </div>
+    <div class="grid g4" id="icons"></div>
+  </section>
+
+  <!-- 3. Mini mascot -->
+  <section aria-labelledby="s-mm">
+    <div class="sec-head">
+      <h2 id="s-mm">3 · The mascot inside the app: just the glasses</h2>
+      <p class="muted">Inside the product the fox appears only as its glasses, beside the chat. They react to what is happening, so the AI feels present without a cartoon on screen. Pick a state to see it move. It follows the page's light or dark theme.</p>
+    </div>
+    <div class="mm-stage">
+      <div class="mm-hero"><svg class="mm" id="mm-main" data-state="idle" viewBox="0 0 120 64" role="img" aria-label="Finioo glasses mascot"></svg></div>
+      <div class="states" id="states">
+        <label class="toggle"><input type="checkbox" id="ears-toggle"> Show fox ear tips</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Fox head -->
+  <section aria-labelledby="s-fox">
+    <div class="sec-head">
+      <h2 id="s-fox">4 · The fox: welcome screens, onboarding, empty states</h2>
+      <p class="muted">The full fox appears where there is room for warmth: the first welcome, onboarding, empty screens, the website. Its glasses use the same expressions as the in-app glasses, so both read as one character.</p>
+    </div>
+    <div class="grid g5" id="foxes"></div>
+    <p class="note">The full-body poses from the designer's sheet (holding a tablet, at the laptop, arms crossed, presenting a chart) should be redrawn by her as SVG. Hand-coded illustration would not match her quality. The head above is the reusable core they would share.</p>
+  </section>
+
+  <!-- 5. In the product -->
+  <section aria-labelledby="s-app">
+    <div class="sec-head">
+      <h2 id="s-app">5 · How it sits in the product</h2>
+      <p class="muted">The product stays neutral and minimal; the brand shows up as the glasses in the chat header and one orange accent. This preview follows the page theme.</p>
+    </div>
+    <div class="app-prev">
+      <div class="chat">
+        <div class="chat-h"><svg class="mm" id="mm-chat" data-state="glance" viewBox="0 0 120 64" aria-hidden="true"></svg><div><b>Finioo</b><small>looking at your runway</small></div></div>
+        <div class="msgs">
+          <div class="bub">Your runway fell from 9 to 7 months, mostly because churn rose to 3.5%.</div>
+          <div class="bub me">Move the two Feb hires to April</div>
+          <div class="bub">Done. 2 changes. Runway is now 8.4 months. <u>Undo</u></div>
+        </div>
+        <div class="compose"><span>Ask Finioo…</span><span>hold <kbd>⌥</kbd> to speak</span></div>
+      </div>
+      <div class="panel">
+        <div class="kpis">
+          <div class="kpi"><small>Runway</small><b>8.4 mo</b></div>
+          <div class="kpi"><small>Cash zero</small><b>Jun 2027</b></div>
+          <div class="kpi"><small>MRR</small><b>৳1.6 L</b></div>
+        </div>
+        <div class="rec"><span>Start your raise by <b>December</b>: runway is under the 9-month line.</span><button class="btn" type="button">See plan</button></div>
+        <div class="rec"><span>Annual plans at 15% off bring <b>৳4.8 L</b> forward.</span><button class="btn" type="button">Apply</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Palette -->
+  <section aria-labelledby="s-pal">
+    <div class="sec-head">
+      <h2 id="s-pal">6 · Brand colours (from the designer's sheets)</h2>
+      <p class="muted">These are brand colours for the logo, icon, mascot and marketing. Inside the product, the interface stays mostly neutral and uses fox orange as the one accent; the full product palette comes later in the design-system step.</p>
+    </div>
+    <div class="grid g5">
+      <div class="sw"><div class="chip-c" style="background:var(--fox-green)"></div><div class="meta"><b>Forest green</b><code>#1D4A36</code></div></div>
+      <div class="sw"><div class="chip-c" style="background:var(--fox-orange)"></div><div class="meta"><b>Fox orange</b><code>#E8862A</code></div></div>
+      <div class="sw"><div class="chip-c" style="background:var(--fox-cream)"></div><div class="meta"><b>Cream</b><code>#FBF7EF</code></div></div>
+      <div class="sw"><div class="chip-c" style="background:var(--fox-ink)"></div><div class="meta"><b>Fox ink</b><code>#17241E</code></div></div>
+      <div class="sw"><div class="chip-c" style="background:var(--night)"></div><div class="meta"><b>Night</b><code>#0D1210</code></div></div>
+    </div>
+  </section>
+
+  <footer>For the designer: please correct anything here (letter shapes, the glasses' weight, the ear tips, the fox's proportions), and send the final logo, icon and mascot poses as SVG, including a version for dark backgrounds.</footer>
+</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+
+  // ---------- Wordmark ----------
+  // "Fini" is set as text; the glasses are placed after the text is measured, so spacing is exact for the loaded font.
+  function wordmark({ ears }) {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("class", "wm");
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", "Finioo");
+    s.innerHTML = `<text x="0" y="100" font-size="100" fill="currentColor" letter-spacing="-2">Fini</text><g class="g"></g>`;
+    s.dataset.ears = ears ? "1" : "";
+    return s;
+  }
+  function placeGlasses(s) {
+    const t = s.querySelector("text");
+    let bb;
+    try { bb = t.getBBox(); } catch (e) { return; }
+    if (!bb || !bb.width) return;
+    const sw = 11, r = 22, gap = 5, bridge = 9;          // stroke, inner radius, gap after "i", bridge length
+    const outer = r + sw / 2, cy = 100 - 27;              // sit on the baseline, centred on the x-height
+    const c1 = bb.x + bb.width + gap + outer, c2 = c1 + 2 * outer + bridge;
+    let ears = "";
+    if (s.dataset.ears) {
+      const ear = (cx, dir) => { const x = cx + dir * 6, y = cy - outer + 1; return `<path d="M${x - 9} ${y + 4} L${x + dir * 9} ${y - 18} L${x + 10} ${y + 2} Z" fill="var(--fox-orange)"/>`; };
+      ears = ear(c1, -1) + ear(c2, 1);
+    }
+    s.querySelector(".g").innerHTML = `${ears}
+      <circle cx="${c1}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="${sw}"/>
+      <circle cx="${c2}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="${sw}"/>
+      <line x1="${c1 + outer - 1}" y1="${cy - 3}" x2="${c2 - outer + 1}" y2="${cy - 3}" stroke="var(--fox-orange)" stroke-width="${sw - 2}" stroke-linecap="round"/>`;
+    const top = s.dataset.ears ? 0 : 18;
+    s.setAttribute("viewBox", `${bb.x - 4} ${top} ${c2 + outer + 8 - bb.x} ${112 - top}`);
+  }
+  const grounds = [["t-cream", "On cream"], ["t-white", "On white"], ["t-night", "On dark"], ["t-green", "On green"]];
+  function fillWordmarks(id, ears) {
+    const host = document.getElementById(id);
+    grounds.forEach(([cls, label]) => {
+      const card = document.createElement("div"); card.className = "card";
+      const tile = document.createElement("div"); tile.className = "tile " + cls;
+      tile.appendChild(wordmark({ ears }));
+      const cap = document.createElement("div"); cap.className = "cap"; cap.textContent = label + (ears ? " · with ears" : "");
+      card.append(tile, cap); host.appendChild(card);
+    });
+  }
+  fillWordmarks("wm-plain", false);
+  fillWordmarks("wm-ears", true);
+
+  // ---------- App icons ----------
+  function glassesIcon({ bg, ink, ears, pupils }) {
+    const cx1 = 37, cx2 = 63, cy = 54, r = 11.5, sw = 5.5;
+    const e = ears ? `<path d="M24 41 L28 24 L38 38 Z" fill="var(--fox-orange)"/><path d="M76 41 L72 24 L62 38 Z" fill="var(--fox-orange)"/>` : "";
+    const p = pupils ? `<circle cx="${cx1 + 2.5}" cy="${cy - 1.5}" r="3.6" fill="${ink}"/><circle cx="${cx2 + 2.5}" cy="${cy - 1.5}" r="3.6" fill="${ink}"/>` : "";
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${e}
+      <circle cx="${cx1}" cy="${cy}" r="${r}" fill="none" stroke="${ink}" stroke-width="${sw}"/>
+      <circle cx="${cx2}" cy="${cy}" r="${r}" fill="none" stroke="${ink}" stroke-width="${sw}"/>
+      <line x1="${cx1 + r + 2}" y1="${cy - 2}" x2="${cx2 - r - 2}" y2="${cy - 2}" stroke="var(--fox-orange)" stroke-width="${sw - 1}" stroke-linecap="round"/>${p}</svg>`;
+  }
+  function foxIcon(bg) {
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>
+      <svg x="17" y="16" width="66" height="66" viewBox="0 0 200 190" class="fox"><use href="#fox-head"/>
+      <circle cx="74" cy="100" r="20" fill="rgba(255,255,255,.35)" stroke="#17241e" stroke-width="6"/><circle cx="126" cy="100" r="20" fill="rgba(255,255,255,.35)" stroke="#17241e" stroke-width="6"/>
+      <line x1="94" y1="98" x2="106" y2="98" stroke="#17241e" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="77" cy="98" r="6" fill="#17241e"/><circle cx="129" cy="98" r="6" fill="#17241e"/></svg></svg>`;
+  }
+  const ICONS = [
+    { name: "Glasses", note: "Exactly as you asked: the glasses alone.", make: () => glassesIcon({ bg: "#1d4a36", ink: "#fffaf2" }) },
+    { name: "Glasses + ears", note: "Ear tips make it the fox, not an optician.", pick: true, make: () => glassesIcon({ bg: "#1d4a36", ink: "#fffaf2", ears: true, pupils: true }) },
+    { name: "Glasses + ears, dark", note: "Night version; matches the product's dark mode.", make: () => glassesIcon({ bg: "#0d1210", ink: "#f3efe6", ears: true, pupils: true }) },
+    { name: "Fox head", note: "Warmest; best for the website and stores, busier at small sizes.", make: () => foxIcon("#1d4a36") },
+  ];
+  const ih = document.getElementById("icons");
+  ICONS.forEach((o) => {
+    const card = document.createElement("div"); card.className = "card icon-opt";
+    card.innerHTML = `${o.pick ? '<span class="pick">My pick</span>' : ""}<h3>${o.name}</h3>
+      <div class="icons"><div class="icon i-lg">${o.make()}</div><div class="icon i-md">${o.make()}</div><div class="icon i-sm">${o.make()}</div></div>
+      <p class="muted" style="font-size:13px">${o.note}</p>`;
+    ih.appendChild(card);
+  });
+
+  // ---------- Mini mascot ----------
+  const MM = `<g class="frame">
+      <path class="ear" d="M14 18 L18 1 L30 14 Z"/><path class="ear" d="M106 18 L102 1 L90 14 Z"/>
+      <circle class="ring" cx="34" cy="34" r="22"/><circle class="ring" cx="86" cy="34" r="22"/>
+      <circle class="ring r2" cx="34" cy="34" r="22"/><circle class="ring r2" cx="86" cy="34" r="22"/>
+      <circle class="lens" cx="34" cy="34" r="22"/><circle class="lens" cx="86" cy="34" r="22"/>
+      <line class="bridge" x1="59" y1="31" x2="61" y2="31"/>
+      <g class="pupils"><circle class="pupil" cx="36" cy="32" r="7"/><circle class="pupil" cx="88" cy="32" r="7"/></g>
+      <path class="happy" d="M26 37 Q34 26 42 37"/><path class="happy" d="M78 37 Q86 26 94 37"/>
+    </g>`;
+  document.querySelectorAll("svg.mm").forEach((s) => { s.innerHTML = MM; });
+
+  const STATES = [
+    ["idle", "Idle", "Calm. Blinks now and then."],
+    ["glance", "Glance", "Looks at the number being discussed."],
+    ["think", "Thinking", "Squints and looks around while it calculates or researches."],
+    ["listen", "Listening", "You're holding ⌥. Rings pulse like a voice orb."],
+    ["alert", "Alert", "Eyes widen. Something needs your attention (runway, DSCR)."],
+    ["happy", "Done", "A small hop and smiling eyes when a change is applied."],
+  ];
+  const sh = document.getElementById("states");
+  const main = document.getElementById("mm-main");
+  STATES.forEach(([key, label, desc], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "st"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = `<svg class="mm" data-state="${key}" viewBox="0 0 120 64" aria-hidden="true">${MM}</svg><div><b>${label}</b><br><span>${desc}</span></div>`;
+    b.addEventListener("click", () => {
+      sh.querySelectorAll(".st").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      main.dataset.state = "idle";
+      requestAnimationFrame(() => requestAnimationFrame(() => { main.dataset.state = key; }));
+    });
+    sh.insertBefore(b, sh.lastElementChild);
+  });
+  sh.appendChild(sh.querySelector(".toggle"));
+  const earsT = document.getElementById("ears-toggle");
+  earsT.addEventListener("change", () => document.querySelectorAll("svg.mm").forEach((s) => s.classList.toggle("show-ears", earsT.checked)));
+
+  // ---------- Fox head with expressions ----------
+  const FOX_STATES = [
+    ["idle", "Neutral", "#fbf7ef"],
+    ["glance", "Looking", "#fbf7ef"],
+    ["think", "Thinking", "#fbf7ef"],
+    ["alert", "Alert", "#fbf7ef"],
+    ["happy", "Happy", "#1d4a36"],
+  ];
+  const eyes = (st) => {
+    const L = 74, R = 126, Y = 100;
+    let px = 3, py = -2, ry = 6;
+    if (st === "glance") { px = 8; py = 1; }
+    if (st === "think") { px = -5; py = -6; ry = 3; }
+    if (st === "alert") { ry = 8.5; px = 0; py = 0; }
+    const pup = st === "happy"
+      ? `<path class="happy" d="M${L - 9} ${Y + 3} Q${L} ${Y - 8} ${L + 9} ${Y + 3}"/><path class="happy" d="M${R - 9} ${Y + 3} Q${R} ${Y - 8} ${R + 9} ${Y + 3}"/>`
+      : `<ellipse class="pupil" cx="${L + px}" cy="${Y + py}" rx="${st === "alert" ? 8.5 : 6}" ry="${ry}"/><ellipse class="pupil" cx="${R + px}" cy="${Y + py}" rx="${st === "alert" ? 8.5 : 6}" ry="${ry}"/>`;
+    return `<circle class="lens" cx="${L}" cy="${Y}" r="20"/><circle class="lens" cx="${R}" cy="${Y}" r="20"/>
+      <line class="bridge" x1="94" y1="98" x2="106" y2="98"/>${pup}`;
+  };
+  const fh = document.getElementById("foxes");
+  FOX_STATES.forEach(([st, label, bg]) => {
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<div class="fox-tile" style="background:${bg}"><svg class="fox" viewBox="0 0 200 190" role="img" aria-label="Fox, ${label.toLowerCase()}"><use href="#fox-head"/>${eyes(st)}</svg></div><div class="cap">${label}</div>`;
+    fh.appendChild(card);
+  });
+
+  // Place wordmark glasses once the brand font is ready (and again on resize-safe fallback).
+  const place = () => document.querySelectorAll("svg.wm").forEach(placeGlasses);
+  place();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  setTimeout(place, 1200);
+})();
+</script>

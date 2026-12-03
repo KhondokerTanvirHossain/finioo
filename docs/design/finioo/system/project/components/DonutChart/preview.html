@@ -1,0 +1,136 @@
+<!-- @dsCard group="Charts" height=630 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DonutChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv { max-width: 760px; }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Cap-table ownership after seed · slices draw in on mount; hover or focus a slice · example values</p>
+      <button type="button" class="fn-button" data-replay="dc-1"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-donutchart" id="dc-1" data-chart>
+      <div class="fn-donutchart-head"><h3><span id="dc-1-t">Ownership after the seed round</span></h3><div class="fn-donutchart-meta"><span>Fully diluted</span></div></div>
+      <div class="fn-donutchart-body">
+        <svg class="fn-donutchart-svg" viewBox="0 0 184 184" role="group" aria-labelledby="dc-1-t dc-1-sum"><path class="fn-donutchart-slice" data-c="1" data-k="0" style="--d:0;--t:576" d="M93,12.01A80,80 0 1 1 13.61,107.97" pathLength="1"/><path class="fn-donutchart-slice" data-c="2" data-k="1" style="--d:576;--t:160" d="M13.24,106.01A80,80 0 0 1 33,37.97" pathLength="1"/><path class="fn-donutchart-slice" data-c="3" data-k="2" style="--d:696;--t:160" d="M34.37,36.51A80,80 0 0 1 76.03,13.61" pathLength="1"/><path class="fn-donutchart-slice" data-c="4" data-k="3" style="--d:776;--t:160" d="M77.99,13.24A80,80 0 0 1 91,12.01" pathLength="1"/><text class="fn-donutchart-cv" x="92" y="95" text-anchor="middle">72.0%</text><text class="fn-donutchart-cl" x="92" y="115.1" text-anchor="middle">founders</text><path class="fn-donutchart-hit" data-hit data-k="0" data-tip-title="Founders" data-tip="[[&quot;1&quot;, &quot;72.0%&quot;, &quot;fully diluted&quot;], [&quot;&quot;, &quot;9,000,000&quot;, &quot;shares&quot;]]" role="img" aria-label="Founders: 72.0%, 9,000,000 shares" d="M92,-3A95,95 0 1 1 -1.32,109.8L28.15,104.18A65,65 0 1 0 92,27Z"/><path class="fn-donutchart-hit" data-hit data-k="1" data-tip-title="Seed investors" data-tip="[[&quot;2&quot;, &quot;15.0%&quot;, &quot;fully diluted&quot;], [&quot;&quot;, &quot;1,875,000&quot;, &quot;shares&quot;]]" role="img" aria-label="Seed investors: 15.0%, 1,875,000 shares" d="M-1.32,109.8A95,95 0 0 1 22.75,26.97L44.62,47.5A65,65 0 0 0 28.15,104.18Z"/><path class="fn-donutchart-hit" data-hit data-k="2" data-tip-title="ESOP pool" data-tip="[[&quot;3&quot;, &quot;10.0%&quot;, &quot;fully diluted&quot;], [&quot;&quot;, &quot;1,250,000&quot;, &quot;shares&quot;]]" role="img" aria-label="ESOP pool: 10.0%, 1,250,000 shares" d="M22.75,26.97A95,95 0 0 1 74.2,-1.32L79.82,28.15A65,65 0 0 0 44.62,47.5Z"/><path class="fn-donutchart-hit" data-hit data-k="3" data-tip-title="SAFE holders" data-tip="[[&quot;4&quot;, &quot;3.0%&quot;, &quot;fully diluted&quot;], [&quot;&quot;, &quot;375,000&quot;, &quot;shares&quot;]]" role="img" aria-label="SAFE holders: 3.0%, 375,000 shares" d="M74.2,-1.32A95,95 0 0 1 92,-3L92,27A65,65 0 0 0 79.82,28.15Z"/></svg>
+        <div>
+          <ul class="fn-donutchart-legend"><li data-k="0"><i class="fn-donutchart-key" data-c="1" aria-hidden="true"></i><span>Founders</span><b>72.0%</b><em>9,000,000</em></li><li data-k="1"><i class="fn-donutchart-key" data-c="2" aria-hidden="true"></i><span>Seed investors</span><b>15.0%</b><em>1,875,000</em></li><li data-k="2"><i class="fn-donutchart-key" data-c="3" aria-hidden="true"></i><span>ESOP pool</span><b>10.0%</b><em>1,250,000</em></li><li data-k="3"><i class="fn-donutchart-key" data-c="4" aria-hidden="true"></i><span>SAFE holders</span><b>3.0%</b><em>375,000</em></li></ul>
+          <div class="fn-donutchart-total"><span>Fully diluted shares</span><b>12,500,000</b></div>
+        </div>
+      </div>
+      <p class="fn-donutchart-summary" id="dc-1-sum">Founders keep 72.0% after the seed round. Seed investors hold 15.0%, the ESOP pool 10.0% and SAFE holders 3.0%.</p>
+      <div class="fn-donutchart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+  <section>
+    <p class="pv-label">Compact · beside a KPI row · example values</p>
+    <div class="fn-donutchart" id="dc-2" data-size="sm" data-chart style="max-width:360px">
+      <div class="fn-donutchart-head"><h3><span id="dc-2-t">Who owns the company</span></h3><div class="fn-donutchart-meta"></div></div>
+      <div class="fn-donutchart-body">
+        <svg class="fn-donutchart-svg" viewBox="0 0 112 112" role="group" aria-labelledby="dc-2-t dc-2-sum"><path class="fn-donutchart-slice" data-c="1" data-k="0" style="--d:0;--t:576" d="M57,9.01A47,47 0 1 1 10.03,65.79" pathLength="1"/><path class="fn-donutchart-slice" data-c="2" data-k="1" style="--d:576;--t:160" d="M9.66,63.82A47,47 0 0 1 21.06,24.56" pathLength="1"/><path class="fn-donutchart-slice" data-c="3" data-k="2" style="--d:696;--t:160" d="M22.43,23.1A47,47 0 0 1 46.21,10.03" pathLength="1"/><path class="fn-donutchart-slice" data-c="4" data-k="3" style="--d:776;--t:160" d="M48.18,9.66A47,47 0 0 1 55,9.01" pathLength="1"/><text class="fn-donutchart-cv" x="56" y="59" text-anchor="middle">72.0%</text><text class="fn-donutchart-cl" x="56" y="75.4" text-anchor="middle">founders</text><path class="fn-donutchart-hit" data-hit data-k="0" data-tip-title="Founders" data-tip="[[&quot;1&quot;, &quot;72.0%&quot;, &quot;fully diluted&quot;]]" role="img" aria-label="Founders: 72.0%" d="M56,-3A59,59 0 1 1 -1.95,67.06L21.62,62.56A35,35 0 1 0 56,21Z"/><path class="fn-donutchart-hit" data-hit data-k="1" data-tip-title="Seed investors" data-tip="[[&quot;2&quot;, &quot;15.0%&quot;, &quot;fully diluted&quot;]]" role="img" aria-label="Seed investors: 15.0%" d="M-1.95,67.06A59,59 0 0 1 12.99,15.61L30.49,32.04A35,35 0 0 0 21.62,62.56Z"/><path class="fn-donutchart-hit" data-hit data-k="2" data-tip-title="ESOP pool" data-tip="[[&quot;3&quot;, &quot;10.0%&quot;, &quot;fully diluted&quot;]]" role="img" aria-label="ESOP pool: 10.0%" d="M12.99,15.61A59,59 0 0 1 44.94,-1.95L49.44,21.62A35,35 0 0 0 30.49,32.04Z"/><path class="fn-donutchart-hit" data-hit data-k="3" data-tip-title="SAFE holders" data-tip="[[&quot;4&quot;, &quot;3.0%&quot;, &quot;fully diluted&quot;]]" role="img" aria-label="SAFE holders: 3.0%" d="M44.94,-1.95A59,59 0 0 1 56,-3L56,21A35,35 0 0 0 49.44,21.62Z"/></svg>
+        <ul class="fn-donutchart-legend"><li data-k="0"><i class="fn-donutchart-key" data-c="1" aria-hidden="true"></i><span>Founders</span><b>72.0%</b></li><li data-k="1"><i class="fn-donutchart-key" data-c="2" aria-hidden="true"></i><span>Seed investors</span><b>15.0%</b></li><li data-k="2"><i class="fn-donutchart-key" data-c="3" aria-hidden="true"></i><span>ESOP pool</span><b>10.0%</b></li><li data-k="3"><i class="fn-donutchart-key" data-c="4" aria-hidden="true"></i><span>SAFE holders</span><b>3.0%</b></li></ul>
+      </div>
+      <p class="fn-donutchart-summary" id="dc-2-sum">Founders 72.0%, seed investors 15.0%, ESOP pool 10.0%, SAFE holders 3.0%.</p>
+      <div class="fn-donutchart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+<script>
+/* Chart hover and focus layer (preview copy of the contract in 50-charts.css).
+   card[data-chart] > [data-tip-box]; marks [data-hit][data-k] with data-tip-title, data-tip (JSON rows: tone, value, label)
+   and an aria-label. The tooltip follows the pointer, or sits over the focused mark. One tab stop per chart; arrows move (by row and column on grids), Home/End jump, Escape hides.
+   Tooltip text is set with textContent only. */
+const fnChart = (() => {
+  "use strict";
+  const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+  function setup(card) {
+    const box = card.querySelector("[data-tip-box]");
+    const hits = [...card.querySelectorAll("[data-hit]")];
+    if (!box || !hits.length) return;
+    let cur = null;
+    const linked = (k) => card.querySelectorAll(`[data-k="${k}"], [data-x="${k}"]`);
+    const hide = () => {
+      if (!cur) return;
+      linked(cur.dataset.k).forEach((m) => m.removeAttribute("data-on"));
+      card.removeAttribute("data-active"); box.removeAttribute("data-show"); cur = null;
+    };
+    const place = (pt) => {
+      const cb = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x, top;
+      if (pt) { x = pt.clientX - cb.left; top = pt.clientY - cb.top - h - 14; if (top < 4) top = pt.clientY - cb.top + 20; }
+      else {
+        const hb = (cur.querySelector("[data-anchor]") || cur).getBoundingClientRect();
+        x = hb.left + hb.width / 2 - cb.left; top = hb.top - cb.top - h - 8;
+        if (top < 4) top = hb.bottom - cb.top + 8;
+      }
+      box.style.left = Math.max(6, Math.min(cb.width - w - 6, x - w / 2)) + "px";
+      box.style.top = top + "px";
+    };
+    const show = (hit, pt) => {
+      if (cur === hit) { if (pt) place(pt); return; }
+      hide(); cur = hit;
+      card.setAttribute("data-active", "");
+      linked(hit.dataset.k).forEach((m) => m.setAttribute("data-on", ""));
+      box.textContent = "";
+      box.append(el("b", hit.dataset.tipTitle || ""));
+      let rows = []; try { rows = JSON.parse(hit.dataset.tip || "[]"); } catch (e) { rows = []; }
+      rows.forEach(([tone, value, label]) => {
+        const row = el("span"), key = el("i");
+        if (tone) key.dataset.c = tone;
+        row.append(key, el("strong", value), el("em", label)); box.append(row);
+      });
+      place(pt);
+      box.setAttribute("data-show", "");
+    };
+    const go = (from, to) => { if (!to || to === from) return; from.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+    hits.forEach((hit, i) => {
+      hit.tabIndex = i ? -1 : 0;
+      hit.addEventListener("pointermove", (e) => show(hit, e));
+      hit.addEventListener("pointerdown", (e) => show(hit, e));
+      hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+      hit.addEventListener("focus", () => show(hit));
+      hit.addEventListener("blur", hide);
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); return; }
+        const row = hit.dataset.row, col = Number(hit.dataset.col);
+        let to = null;
+        if (row !== undefined && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          const r2 = Number(row) + (e.key === "ArrowDown" ? 1 : -1);
+          const inRow = hits.filter((h) => Number(h.dataset.row) === r2);
+          to = inRow.find((h) => Number(h.dataset.col) === col) || inRow[inRow.length - 1];
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = hits[i + 1];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = hits[i - 1];
+        else if (e.key === "Home") to = hits[0];
+        else if (e.key === "End") to = hits[hits.length - 1];
+        else return;
+        e.preventDefault(); go(hit, to);
+      });
+    });
+    card.addEventListener("pointerleave", hide);
+  }
+  const replay = (root) => { if (!root || !root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+  document.querySelectorAll("[data-chart]").forEach(setup);
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => replay(document.getElementById(b.dataset.replay))));
+  return { setup, replay };
+})();
+
+</script>
+</body>
+</html>

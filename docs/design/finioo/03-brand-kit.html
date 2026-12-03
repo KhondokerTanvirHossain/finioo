@@ -1,0 +1,473 @@
+<meta charset="utf-8">
+<title>Finioo Brand Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of brand sections. Page chrome stays neutral, like the product; brand colour lives in the specimens. */
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --fg: #101311;
+  --fg-2: #4e5551;
+  --line: #e3e5e2;
+  --chip: #f0f2ef;
+  --warn: #a63d12;
+  /* Brand palette (designer's board, 2026-10-21) */
+  --forest: #1f4d3a;
+  --fox-orange: #f08223;          /* LOCKED 2026-10-21: Ember. Picker below is for comparison only */
+  --sage: #a7c4a0;
+  --cream: #fffaf2;
+  --sand: #f1e9da;
+  --night: #0f1714;               /* proposed: dark-mode ground */
+  /* Derived from the chosen orange */
+  --fox-shade: color-mix(in srgb, var(--fox-orange) 80%, #8a3500);
+  --fox-peach: color-mix(in srgb, var(--fox-orange) 42%, #fff4e6);
+  --lens: #fff8ee;
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d0f0e; --surface: #151816; --fg: #eceeec; --fg-2: #a5aca8; --line: #262a28; --chip: #1c201e; --warn: #f0a07a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d0f0e; --surface: #151816; --fg: #eceeec; --fg-2: #a5aca8; --line: #262a28; --chip: #1c201e; --warn: #f0a07a; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 60px; }
+header { display: grid; gap: 10px; max-width: 70ch; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+h1 { font: 600 34px/1.15 var(--sans); letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+h2 { font: 600 22px/1.3 var(--sans); letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+h3 { font: 600 15px/1.4 var(--sans); margin: 0; }
+p { margin: 0; }
+.muted { color: var(--fg-2); }
+section { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; max-width: 74ch; }
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.cap { font: 500 12px/1.45 var(--mono); color: var(--fg-2); }
+
+/* Specimen grounds: each sets the brand variables its artwork reads */
+.tile { border-radius: 12px; min-height: 160px; display: grid; place-items: center; padding: 22px; }
+.on-cream { background: var(--cream); --wm-ink: var(--forest); --wm-pupil: var(--forest); --wm-ground: var(--cream); }
+.on-white { background: #ffffff; box-shadow: inset 0 0 0 1px #e8e4dc; --wm-ink: var(--forest); --wm-pupil: var(--forest); --wm-ground: #ffffff; }
+.on-night { background: var(--night); --wm-ink: var(--cream); --wm-pupil: var(--cream); --wm-ground: var(--night); }
+.on-forest { background: var(--forest); --wm-ink: var(--cream); --wm-pupil: var(--cream); --wm-ground: var(--forest); }
+.art { width: 100%; height: auto; display: block; }
+.wm-art { max-width: 420px; }
+.wmc-art { max-width: 300px; }
+.fox-art { max-width: 220px; }
+
+/* App icons */
+.icon-row { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; }
+.appicon { display: block; border-radius: 22.37%; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.18); }
+.appicon svg { display: block; width: 100%; height: 100%; }
+.s120 { width: 120px; height: 120px; } .s64 { width: 64px; height: 64px; } .s32 { width: 32px; height: 32px; box-shadow: 0 2px 6px rgba(0,0,0,.16); }
+.fav-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.fav { display: grid; place-items: center; background: var(--chip); border-radius: 8px; padding: 8px; }
+.fav svg { display: block; }
+
+/* Orange picker */
+.oranges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.orange-btn { display: grid; gap: 8px; text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 14px; padding: 10px; cursor: pointer; font: inherit; }
+.orange-btn:hover { background: var(--chip); }
+.orange-btn[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.orange-btn .sw { height: 46px; border-radius: 9px; }
+.orange-btn b { font-size: 14px; }
+.orange-btn code { font: 500 12px var(--mono); color: var(--fg-2); }
+.orange-btn small { font-size: 12.5px; color: var(--fg-2); line-height: 1.45; }
+.warn { color: var(--warn); font-weight: 500; }
+
+/* Mini mascot */
+.mm-stage { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; }
+.mm-hero { border-radius: 16px; min-height: 260px; display: grid; place-items: center; padding: 24px; background: var(--chip); }
+.mm { width: 240px; height: auto; overflow: visible; color: var(--fg); }
+.mm .ring { fill: none; stroke: currentColor; stroke-width: 13; }
+.mm .knock { fill: none; stroke: var(--mm-ground, var(--chip)); stroke-width: 21; }
+.mm .bridge { fill: var(--fox-orange); }
+.mm .ear { fill: var(--fox-orange); opacity: 0; transition: opacity 200ms; }
+.mm .ear-in { fill: var(--fox-peach); opacity: 0; transition: opacity 200ms; }
+.mm.show-ears .ear, .mm.show-ears .ear-in { opacity: 1; }
+.mm .pulse { fill: none; stroke: var(--fox-orange); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mm .pupils { transition: transform 380ms cubic-bezier(.3,1.4,.5,1); }
+.mm .pupil { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform 300ms cubic-bezier(.3,1.4,.5,1), opacity 160ms; }
+.mm .smile { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; opacity: 0; transition: opacity 160ms; }
+.mm .frame { transform-box: view-box; transform-origin: 120px 70px; }
+.mm[data-state="idle"] .pupil { animation: blink 4.4s infinite; }
+.mm[data-state="glance"] .pupils { transform: translate(11px, 3px); }
+.mm[data-state="glance"] .pupil { animation: blink 4.4s 1s infinite; }
+.mm[data-state="think"] .pupils { animation: think 2.6s ease-in-out infinite; }
+.mm[data-state="think"] .pupil { transform: scaleY(.42); }
+.mm[data-state="listen"] .pulse { animation: ring 1.6s ease-out infinite; }
+.mm[data-state="listen"] .pulse.p2 { animation-delay: .8s; }
+.mm[data-state="alert"] .pupil { transform: scale(1.45); }
+.mm[data-state="alert"] .frame { animation: hop 520ms cubic-bezier(.3,.7,.4,1) 1; }
+.mm[data-state="happy"] .pupil { opacity: 0; }
+.mm[data-state="happy"] .smile { opacity: 1; }
+.mm[data-state="happy"] .frame { animation: hop 620ms cubic-bezier(.3,.7,.4,1) 2; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 95.5% { transform: scaleY(.08) } }
+@keyframes think { 0%, 100% { transform: translate(-8px, -7px) } 50% { transform: translate(7px, -8px) } }
+@keyframes ring { 0% { opacity: .9; transform: scale(1) } 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes hop { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-8px) } 65% { transform: translateY(1px) } }
+.states { display: grid; gap: 8px; align-content: start; }
+.st { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 9px 12px; cursor: pointer; font: inherit; }
+.st:hover { background: var(--chip); }
+.st[aria-pressed="true"] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.st .mm { width: 72px; --mm-ground: var(--surface); }
+.st b { font: 600 14px/1.3 var(--sans); }
+.st span { font-size: 13px; color: var(--fg-2); line-height: 1.45; }
+.toggle { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--fg-2); padding: 4px 2px; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--fox-orange); }
+
+/* Mascot */
+.mascot-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: stretch; }
+.mascot-img { background: var(--cream); border-radius: 12px; display: grid; place-items: center; padding: 16px; }
+.mascot-img img { width: 100%; max-width: 300px; height: auto; display: block; }
+.uses { display: grid; gap: 10px; }
+.use { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: 14px; }
+.use .k { font: 500 12px/1.9 var(--mono); color: var(--fg-2); }
+
+/* Tagline */
+.tags { display: grid; gap: 10px; }
+.tagline { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
+.tagline .t { font: 500 13px/1.6 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
+.tagline small { color: var(--fg-2); font-size: 13px; }
+
+/* Palette */
+.swatch { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.swatch .c { height: 76px; }
+.swatch .meta { padding: 10px 12px; display: grid; gap: 2px; }
+.swatch .meta b { font-size: 14px; }
+.swatch .meta code { font: 500 12px var(--mono); color: var(--fg-2); }
+.swatch .meta small { font-size: 12.5px; color: var(--fg-2); line-height: 1.4; }
+
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.file { font: 500 12.5px/1.5 var(--mono); background: var(--chip); border-radius: 8px; padding: 8px 10px; overflow-wrap: anywhere; }
+footer { color: var(--fg-2); font-size: 14px; max-width: 76ch; border-top: 1px solid var(--line); padding-top: 20px; }
+:focus-visible { outline: 3px solid var(--fox-orange); outline-offset: 2px; border-radius: 10px; }
+
+@media (max-width: 860px) {
+  .g4, .g5, .oranges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3, .g2, .mm-stage, .mascot-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { h1 { font-size: 27px; } .g4, .g5, .oranges { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .mm, .mm * { animation: none !important; transition: none !important; } }
+</style>
+
+<!--
+  BRAND SOURCE. Every symbol below is the single source for the exported SVG files (brand/build.py
+  substitutes the CSS variables with the palette hex values). Geometry traced from the designer's
+  2026-10-21 files in source/. Variables each symbol reads:
+    --wm-ink, --wm-pupil, --wm-ground (set by the specimen ground), --fox-orange, --fox-shade, --fox-peach,
+    --forest, --cream, --lens
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Wordmark parts: "Fini" letters -->
+    <g id="fini">
+      <rect x="292" y="420" width="54" height="232" rx="7"/>
+      <rect x="292" y="420" width="173" height="47" rx="7"/>
+      <rect x="292" y="513" width="155" height="45" rx="7"/>
+      <rect x="482" y="487" width="52" height="165" rx="7"/>
+      <circle cx="508" cy="442" r="28"/>
+      <rect x="556" y="487" width="53" height="165" rx="7"/>
+      <path d="M556 570 C556 515 592 484 643 484 C695 484 731 517 731 570 L731 645 Q731 652 724 652 L685 652 Q678 652 678 645 L678 572 C678 545 664 529 644 529 C622 529 609 546 609 572 Z"/>
+      <rect x="752" y="487" width="53" height="165" rx="7"/>
+      <circle cx="779" cy="442" r="28"/>
+    </g>
+    <!-- Fox ears for the wordmark (left; the right ear is mirrored about x=1033) -->
+    <g id="wm-ear">
+      <path fill="var(--fox-orange)" d="M858 482 C850 430 855 386 873 352 C924 372 966 410 994 454 C958 452 902 460 858 482 Z"/>
+      <path fill="var(--fox-peach)" d="M882 467 C879 438 882 414 889 397 C914 412 934 431 948 453 C925 452 903 457 882 467 Z"/>
+    </g>
+    <!-- Glasses: knockout ring (separates ears from lenses), rings, pupils, orange bridge -->
+    <g id="wm-glasses">
+      <circle cx="922" cy="565" r="85" fill="none" stroke="var(--wm-ground)" stroke-width="44"/>
+      <circle cx="1144" cy="565" r="85" fill="none" stroke="var(--wm-ground)" stroke-width="44"/>
+      <circle cx="922" cy="565" r="85" fill="none" stroke="var(--wm-ink)" stroke-width="26"/>
+      <circle cx="1144" cy="565" r="85" fill="none" stroke="var(--wm-ink)" stroke-width="26"/>
+      <circle cx="941" cy="567" r="27" fill="var(--wm-pupil)"/>
+      <circle cx="1125" cy="567" r="27" fill="var(--wm-pupil)"/>
+      <rect x="992" y="551" width="82" height="28" rx="10" fill="var(--fox-orange)"/>
+    </g>
+
+    <symbol id="wordmark" viewBox="276 336 1000 336">
+      <use href="#wm-ear"/>
+      <use href="#wm-ear" transform="translate(2066 0) scale(-1 1)"/>
+      <use href="#fini" fill="var(--wm-ink)"/>
+      <use href="#wm-glasses"/>
+    </symbol>
+    <symbol id="wordmark-compact" viewBox="276 404 1000 268">
+      <use href="#fini" fill="var(--wm-ink)"/>
+      <use href="#wm-glasses"/>
+    </symbol>
+
+    <!-- Fox head (the designer's standalone icon). Left ear drawn; right ear mirrored about x=627 -->
+    <g id="fox-ear">
+      <path fill="var(--fox-orange)" d="M332 612 C316 520 318 400 340 300 C424 334 494 392 548 458 Z"/>
+      <path fill="var(--fox-peach)" d="M366 548 C359 486 361 425 371 378 C417 404 457 440 491 480 Z"/>
+      <path fill="var(--fox-shade)" d="M371 378 C424 400 476 442 522 474 L491 480 C457 440 417 404 371 378 Z"/>
+    </g>
+    <clipPath id="lensL"><circle cx="470" cy="692" r="104"/></clipPath>
+    <clipPath id="lensR"><circle cx="784" cy="692" r="104"/></clipPath>
+    <symbol id="fox-head" viewBox="214 284 826 696">
+      <use href="#fox-ear"/>
+      <use href="#fox-ear" transform="translate(1254 0) scale(-1 1)"/>
+      <!-- head: round crown, cheeks flaring to points at eye level -->
+      <path fill="var(--fox-orange)" d="M236 690 C300 640 330 560 398 506 C458 460 540 440 627 440 C714 440 796 460 856 506 C924 560 954 640 1018 690 C990 728 962 744 940 748 L314 748 C292 744 264 728 236 690 Z"/>
+      <!-- lower face -->
+      <path fill="var(--cream)" d="M288 746 L966 746 Q790 838 627 966 Q464 838 288 746 Z"/>
+      <ellipse fill="var(--fox-peach)" cx="627" cy="742" rx="38" ry="26" opacity=".8"/>
+      <!-- lenses: cream eye, orange lid band clipped to each lens -->
+      <circle cx="470" cy="692" r="104" fill="var(--lens)"/>
+      <circle cx="784" cy="692" r="104" fill="var(--lens)"/>
+      <ellipse clip-path="url(#lensL)" cx="470" cy="598" rx="130" ry="44" fill="var(--fox-orange)"/>
+      <ellipse clip-path="url(#lensR)" cx="784" cy="598" rx="130" ry="44" fill="var(--fox-orange)"/>
+      <!-- frames -->
+      <circle cx="470" cy="692" r="112" fill="none" stroke="var(--forest)" stroke-width="22"/>
+      <circle cx="784" cy="692" r="112" fill="none" stroke="var(--forest)" stroke-width="22"/>
+      <path d="M580 668 Q627 640 674 668" fill="none" stroke="var(--forest)" stroke-width="18" stroke-linecap="round"/>
+      <rect x="300" y="666" width="62" height="22" rx="11" fill="var(--forest)"/>
+      <rect x="892" y="666" width="62" height="22" rx="11" fill="var(--forest)"/>
+      <!-- pupils, nose -->
+      <circle cx="497" cy="692" r="34" fill="var(--forest)"/>
+      <circle cx="757" cy="692" r="34" fill="var(--forest)"/>
+      <path fill="var(--forest)" d="M596 776 Q627 768 658 776 Q666 780 660 788 L634 822 Q627 830 620 822 L594 788 Q588 780 596 776 Z"/>
+    </symbol>
+
+    <!-- App icon: fox head on a ground (ground colour from --icon-ground) -->
+    <symbol id="app-icon" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" fill="var(--icon-ground)"/>
+      <svg x="122" y="150" width="780" height="660" viewBox="0 0 826 696"><use href="#fox-head"/></svg>
+    </symbol>
+
+    <!-- Favicon: simplified for 16–48 px (no ear detail, no temples, thicker frames, bigger pupils) -->
+    <symbol id="favicon" viewBox="0 0 64 64">
+      <path fill="var(--fox-orange)" d="M9 33 C8 24 9 15 11 7 C17 10 22 14 26 19 L38 19 C42 14 47 10 53 7 C55 15 56 24 55 33 L60 36 C56 41 52 42 50 42 L32 58 L14 42 C12 42 8 41 4 36 Z"/>
+      <path fill="var(--cream)" d="M9 43 L55 43 Q42 50 32 58 Q22 50 9 43 Z"/>
+      <circle cx="22" cy="35" r="9.5" fill="var(--lens)" stroke="var(--forest)" stroke-width="4"/>
+      <circle cx="42" cy="35" r="9.5" fill="var(--lens)" stroke="var(--forest)" stroke-width="4"/>
+      <circle cx="24" cy="35" r="3.8" fill="var(--forest)"/>
+      <circle cx="40" cy="35" r="3.8" fill="var(--forest)"/>
+      <path fill="var(--forest)" d="M29.5 45 L34.5 45 L32 48.5 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Finioo · Brand kit · v0.4 · orange locked</span>
+    <h1>The fox with glasses, in clean vector</h1>
+    <p class="muted">A faithful vector redraw of the designer's 2026-10-21 board: the wordmark, the fox head, the app icon and the colours. It adds what the product needs: dark versions, a compact wordmark, a small-size favicon, the animated in-app glasses, and a choice of orange. The designer's files stay the reference; anything here that differs from her drawing is a mistake to correct.</p>
+  </header>
+
+  <!-- Orange choice first, because it recolours everything below -->
+  <section aria-labelledby="s-orange">
+    <div class="sec-head">
+      <h2 id="s-orange">1 · Fox orange: Ember (locked)</h2>
+      <p class="muted">Ember was chosen on 2026-10-21 over the board orange, which nearly matches Bitcoin's. The other options stay here for comparison; clicking one previews it on every specimen without changing the decision.</p>
+    </div>
+    <div class="oranges" id="oranges">
+      <button type="button" class="orange-btn" data-c="#f7931e"><span class="sw" style="background:#f7931e"></span><b>Board orange</b><code>#F7931E</code><small class="warn">Not chosen: near-identical to Bitcoin's #F7931A.</small></button>
+      <button type="button" class="orange-btn" data-c="#f08223" aria-pressed="true"><span class="sw" style="background:#f08223"></span><b>Ember · locked</b><code>#F08223</code><small>Chosen 2026-10-21. A touch warmer and redder than the board; still bright.</small></button>
+      <button type="button" class="orange-btn" data-c="#ea6f2b"><span class="sw" style="background:#ea6f2b"></span><b>Fox red</b><code>#EA6F2B</code><small>A real red-fox colour. Clearly ours, pairs well with forest green.</small></button>
+      <button type="button" class="orange-btn" data-c="#dc7322"><span class="sw" style="background:#dc7322"></span><b>Burnt</b><code>#DC7322</code><small>Deeper and calmer; feels most "serious finance".</small></button>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-wm">
+    <div class="sec-head">
+      <h2 id="s-wm">2 · Wordmark</h2>
+      <p class="muted">Primary: "Fini" plus the glasses with pupils, the orange bridge and fox ears. The ears sit behind the lenses with a thin gap in the ground colour, as in the original. The letters are drawn as shapes, so the logo never depends on a font.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="tile on-cream"><svg class="art wm-art" viewBox="0 0 1000 336" role="img" aria-label="Finioo"><use href="#wordmark"/></svg></div><div class="cap">On cream · primary</div></div>
+      <div class="card"><div class="tile on-white"><svg class="art wm-art" viewBox="0 0 1000 336" role="img" aria-label="Finioo"><use href="#wordmark"/></svg></div><div class="cap">On white</div></div>
+      <div class="card"><div class="tile on-night"><svg class="art wm-art" viewBox="0 0 1000 336" role="img" aria-label="Finioo"><use href="#wordmark"/></svg></div><div class="cap">On night · dark mode</div></div>
+      <div class="card"><div class="tile on-forest"><svg class="art wm-art" viewBox="0 0 1000 336" role="img" aria-label="Finioo"><use href="#wordmark"/></svg></div><div class="cap">On forest</div></div>
+    </div>
+    <div class="sec-head" style="margin-top:6px"><h3>Compact wordmark</h3><p class="muted">No ears, for tight spaces: the app's top bar, invoices, small footers. The pupils keep it recognisably Finioo.</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="tile on-cream" style="min-height:110px"><svg class="art wmc-art" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg></div><div class="cap">Compact · cream</div></div>
+      <div class="card"><div class="tile on-white" style="min-height:110px"><svg class="art wmc-art" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg></div><div class="cap">Compact · white</div></div>
+      <div class="card"><div class="tile on-night" style="min-height:110px"><svg class="art wmc-art" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg></div><div class="cap">Compact · night</div></div>
+      <div class="card"><div class="tile on-forest" style="min-height:110px"><svg class="art wmc-art" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg></div><div class="cap">Compact · forest</div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-fox">
+    <div class="sec-head">
+      <h2 id="s-fox">3 · Fox head and app icon</h2>
+      <p class="muted">The standalone fox head is the brand's strongest piece. On a forest ground it becomes the app icon; on night it is the dark-mode icon.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="tile on-cream" style="min-height:240px"><svg class="art fox-art" viewBox="0 0 826 696" role="img" aria-label="Finioo fox head"><use href="#fox-head"/></svg></div><div class="cap">Standalone fox head · cream</div></div>
+      <div class="card"><div class="tile on-night" style="min-height:240px"><svg class="art fox-art" viewBox="0 0 826 696" role="img" aria-label="Finioo fox head on dark"><use href="#fox-head"/></svg></div><div class="cap">Standalone fox head · night</div></div>
+      <div class="card"><div class="tile on-white" style="min-height:240px"><svg class="art fox-art" viewBox="0 0 826 696" role="img" aria-label="Finioo fox head on white"><use href="#fox-head"/></svg></div><div class="cap">Standalone fox head · white</div></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>App icon · forest</h3><div class="icon-row" style="--icon-ground:var(--forest)"><span class="appicon s120"><svg viewBox="0 0 1024 1024" role="img" aria-label="App icon, forest"><use href="#app-icon"/></svg></span><span class="appicon s64"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#app-icon"/></svg></span><span class="appicon s32"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#app-icon"/></svg></span></div><p class="cap">The designer's icon. Primary.</p></div>
+      <div class="card"><h3>App icon · night</h3><div class="icon-row" style="--icon-ground:var(--night)"><span class="appicon s120"><svg viewBox="0 0 1024 1024" role="img" aria-label="App icon, night"><use href="#app-icon"/></svg></span><span class="appicon s64"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#app-icon"/></svg></span><span class="appicon s32"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#app-icon"/></svg></span></div><p class="cap">For dark home screens and the dark-mode dock.</p></div>
+      <div class="card"><h3>App icon · cream</h3><div class="icon-row" style="--icon-ground:var(--cream)"><span class="appicon s120"><svg viewBox="0 0 1024 1024" role="img" aria-label="App icon, cream"><use href="#app-icon"/></svg></span><span class="appicon s64"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#app-icon"/></svg></span><span class="appicon s32"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#app-icon"/></svg></span></div><p class="cap">Light alternative, as on the first sheet.</p></div>
+    </div>
+    <div class="card">
+      <h3>Favicon (small sizes)</h3>
+      <p class="muted" style="font-size:14px">At 16–48 px the ear detail and the glasses' arms blur, so the small version drops them and thickens the frames. Shown at real size.</p>
+      <div class="fav-row">
+        <span class="fav"><svg width="16" height="16" viewBox="0 0 64 64" role="img" aria-label="Favicon 16 px"><use href="#favicon"/></svg></span>
+        <span class="fav"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#favicon"/></svg></span>
+        <span class="fav"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#favicon"/></svg></span>
+        <span class="fav"><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><use href="#favicon"/></svg></span>
+        <span class="fav"><svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><use href="#favicon"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-mm">
+    <div class="sec-head">
+      <h2 id="s-mm">4 · The mascot inside the app: the glasses</h2>
+      <p class="muted">Inside the product the fox shows up as the wordmark's glasses, next to the chat. They react to what is happening, so the AI feels present without a cartoon on the working screen. Pick a state to see it move.</p>
+    </div>
+    <div class="mm-stage">
+      <div class="mm-hero"><svg class="mm" id="mm-main" data-state="idle" viewBox="0 0 240 140" role="img" aria-label="Finioo glasses mascot"></svg></div>
+      <div class="states" id="states"><label class="toggle"><input type="checkbox" id="ears-toggle"> Show fox ears</label></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-mascot">
+    <div class="sec-head">
+      <h2 id="s-mascot">5 · The full mascot</h2>
+      <p class="muted">The designer's full-body fox, shown as she drew it. Full-body poses stay her illustrations; they should come from her as SVG, one file per pose.</p>
+    </div>
+    <div class="mascot-row">
+      <div class="mascot-img"><img src="brand/mascot-full-body.jpg" alt="The Finioo fox, standing, adjusting his glasses and holding a tablet with a bar chart"></div>
+      <div class="card">
+        <h3>Where the full fox appears</h3>
+        <div class="uses">
+          <div class="use"><span class="k">01</span><span>The first welcome, before the founder's first question.</span></div>
+          <div class="use"><span class="k">02</span><span>Empty states: no model yet, no scenarios yet, no actuals yet.</span></div>
+          <div class="use"><span class="k">03</span><span>Milestones: first model complete, raise planned, DSCR passing.</span></div>
+          <div class="use"><span class="k">04</span><span>Website, app stores, social, pitch slides.</span></div>
+        </div>
+        <h3 style="margin-top:6px">Poses to ask the designer for</h3>
+        <div class="uses">
+          <div class="use"><span class="k">A</span><span>Waving hello (welcome).</span></div>
+          <div class="use"><span class="k">B</span><span>Thinking, paw on chin (empty state, "let's build your model").</span></div>
+          <div class="use"><span class="k">C</span><span>Pointing at a chart (recommendations, onboarding tips).</span></div>
+          <div class="use"><span class="k">D</span><span>Celebrating (milestones).</span></div>
+          <div class="use"><span class="k">E</span><span>Listening with headphones (voice onboarding).</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-tag">
+    <div class="sec-head">
+      <h2 id="s-tag">6 · Tagline (to decide)</h2>
+      <p class="muted">The board's line suits a personal budgeting app. Finioo is for founders building business models, so here are options in the same letter-spaced style.</p>
+    </div>
+    <div class="tags">
+      <div class="tagline"><span class="t">Smart finance for a brighter you</span><small>Board original: reads as consumer budgeting</small></div>
+      <div class="tagline"><span class="t">Your business, modelled</span><small>Says exactly what it does</small></div>
+      <div class="tagline"><span class="t">The co-pilot for your business model</span><small>Leads with the AI</small></div>
+      <div class="tagline"><span class="t">Know your numbers before they know you</span><small>Founder-to-investor tension; bolder</small></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-pal">
+    <div class="sec-head">
+      <h2 id="s-pal">7 · Brand colours</h2>
+      <p class="muted">From the designer's board, plus Night for dark mode. Orange is for shapes only (ears, bridge, accents), never for small text: it is too light to read on cream or white. The product interface stays mostly neutral; its full palette comes in the design-system step.</p>
+    </div>
+    <div class="grid g5">
+      <div class="swatch"><div class="c" style="background:var(--forest)"></div><div class="meta"><b>Forest green</b><code>#1F4D3A</code><small>Wordmark, glasses, primary brand ground</small></div></div>
+      <div class="swatch"><div class="c" style="background:var(--fox-orange)"></div><div class="meta"><b>Fox orange · Ember</b><code id="orange-hex">#F08223</code><small>Fox, ears, bridge. Shapes only</small></div></div>
+      <div class="swatch"><div class="c" style="background:var(--sage)"></div><div class="meta"><b>Sage green</b><code>#A7C4A0</code><small>Soft accents, illustrations, charts</small></div></div>
+      <div class="swatch"><div class="c" style="background:var(--cream)"></div><div class="meta"><b>Cream</b><code>#FFFAF2</code><small>Brand ground, fox face</small></div></div>
+      <div class="swatch"><div class="c" style="background:var(--sand)"></div><div class="meta"><b>Sand</b><code>#F1E9DA</code><small>Secondary ground, cards on cream</small></div></div>
+      <div class="swatch"><div class="c" style="background:var(--night)"></div><div class="meta"><b>Night</b><code>#0F1714</code><small>Proposed: dark-mode ground (green-black)</small></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-files">
+    <div class="sec-head">
+      <h2 id="s-files">8 · Files in the repo</h2>
+      <p class="muted">Exported from this page's symbols by <code>docs/design/finioo/brand/build.py</code>, in the orange chosen above once it's decided.</p>
+    </div>
+    <div class="files">
+      <div class="file">brand/finioo-wordmark.svg</div><div class="file">brand/finioo-wordmark-night.svg</div>
+      <div class="file">brand/finioo-wordmark-compact.svg</div><div class="file">brand/finioo-wordmark-compact-night.svg</div>
+      <div class="file">brand/finioo-fox-head.svg</div><div class="file">brand/finioo-app-icon.svg</div>
+      <div class="file">brand/finioo-app-icon-night.svg</div><div class="file">brand/finioo-favicon.svg</div>
+      <div class="file">source/ (the designer's original files)</div>
+    </div>
+  </section>
+
+  <footer>For the designer: please compare against your originals and mark anything that drifted (letter weights, ear angles, lens size, pupil position, the cheek points). Choose the orange and the tagline, and send the full-body poses as SVG when ready.</footer>
+</div>
+
+<script>
+(() => {
+  // ---------- Orange picker ----------
+  const root = document.documentElement;
+  const hexOut = document.getElementById("orange-hex");
+  document.querySelectorAll(".orange-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".orange-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      root.style.setProperty("--fox-orange", b.dataset.c);
+      hexOut.textContent = b.dataset.c.toUpperCase();
+      try { localStorage.setItem("finioo-orange-preview-v2", b.dataset.c); } catch (e) {}
+    });
+  });
+  try {
+    const saved = localStorage.getItem("finioo-orange-preview-v2");
+    const btn = saved && document.querySelector(`.orange-btn[data-c="${saved}"]`);
+    if (btn) btn.click();
+  } catch (e) {}
+
+  // ---------- Mini mascot (the wordmark's glasses) ----------
+  const MM = `<g class="frame">
+      <path class="ear" d="M42 52 C38 38 40 24 47 12 C66 20 80 32 90 46 Z"/><path class="ear-in" d="M51 46 C49 37 50 29 53 23 C63 29 70 36 75 44 Z"/>
+      <path class="ear" d="M198 52 C202 38 200 24 193 12 C174 20 160 32 150 46 Z"/><path class="ear-in" d="M189 46 C191 37 190 29 187 23 C177 29 170 36 165 44 Z"/>
+      <circle class="knock" cx="74" cy="80" r="40"/><circle class="knock" cx="166" cy="80" r="40"/>
+      <circle class="pulse" cx="74" cy="80" r="40"/><circle class="pulse" cx="166" cy="80" r="40"/>
+      <circle class="pulse p2" cx="74" cy="80" r="40"/><circle class="pulse p2" cx="166" cy="80" r="40"/>
+      <circle class="ring" cx="74" cy="80" r="40"/><circle class="ring" cx="166" cy="80" r="40"/>
+      <g class="pupils"><circle class="pupil" cx="83" cy="81" r="13"/><circle class="pupil" cx="157" cy="81" r="13"/></g>
+      <path class="smile" d="M60 86 Q74 66 88 86"/><path class="smile" d="M152 86 Q166 66 180 86"/>
+      <rect class="bridge" x="103" y="73" width="34" height="13" rx="5"/>
+    </g>`;
+  const main = document.getElementById("mm-main");
+  main.innerHTML = MM;
+  const STATES = [
+    ["idle", "Idle", "Calm. Blinks now and then."],
+    ["glance", "Glance", "Looks toward the number being discussed."],
+    ["think", "Thinking", "Squints and looks around while it calculates or researches."],
+    ["listen", "Listening", "You're holding ⌥. The rings pulse like a voice orb."],
+    ["alert", "Alert", "Eyes widen: runway, DSCR or a check needs attention."],
+    ["happy", "Done", "Smiling eyes and a small hop when a change is applied."],
+  ];
+  const sh = document.getElementById("states");
+  const toggle = sh.querySelector(".toggle");
+  STATES.forEach(([key, label, desc], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "st"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = `<svg class="mm" data-state="${key}" viewBox="0 0 240 140" aria-hidden="true">${MM}</svg><div><b>${label}</b><br><span>${desc}</span></div>`;
+    b.addEventListener("click", () => {
+      sh.querySelectorAll(".st").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      main.dataset.state = "idle";
+      requestAnimationFrame(() => requestAnimationFrame(() => { main.dataset.state = key; }));
+    });
+    sh.insertBefore(b, toggle);
+  });
+  const earsT = document.getElementById("ears-toggle");
+  earsT.addEventListener("change", () => document.querySelectorAll("svg.mm").forEach((s) => s.classList.toggle("show-ears", earsT.checked)));
+})();
+</script>

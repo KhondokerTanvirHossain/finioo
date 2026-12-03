@@ -1,0 +1,204 @@
+<!-- @dsCard group="Figures" height=480 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KpiCard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-row { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .pv-row.pv-hint { grid-template-columns: repeat(2, minmax(0, 260px)); padding-bottom: 104px; }
+  @media (max-width: 760px) { .pv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <p class="pv-label">Default, AI-proposed and Estimate · count up on mount</p>
+    <div class="pv-row">
+      <div class="fn-kpicard" tabindex="0" role="group" aria-label="Runway" aria-describedby="kc-h1">
+        <div class="fn-kpicard-label">Runway <span class="fn-kpicard-q" aria-hidden="true">?</span></div>
+        <div class="fn-kpicard-value"><span class="fn-roll" id="kc-run" data-roll-count="0">8.4</span><span class="fn-kpicard-unit">mo</span></div>
+        <div class="fn-kpicard-sub">Cash-zero <span class="fn-word" id="kc-zero">Jun</span> 2027</div>
+        <div class="fn-kpicard-sub"><span class="fn-delta fn-delta--caution"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▼</span><span class="fn-sr">down </span><span class="fn-roll" id="kc-d">0.6</span></span><span class="fn-delta-word">vs last visit</span></span></div>
+        <div class="fn-kpicard-hint fn-glass" role="tooltip" id="kc-h1"><b>Months until cash runs out</b><span class="fn-kpicard-hint-f">cash today ÷ monthly net burn</span><span class="fn-kpicard-hint-s">Cash-zero <span class="fn-word" id="kc-zero-h">Jun</span> 2027. Safe line is 9 months.</span></div>
+      </div>
+      <div class="fn-kpicard" tabindex="0" role="group" aria-label="MRR" aria-describedby="kc-h2">
+        <div class="fn-kpicard-label">MRR <span class="fn-kpicard-q" aria-hidden="true">?</span></div>
+        <div class="fn-kpicard-value"><span class="fn-kpicard-cur">৳</span><span class="fn-roll" data-roll-count="80">1.56</span><span class="fn-kpicard-unit">L</span></div>
+        <div class="fn-kpicard-sub"><span class="fn-delta fn-delta--pos"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▲</span><span class="fn-sr">up </span>8%</span><span class="fn-delta-word">vs last visit</span></span></div>
+        <div class="fn-kpicard-hint fn-glass" role="tooltip" id="kc-h2"><b>Monthly recurring revenue</b><span class="fn-kpicard-hint-f">52 clinics × ৳3,000 = ৳1,56,000</span><span class="fn-kpicard-hint-s">October actual, imported.</span></div>
+      </div>
+      <div class="fn-kpicard" tabindex="0" role="group" aria-label="Churn" aria-describedby="kc-h3">
+        <div class="fn-kpicard-label">Churn <span class="fn-kpicard-q" aria-hidden="true">?</span></div>
+        <div class="fn-kpicard-value"><span class="fn-roll" data-roll-count="140">2.5</span><span class="fn-kpicard-unit">%</span></div>
+        <div class="fn-kpicard-sub">Range 1.5–4.0% <span class="fn-tag fn-tag--sm fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></div>
+        <div class="fn-kpicard-hint fn-glass" role="tooltip" id="kc-h3"><b>Clinics cancelling each month</b><span class="fn-kpicard-hint-f">cancelled ÷ clinics at start of month</span><span class="fn-kpicard-hint-s">AI-proposed from an SMB SaaS benchmark (example source), checked 21/10/2026.</span></div>
+      </div>
+      <div class="fn-kpicard" tabindex="0" role="group" aria-label="Tax, FY27" aria-describedby="kc-h4">
+        <div class="fn-kpicard-label">Tax · FY27 <span class="fn-kpicard-q" aria-hidden="true">?</span></div>
+        <div class="fn-kpicard-value"><span class="fn-kpicard-cur">৳</span><span class="fn-roll" data-roll-count="200">0.2</span><span class="fn-kpicard-unit">L</span></div>
+        <div class="fn-kpicard-sub">Minimum tax <span class="fn-tag fn-tag--sm fn-tag--estimate">Estimate</span></div>
+        <div class="fn-kpicard-hint fn-glass" role="tooltip" id="kc-h4" data-align="end"><b>Tax on a loss-making year</b><span class="fn-kpicard-hint-f">turnover × minimum tax rate</span><span class="fn-kpicard-hint-s">An estimate until a chartered accountant reviews it.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pv-bar" style="margin-bottom:10px">
+      <p class="pv-label" style="margin:0">Digits roll on change · explain hint on hover or focus</p>
+      <button type="button" class="fn-button" id="kc-undo"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></svg><span id="kc-undo-l">Undo</span></button>
+      <button type="button" class="fn-button" id="kc-replay"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay count-up</button>
+    </div>
+    <div class="pv-row pv-hint">
+      <div class="fn-kpicard" tabindex="0" role="group" aria-label="Runway" aria-describedby="kc-h5" data-hint-open>
+        <div class="fn-kpicard-label">Runway <span class="fn-kpicard-q" aria-hidden="true">?</span></div>
+        <div class="fn-kpicard-value"><span class="fn-roll" id="kc-run2">8.4</span><span class="fn-kpicard-unit">mo</span></div>
+        <div class="fn-kpicard-sub" id="kc-d2"><span class="fn-delta fn-delta--pos"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▲</span><span class="fn-sr">up </span>1.2</span><span class="fn-delta-word">vs before the change</span></span></div>
+        <div class="fn-kpicard-hint fn-glass" role="tooltip" id="kc-h5"><b>Months until cash runs out</b><span class="fn-kpicard-hint-f">৳38.5 L cash ÷ monthly net burn</span><span class="fn-kpicard-hint-s">Burn uses 6 people and 2.5% churn.</span></div>
+      </div>
+      <div class="fn-kpicard" tabindex="0" role="group" aria-label="Cash-zero">
+        <div class="fn-kpicard-label">Cash-zero</div>
+        <div class="fn-kpicard-value" data-size="md"><span class="fn-word" id="kc-zero2">Jun</span> <span class="fn-roll">2027</span></div>
+        <div class="fn-kpicard-sub">Starting from ৳38.5 L today</div>
+      </div>
+    </div>
+  </section>
+</div>
+<script data-fn-roll>
+/* fnRoll · Finioo rolling digits and word cross-fade. Canonical source: system/src/js/roll.js.
+   Previews cannot import, so each preview that rolls inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts. Styles: .fn-roll and .fn-word in 00-base.css.
+
+   Markup: the figure is plain text, so it reads correctly before (or without) the script.
+     <span class="fn-roll" data-roll-count="140" data-roll-label="minus 5.4">(5.4)</span>
+     <span class="fn-word">Jun</span>
+   data-roll-count  count up from zeros on mount, after this many ms (right-most digit first, 70ms stagger).
+   data-roll-label  what screen readers hear instead of the shown text (signs, brackets).
+
+   API (no framework, no dependencies):
+     fnRoll.mount(root?)          render every .fn-roll and .fn-word under root; count up the [data-roll-count]
+                                  ones. Call it again to replay the count-up.
+     fnRoll.roll(el, "7.2")       change a figure: digits roll up for an increase, down for a decrease
+                                  (spring, duration-spring). An interrupted roll continues from where it is.
+     fnRoll.countUp(el, delayMs)  count one figure up from zeros (duration-count, ease-count).
+     fnRoll.word(el, "Apr", dir)  cross-fade a word; dir 1 moves up (default), -1 moves down.
+     fnRoll.reduced()             true under prefers-reduced-motion.
+   Latin (0-9) and Bangla (০-৯) digits both roll; each digit keeps its own script.
+   Under prefers-reduced-motion every value and word is shown at once: nothing counts, rolls or slides. */
+const fnRoll = (() => {
+  "use strict";
+  const LATIN = "0123456789", BANGLA = "০১২৩৪৫৬৭৮৯", STAGGER = 70;
+  const digit = (c) => { let i = LATIN.indexOf(c); if (i > -1) return [i, LATIN]; i = BANGLA.indexOf(c); return i > -1 ? [i, BANGLA] : null; };
+  const digitsOf = (s) => [...s].map(digit).filter(Boolean).map((d) => d[0]);
+  const valueOf = (s) => { const n = parseFloat([...s].map((c) => { const d = digit(c); return d ? d[0] : c === "." ? "." : ""; }).join("")) || 0; return /[(−-]/.test(s) ? -n : n; };
+  const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const span = (cls, text) => { const s = document.createElement("span"); if (cls) s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+  const msOf = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : v.endsWith("ms") ? n : n * 1000; };
+  const place = (slot, i, animate) => {
+    const strip = slot.lastChild, y = `translateY(calc(${-i} * var(--fn-roll-h, 1.25em)))`;
+    if (animate) { strip.style.transform = y; return; }
+    strip.style.transition = "none"; strip.style.transform = y; void strip.offsetHeight; strip.style.transition = "";
+  };
+
+  function roll(el, text, opt = {}) {
+    text = String(text);
+    const prev = el._fnRoll; el._fnRoll = text;
+    const chars = [...text], goal = digitsOf(text);
+    const shape = chars.map((c) => (digit(c) ? "d" : c)).join("");
+    if (el._fnShape !== shape) {
+      el._fnShape = shape; el.textContent = "";
+      const shown = span(); shown.setAttribute("aria-hidden", "true");
+      chars.forEach((c) => {
+        const d = digit(c);
+        if (!d) { shown.append(span("", c)); return; }
+        const slot = span("fn-roll-slot"), strip = span("fn-roll-strip");
+        [...(d[1] + d[1])].forEach((x) => strip.append(span("", x)));
+        slot.append(span("fn-roll-ph", c), strip); shown.append(slot);
+      });
+      el.append(span("fn-sr"), shown);
+      const from = prev === undefined ? [] : digitsOf(prev);
+      el.querySelectorAll(".fn-roll-slot").forEach((slot, i) => { const f = from[from.length - goal.length + i]; slot._fnAt = f === undefined ? goal[i] : f; place(slot, slot._fnAt, false); });
+    }
+    el.firstChild.textContent = opt.label || el.dataset.rollLabel || text;
+    const slots = [...el.querySelectorAll(".fn-roll-slot")];
+    if (opt.instant || prev === undefined || reduced()) { slots.forEach((slot, i) => { slot._fnAt = goal[i]; place(slot, goal[i], false); }); return; }
+    const up = opt.up ?? valueOf(text) >= valueOf(prev);
+    slots.forEach((slot, i) => {
+      let at = slot._fnAt, to; const t = goal[i];
+      if (up) { if (at > 9) { at -= 10; place(slot, at, false); } to = t >= at ? t : t + 10; }
+      else { if (at < 10) { at += 10; place(slot, at, false); } to = t + 10 <= at ? t + 10 : t; }
+      slot._fnAt = to; requestAnimationFrame(() => place(slot, to, true));
+    });
+  }
+
+  function countUp(el, delay = 0) {
+    const goal = el._fnRoll ?? el.textContent.trim();
+    if (reduced()) { roll(el, goal, { instant: true }); return; }
+    roll(el, [...goal].map((c) => { const d = digit(c); return d ? d[1][0] : c; }).join(""), { instant: true, label: el.dataset.rollLabel || goal });
+    el.setAttribute("data-counting", "");
+    const strips = [...el.querySelectorAll(".fn-roll-strip")], n = strips.length;
+    strips.forEach((s, i) => { s.style.transitionDelay = delay + (n - 1 - i) * STAGGER + "ms"; });
+    requestAnimationFrame(() => roll(el, goal, { up: true }));
+    clearTimeout(el._fnTimer);
+    el._fnTimer = setTimeout(() => { el.removeAttribute("data-counting"); strips.forEach((s) => { s.style.transitionDelay = ""; }); }, delay + n * STAGGER + msOf("--duration-count", 1000) + 150);
+  }
+
+  function word(el, text, dir = 1) {
+    text = String(text);
+    if (el._fnWord === text) return;
+    const first = el._fnWord === undefined; el._fnWord = text;
+    const old = el.querySelector("[data-current]"), next = span("", text);
+    if (first || !old) { el.textContent = ""; next.setAttribute("data-current", ""); el.append(next); return; }
+    el.append(next);
+    if (reduced()) { old.remove(); next.setAttribute("data-current", ""); return; }
+    next.style.transition = "none"; next.style.transform = `translateY(${dir * 90}%)`; next.style.opacity = "0"; void next.offsetHeight;
+    next.style.transition = ""; next.setAttribute("data-current", ""); next.style.transform = ""; next.style.opacity = "";
+    old.removeAttribute("data-current"); old.setAttribute("aria-hidden", "true");
+    old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), msOf("--duration-spring", 600) + 100);
+  }
+
+  function mount(root = document) {
+    root.querySelectorAll(".fn-word").forEach((el) => { if (el._fnWord === undefined) word(el, el.textContent.trim()); });
+    root.querySelectorAll(".fn-roll").forEach((el) => {
+      if (el._fnRoll === undefined) roll(el, el.textContent.trim());
+      if (el.hasAttribute("data-roll-count")) countUp(el, Number(el.dataset.rollCount) || 0);
+    });
+  }
+
+  return { mount, roll, countUp, word, reduced };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnRoll;
+</script>
+<script>
+(() => {
+  fnRoll.mount();
+  let applied = true;
+  const DELTA_ON = document.getElementById("kc-d2").innerHTML;
+  const DELTA_OFF = '<span class="fn-delta fn-delta--flat"><span class="fn-delta-value"><span aria-hidden="true">—</span></span><span class="fn-delta-word">change undone</span></span>';
+  const $ = (id) => document.getElementById(id);
+  $("kc-undo").addEventListener("click", () => {
+    applied = !applied;
+    fnRoll.roll($("kc-run"), applied ? "8.4" : "7.2");
+    fnRoll.roll($("kc-run2"), applied ? "8.4" : "7.2");
+    fnRoll.roll($("kc-d"), applied ? "0.6" : "1.8");
+    ["kc-zero", "kc-zero-h", "kc-zero2"].forEach((id) => fnRoll.word($(id), applied ? "Jun" : "Apr", applied ? 1 : -1));
+    $("kc-d2").innerHTML = applied ? DELTA_ON : DELTA_OFF;
+    $("kc-undo-l").textContent = applied ? "Undo" : "Redo";
+  });
+  $("kc-replay").addEventListener("click", () => fnRoll.mount());
+})();
+</script>
+</body>
+</html>

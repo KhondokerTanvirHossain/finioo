@@ -1,0 +1,1415 @@
+<meta charset="utf-8">
+<title>Finioo Direction C</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Hanken+Grotesk:wght@400..700&family=Anek+Bangla:wdth,wght@75..100,400..600&display=swap">
+<style>
+/* Direction C · Numbers on stage.
+   Layout: intro (type + tokens) → sticky controls → one 1280×800 screen scaled to the page → notes.
+   Every colour is a token; light first, dark mirrored below. */
+:root {
+  --page: #f2f2f0;
+  --screen: #ffffff;
+  --ink: #0d0e0e;
+  --ink-2: #555a59;
+  --ink-3: #737876;
+  --rule: #e8e9e7;
+  --rule-2: #d2d4d1;
+  --tint: #f3f4f2;
+  --tint-2: #e9ebe8;
+  --ember: #f08223;
+  --on-ember: #1c0f04;
+  --risk: #c2311b;
+  --caution: #b04f10;
+  --pop: #ffffff;
+  --pop-shadow: 0 22px 48px -18px rgba(14, 17, 16, .28), 0 0 0 1px rgba(14, 17, 16, .07);
+  --frame-shadow: 0 40px 90px -50px rgba(14, 17, 16, .35), 0 0 0 1px rgba(14, 17, 16, .07);
+  --scrim: rgba(242, 242, 240, .86);
+  --forest: #1f4d3a;
+  --fox-peach: #f8b884;
+
+  --display: "Instrument Sans", "Anek Bangla", "Helvetica Neue", Arial, sans-serif;
+  --text: "Hanken Grotesk", "Anek Bangla", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --bangla: "Anek Bangla", "Noto Sans Bengali", "Hanken Grotesk", sans-serif;
+  --ease: cubic-bezier(.22, .9, .24, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #08090a;
+    --screen: #101211;
+    --ink: #eeeeea;
+    --ink-2: #a6aaa7;
+    --ink-3: #868c89;
+    --rule: #202423;
+    --rule-2: #313634;
+    --tint: #181b1a;
+    --tint-2: #222624;
+    --on-ember: #1c0f04;
+    --risk: #ff6b54;
+    --caution: #f39a5e;
+    --pop: #191c1b;
+    --pop-shadow: 0 22px 48px -18px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08);
+    --frame-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .07);
+    --scrim: rgba(8, 9, 10, .86);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #08090a;
+  --screen: #101211;
+  --ink: #eeeeea;
+  --ink-2: #a6aaa7;
+  --ink-3: #868c89;
+  --rule: #202423;
+  --rule-2: #313634;
+  --tint: #181b1a;
+  --tint-2: #222624;
+  --on-ember: #1c0f04;
+  --risk: #ff6b54;
+  --caution: #f39a5e;
+  --pop: #191c1b;
+  --pop-shadow: 0 22px 48px -18px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08);
+  --frame-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .07);
+  --scrim: rgba(8, 9, 10, .86);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-x: hidden;
+  transition: background-color 400ms ease, color 400ms ease;
+}
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums lining-nums; font-stretch: 80%; }
+[lang="bn"] { font-family: var(--bangla); }
+
+.wrap {
+  max-width: 1328px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Intro ---------- */
+.intro { padding-block: 56px 40px; display: grid; gap: 40px; }
+.eyebrow { font: 500 12px/1.2 var(--text); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+.title-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+h1 {
+  margin: 10px 0 0;
+  font: 450 clamp(64px, 11vw, 148px)/.86 var(--display);
+  font-stretch: 76%;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+h1 .c { color: var(--ink-3); }
+.lede { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; text-wrap: pretty; }
+.lede b { color: var(--ink); font-weight: 600; }
+
+.spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule-2); }
+.spec > div { padding: 18px 20px 4px 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.spec > div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+.spec .k { font-size: 12px; color: var(--ink-3); letter-spacing: .02em; }
+.spec .sample { font-family: var(--display); font-stretch: 78%; font-weight: 450; font-size: 52px; line-height: 1; letter-spacing: -.03em; }
+.spec .sample.t { font-family: var(--text); font-stretch: 100%; font-size: 26px; letter-spacing: -.01em; line-height: 1.15; }
+.spec .sample.bn { font-family: var(--bangla); font-size: 28px; line-height: 1.25; letter-spacing: 0; font-weight: 450; }
+.spec .name { font-weight: 600; font-size: 14px; }
+.spec .why { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+
+.tokens { display: flex; flex-wrap: wrap; gap: 22px 28px; align-items: start; }
+.tok { display: grid; grid-template-columns: 30px auto; column-gap: 10px; align-items: center; }
+.tok i { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--rule-2); }
+.tok b { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.tok code { font: 12px/1.3 var(--text); color: var(--ink-3); }
+
+/* ---------- Controls ---------- */
+.controls {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.controls .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: space-between; padding-block: 10px; }
+.seg { display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; }
+.seg .lab { font-size: 12px; color: var(--ink-3); margin-right: -6px; }
+.tbtn {
+  background: none; border: 0; padding: 6px 0; cursor: pointer;
+  color: var(--ink-3); font-size: 14px; font-weight: 500;
+  border-bottom: 1.5px solid transparent;
+  transition: color 200ms, border-color 200ms;
+}
+.tbtn .n { font-family: var(--display); font-stretch: 80%; margin-right: 6px; color: inherit; }
+.tbtn:hover { color: var(--ink-2); }
+.tbtn[aria-selected="true"], .tbtn[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.ctl-right { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: baseline; }
+.mm-states .tbtn { font-size: 13px; }
+
+/* ---------- Stage ---------- */
+.stage-wrap { padding-block: 36px 20px; }
+.stage { overflow-x: auto; overflow-y: hidden; padding: 4px 4px 40px; margin: -4px; }
+.stage-inner { position: relative; width: calc(1280px * var(--s, 1)); height: calc(800px * var(--s, 1)); margin-inline: auto; }
+.screen {
+  position: absolute; left: 0; top: 0;
+  width: 1280px; height: 800px;
+  transform: scale(var(--s, 1)); transform-origin: 0 0;
+  background: var(--screen);
+  border-radius: 14px;
+  box-shadow: var(--frame-shadow);
+  overflow: hidden;
+  transition: background-color 400ms ease;
+}
+.scene { position: absolute; inset: 0; display: grid; grid-template-rows: 52px minmax(0, 1fr); opacity: 0; visibility: hidden; transition: opacity 420ms ease, visibility 0s 420ms; }
+.scene.on { opacity: 1; visibility: visible; transition: opacity 420ms ease, visibility 0s; }
+.caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font-size: 13px; color: var(--ink-3); margin-top: 14px; }
+.caption b { color: var(--ink-2); font-weight: 500; }
+
+/* ---------- App shell ---------- */
+.top { display: grid; grid-template-columns: 380px minmax(0, 1fr); border-bottom: 1px solid var(--rule); align-items: center; }
+.brand { display: flex; align-items: center; gap: 14px; padding: 0 24px; height: 52px; border-right: 1px solid var(--rule); }
+.wmc { height: 17px; width: auto; display: block; --wm-ink: var(--ink); --wm-pupil: var(--ink); --wm-ground: var(--screen); --fox-orange: var(--ember); }
+.brand .model { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand .model::before { content: ""; display: inline-block; width: 1px; height: 12px; background: var(--rule-2); margin-right: 14px; vertical-align: -1px; }
+.navrow { display: flex; align-items: center; justify-content: space-between; padding: 0 28px 0 56px; height: 52px; }
+.tabs { display: flex; gap: 24px; height: 52px; align-items: stretch; }
+.tab { font-size: 13.5px; color: var(--ink-3); display: flex; align-items: center; border-bottom: 1.5px solid transparent; margin-bottom: -1px; }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 500; }
+.tools { display: flex; gap: 14px; align-items: center; }
+.example { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.kbd { font: 500 11.5px/1 var(--text); color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 5px; padding: 4px 6px; }
+
+.body { display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.chat { border-right: 1px solid var(--rule); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 18px 24px 10px; }
+.chat-head .mm { width: 50px; }
+.chat-head .who { display: grid; line-height: 1.25; }
+.chat-head b { font-size: 14px; font-weight: 600; }
+.chat-head .status { font-size: 12.5px; color: var(--ink-3); transition: opacity 250ms; }
+.msgs { padding: 10px 24px 20px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; justify-content: flex-end; }
+.m { font-size: 14.5px; line-height: 1.52; max-width: 100%; text-wrap: pretty; }
+.m.me { align-self: flex-end; max-width: 86%; background: var(--tint); border-radius: 16px 16px 5px 16px; padding: 8px 13px; }
+.m.ai { color: var(--ink); }
+.m .figs { font-family: var(--display); font-stretch: 84%; font-size: 1.08em; font-weight: 500; }
+.m.bn { font-size: 16px; line-height: 1.55; }
+.m .lang { display: block; font-family: var(--text); font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.risk { color: var(--risk); }
+.caution { color: var(--caution); }
+
+.composer { border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 16px 24px; }
+.composer .ph { font-size: 14px; color: var(--ink-3); }
+.composer .ph kbd { font: inherit; }
+.send { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--ink); color: var(--screen); display: grid; place-items: center; cursor: pointer; flex: none; }
+.send svg { width: 14px; height: 14px; }
+
+/* Buttons */
+.btn { border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; line-height: 1.2; white-space: nowrap; transition: transform 150ms var(--ease), background-color 200ms, opacity 200ms; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--ember); color: var(--on-ember); }
+.btn.ghost { background: none; box-shadow: inset 0 0 0 1px var(--rule-2); color: var(--ink); }
+.btn.ghost:hover { background: var(--tint); }
+.btn.done { background: var(--tint-2); color: var(--ink); }
+.link { background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 4px; text-decoration-thickness: 1.5px; transition: text-decoration-color 200ms; }
+.link:hover { text-decoration-color: var(--ink); }
+
+/* Chat cards */
+.card { border: 1px solid var(--rule-2); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--rule-2); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.tag.ai::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-2); }
+.card .meta { font-size: 12.5px; color: var(--ink-3); }
+.pfig { font-family: var(--display); font-stretch: 78%; font-weight: 450; font-size: 46px; line-height: 1; letter-spacing: -.03em; }
+.pfig .u { font-family: var(--text); font-size: 14px; letter-spacing: 0; color: var(--ink-2); margin-left: 6px; font-weight: 500; }
+.range { position: relative; height: 26px; margin-top: 2px; }
+.range .tr { position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: var(--rule-2); }
+.range .band { position: absolute; top: 4px; height: 5px; border-radius: 3px; background: var(--tint-2); box-shadow: inset 0 0 0 1px var(--rule-2); }
+.range .mk { position: absolute; top: 0; width: 2px; height: 13px; background: var(--ink); border-radius: 1px; transform: translateX(-1px); }
+.range .rl { position: absolute; top: 13px; font-size: 11.5px; color: var(--ink-3); transform: translateX(-50%); }
+.src { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.note { font-size: 12.5px; color: var(--ink-3); }
+
+.change { gap: 8px; }
+.change .ch-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+.change .ch-title svg { width: 14px; height: 14px; }
+.change .lines { display: grid; gap: 2px; }
+.change .ln { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.change .ln .v { font-family: var(--display); font-stretch: 84%; font-size: 19px; color: var(--ink); font-weight: 500; }
+.change .ln .v .arrow { color: var(--ink-3); margin: 0 4px; font-size: .8em; }
+.change .foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--rule); }
+.change .foot .note kbd { font: inherit; }
+
+.recs-chat { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.rc { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.rc .i { font-family: var(--display); font-stretch: 80%; font-size: 24px; line-height: 1; color: var(--ink-3); }
+.rc b { font-size: 14px; font-weight: 600; display: block; line-height: 1.35; }
+.rc p { font-size: 13px; color: var(--ink-2); line-height: 1.45; margin-top: 2px; }
+.rc .btn { margin-top: 8px; }
+
+/* ---------- Panel ---------- */
+.panel { position: relative; padding: 34px 56px 30px; display: flex; flex-direction: column; min-width: 0; }
+.p-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 22px; }
+.p-head .ctx { font-size: 13.5px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.p-head .ctx b { color: var(--ink); font-weight: 600; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.progress .pv { font-family: var(--display); font-stretch: 84%; font-size: 15px; color: var(--ink); font-weight: 500; }
+.progress .bar { width: 150px; height: 2px; background: var(--rule); position: relative; overflow: hidden; border-radius: 1px; }
+.progress .bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); transition: transform 1400ms var(--ease); }
+.scene.drawn .progress .bar i { transform: scaleX(var(--p)); }
+
+.lbl { font-size: 13px; color: var(--ink-2); display: block; line-height: 1.3; }
+.lbl .q { color: var(--ink-3); }
+.kpi { position: relative; outline-offset: 6px; cursor: default; }
+.kpi:hover .lbl, .kpi:focus-visible .lbl { color: var(--ink); }
+.hero-fig { font-family: var(--display); font-stretch: 76%; font-weight: 430; letter-spacing: -.04em; line-height: 1; display: flex; align-items: baseline; gap: 14px; margin-top: 8px; }
+.hero-fig .unit { font-family: var(--text); font-stretch: 100%; font-size: 22px; letter-spacing: -.005em; font-weight: 500; color: var(--ink-2); }
+.f140 { font-size: 140px; }
+.f128 { font-size: 128px; }
+.f112 { font-size: 112px; }
+.mid-fig { font-family: var(--display); font-stretch: 80%; font-weight: 450; font-size: 48px; line-height: 1; letter-spacing: -.03em; margin-top: 8px; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.mid-fig .cur, .sm-fig .cur, .hero-fig .cur { margin-right: -3px; }
+.sm-fig { font-family: var(--display); font-stretch: 82%; font-weight: 460; font-size: 34px; line-height: 1; letter-spacing: -.025em; margin-top: 7px; display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.cur { font-size: .62em; color: var(--ink-2); letter-spacing: 0; font-weight: 400; }
+.sfx { font-family: var(--text); font-size: .36em; letter-spacing: 0; color: var(--ink-2); font-weight: 500; font-stretch: 100%; }
+.mid-fig .sfx { font-size: .4em; }
+.delta { font-size: 13px; color: var(--ink-2); display: flex; align-items: baseline; gap: 6px; margin-top: 6px; white-space: nowrap; }
+.delta .num { font-size: 15px; color: var(--ink); font-weight: 500; }
+.delta.caution .num, .delta.caution .ar { color: var(--caution); }
+.ar { font-size: 10px; position: relative; top: -1px; }
+
+/* KPI explain hint */
+.hint {
+  position: absolute; left: 0; top: calc(100% + 10px); z-index: 6;
+  width: 272px; padding: 11px 13px 12px; border-radius: 12px;
+  background: var(--pop); box-shadow: var(--pop-shadow);
+  font: 400 12.5px/1.5 var(--text); color: var(--ink-2); letter-spacing: 0;
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity 180ms ease, transform 260ms var(--ease);
+  white-space: normal; text-align: left;
+}
+.hint b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; font-size: 12.5px; }
+.hint .k2 { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--ink-3); }
+.hint.r { left: auto; right: 0; }
+.kpi:hover .hint, .kpi:focus-visible .hint { opacity: 1; transform: none; transition-delay: 220ms; }
+
+/* Rolling digits */
+.roll { display: inline-block; white-space: nowrap; line-height: 1; }
+.roll .rw { display: inline-block; }
+.roll .c { position: relative; display: inline-block; clip-path: inset(0 -.12em); }
+.roll .ph { visibility: hidden; }
+.roll .st { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; transition: transform 1000ms var(--ease); will-change: transform; }
+.roll .st > span { display: block; height: 1em; line-height: 1em; }
+.roll.instant .st { transition: none; }
+.swap { display: inline-block; transition: opacity 300ms ease, transform 500ms var(--ease); }
+.swap.out { opacity: 0; transform: translateY(-.25em); }
+
+/* Charts */
+svg.chart { display: block; overflow: visible; }
+.chart .ln { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.chart .ln.thin { stroke-width: 1.2; }
+.chart .ln.rk { stroke: var(--risk); }
+.chart .ln.ct { stroke: var(--caution); }
+.chart .base { stroke: var(--rule-2); stroke-width: 1; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .thr { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .dot { fill: var(--screen); stroke: var(--ink); stroke-width: 1.6; }
+.chart .dot.rk { stroke: var(--risk); fill: var(--risk); }
+.chart .dot.ct { stroke: var(--caution); fill: var(--caution); }
+.chart .dot.solid { fill: var(--ink); }
+.chart text { font-family: var(--display); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; fill: var(--ink); font-size: 14px; }
+.chart text.t { font-family: var(--text); font-stretch: 100%; fill: var(--ink-3); font-size: 12px; }
+.chart text.t2 { font-family: var(--text); font-stretch: 100%; fill: var(--ink-2); font-size: 12.5px; }
+.chart text.rk { fill: var(--risk); }
+.chart text.ct { fill: var(--caution); }
+.chart text.big { font-size: 16px; font-weight: 500; }
+.chart .draw { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.scene.drawn .chart .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1500ms cubic-bezier(.35, .1, .2, 1); }
+.chart .fade { opacity: 0; }
+.scene.drawn .chart .fade { opacity: 1; transition: opacity 600ms ease 900ms; }
+.chart .area { fill: var(--ink); opacity: 0; }
+.scene.drawn .chart .area { opacity: .045; transition: opacity 900ms ease 600ms; }
+
+.sec-t { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.sec-t h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+.sec-t span { font-size: 12.5px; color: var(--ink-3); }
+
+/* Scene 1 */
+.s1-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; margin-top: 26px; align-items: end; }
+.s1-side { display: grid; gap: 22px; padding-bottom: 10px; }
+.cash-fig { margin-top: 30px; }
+.todo { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+.todo .sec-t { grid-column: 1 / -1; margin-bottom: 4px; }
+.todo-i { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.todo-i .link { font-size: 12.5px; }
+
+/* Scene 2 */
+.s2-hero { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 40px; margin-top: 14px; align-items: end; }
+.s2-hero .deltas { display: grid; gap: 2px; margin-top: 4px; }
+.ruler { position: relative; height: 48px; margin-top: 22px; }
+.ruler .rt { position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: var(--rule-2); }
+.ruler .rb { position: absolute; left: 0; right: 0; top: 11px; height: 3px; background: var(--ink); border-radius: 2px; transform-origin: left; transform: scaleX(var(--w, 0)); transition: transform 1000ms var(--ease); }
+.ruler .gap { position: absolute; top: 12px; height: 1px; border-top: 1.5px dashed var(--caution); left: var(--w, 0%); width: calc(var(--safe) - var(--w, 0%)); transition: left 1000ms var(--ease), width 1000ms var(--ease); }
+.ruler .end { position: absolute; top: 5px; left: var(--w, 0%); width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: var(--screen); border: 2px solid var(--ink); transition: left 1000ms var(--ease); }
+.ruler .safe { position: absolute; top: 0; left: var(--safe); width: 1px; height: 26px; background: var(--ink-2); }
+.ruler .tick { position: absolute; top: 30px; font-size: 11.5px; color: var(--ink-3); transform: translateX(-50%); white-space: nowrap; }
+.ruler .tick.l0 { transform: none; }
+.ruler .tick.safe-l { color: var(--ink-2); }
+.ruler .tick.gap-l { color: var(--caution); top: -14px; font-size: 11px; transition: left 1000ms var(--ease); }
+.s2-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.s2-low { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 36px; margin-top: auto; padding-top: 22px; }
+.changed { display: grid; gap: 0; align-content: start; }
+.ci { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.ci b { color: var(--ink); font-weight: 600; display: block; font-size: 13.5px; }
+.ci .via { display: inline-flex; gap: 6px; align-items: center; }
+.recs { display: grid; align-content: start; }
+.rec { display: grid; grid-template-columns: 26px minmax(0, 1fr) 84px 84px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.rec .i { font-family: var(--display); font-stretch: 80%; font-size: 26px; line-height: 1; color: var(--ink-3); }
+.rec b { font-size: 14px; font-weight: 600; display: block; line-height: 1.3; }
+.rec p { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; margin-top: 1px; }
+.rec .imp { text-align: right; }
+.rec .imp .num { font-size: 24px; line-height: 1; font-weight: 450; letter-spacing: -.02em; display: block; }
+.rec .imp small { font-size: 11px; color: var(--ink-3); line-height: 1.2; display: block; margin-top: 3px; }
+.rec .btn { justify-self: end; }
+
+/* Scene 3 */
+.s3-hero { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 44px; margin-top: 22px; align-items: end; }
+.s3-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; padding-bottom: 6px; }
+.s3-kpis .sub { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; display: block; }
+.dscr-fig { margin-top: 18px; }
+.dscr-head { display: flex; justify-content: space-between; align-items: baseline; }
+.s3-low { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 44px; margin-top: auto; padding-top: 18px; }
+.cost-bar { display: flex; gap: 2px; height: 10px; margin: 16px 0 12px; }
+.cost-bar i { display: block; height: 100%; background: var(--ink); border-radius: 1px; transform-origin: left; transform: scaleX(0); transition: transform 900ms var(--ease); }
+.scene.drawn .cost-bar i { transform: scaleX(1); }
+.cost-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 22px; align-items: start; }
+.cost-list div { display: grid; gap: 1px; }
+.cost-list .num { font-size: 22px; line-height: 1.05; font-weight: 450; }
+.cost-list span { font-size: 12px; color: var(--ink-2); display: flex; align-items: baseline; gap: 6px; line-height: 1.35; }
+.cost-list span i { width: 7px; height: 7px; position: relative; top: -1px; border-radius: 2px; background: var(--ink); display: inline-block; flex: none; }
+.cost-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+.cost-total .num { font-size: 22px; color: var(--ink); font-weight: 500; }
+
+/* Scene 4 */
+.s4-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.s4-head h2 { margin: 0; font: 450 34px/1 var(--display); font-stretch: 80%; letter-spacing: -.02em; }
+.s4-head .sub { font-size: 13px; color: var(--ink-2); margin-top: 6px; display: block; }
+.s4-head .sub .ex { color: var(--ink-3); }
+.toggles { display: flex; gap: 18px; }
+.tg { display: flex; gap: 2px; padding: 2px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule-2); }
+.tg button { border: 0; background: none; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 500; color: var(--ink-3); cursor: pointer; transition: background-color 200ms, color 200ms; }
+.tg button[aria-pressed="true"] { background: var(--ink); color: var(--screen); }
+.tg-note { font-size: 12px; color: var(--ink-3); text-align: right; min-height: 16px; margin-top: 6px; transition: opacity 200ms; }
+.s4-hero { display: grid; grid-template-columns: minmax(0, 1fr) 190px 190px; gap: 32px; margin-top: 14px; align-items: end; padding-bottom: 18px; border-bottom: 1px solid var(--rule-2); }
+.stmt { width: 483px; border-collapse: collapse; margin-top: 4px; font-size: 14px; }
+.stmt thead th:not(:first-child) { width: 92px; }
+.stmt th, .stmt td { padding: 0 12px; height: 27px; text-align: right; white-space: nowrap; }
+.stmt th:first-child, .stmt td:first-child { text-align: left; padding-left: 0; }
+.stmt thead th { height: auto; padding-top: 12px; padding-bottom: 8px; vertical-align: bottom; font-weight: 400; border-bottom: 1px solid var(--rule); }
+.stmt thead .fy { display: block; font: 500 22px/1 var(--display); font-stretch: 80%; color: var(--ink); letter-spacing: -.01em; }
+.stmt thead .basis { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+.stmt thead .basis.act { color: var(--ink-2); }
+.stmt td { font-family: var(--display); font-stretch: 86%; font-size: 15.5px; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.stmt td:first-child { font-family: var(--text); font-stretch: 100%; font-size: 13.5px; color: var(--ink-2); }
+.stmt tr.tot td { font-weight: 600; color: var(--ink); border-top: 1px solid var(--rule); }
+.stmt tr.tot td:first-child { color: var(--ink); font-weight: 600; font-size: 14px; }
+.stmt tr.tot td { font-size: 16.5px; }
+.stmt tr.pct td { color: var(--ink-3); font-size: 14px; }
+.stmt tr.pct td:first-child { color: var(--ink-3); font-size: 12.5px; padding-left: 12px; }
+.stmt tr.net td { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 17px; }
+.stmt tbody tr { transition: background-color 250ms; }
+.stmt tbody tr.lit { background: var(--tint); }
+.stmt td.cell { cursor: pointer; position: relative; }
+.stmt td.cell:hover { background: var(--tint); }
+.stmt td.sel { box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: 4px; background: var(--tint); }
+.est { font-family: var(--text); font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); border: 1px solid var(--rule-2); border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+.checks { width: 483px; margin-top: auto; display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--ink-2); padding-top: 12px; border-top: 1px solid var(--rule); }
+.checks .ok { display: inline-flex; align-items: center; gap: 6px; }
+.checks svg { width: 13px; height: 13px; color: var(--ink); }
+.checks .n { margin-left: auto; color: var(--ink-3); }
+
+.explain {
+  position: absolute; z-index: 8; width: 304px;
+  background: var(--pop); box-shadow: var(--pop-shadow); border-radius: 14px;
+  padding: 13px 16px 14px; display: grid; gap: 9px;
+  opacity: 0; transform: translateX(-6px) scale(.985); transform-origin: left top; pointer-events: none;
+  transition: opacity 200ms ease, transform 320ms var(--ease);
+}
+.explain.open { opacity: 1; transform: none; pointer-events: auto; }
+.explain::before { content: ""; position: absolute; left: -6px; top: var(--ay, 18px); width: 12px; height: 12px; background: var(--pop); transform: rotate(45deg); box-shadow: -1px 1px 0 0 var(--rule-2); }
+.margin-hint { position: absolute; width: 250px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); padding-left: 14px; border-left: 1px solid var(--rule-2); opacity: 0; transition: opacity 300ms ease; }
+.margin-hint.show { opacity: 1; transition-delay: 200ms; }
+.ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ex-top .lbl { font-size: 12.5px; }
+.ex-top .v { font: 450 28px/1 var(--display); font-stretch: 78%; letter-spacing: -.02em; margin-top: 4px; display: block; }
+.ex-top .v .cur { font-size: .55em; }
+.ex-x { border: 0; background: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; color: var(--ink-3); display: grid; place-items: center; }
+.ex-x:hover { background: var(--tint); color: var(--ink); }
+.ex-sec { display: grid; gap: 5px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.ex-sec > span { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.formula { font: 450 17px/1.25 var(--display); font-stretch: 88%; color: var(--ink); }
+.drv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; font-size: 12.5px; color: var(--ink-2); align-items: baseline; }
+.drv .num { color: var(--ink); font-size: 15px; font-weight: 500; text-align: right; }
+.drv .num .arrow { color: var(--ink-3); margin: 0 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 11px; color: var(--ink-2); background: var(--tint); border-radius: 999px; padding: 3px 9px; }
+.chip.ai { box-shadow: inset 0 0 0 1px var(--rule-2); background: none; }
+
+/* ---------- Mascot (brand-kit geometry, ears off) ---------- */
+.mm { width: 240px; height: auto; overflow: visible; color: var(--ink); }
+.mm .ring { fill: none; stroke: currentColor; stroke-width: 13; }
+.mm .knock { fill: none; stroke: var(--mm-ground, var(--screen)); stroke-width: 21; }
+.mm .bridge { fill: var(--ember); }
+.mm .ear, .mm .ear-in { display: none; }
+.mm .pulse { fill: none; stroke: var(--ember); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mm .pupils { transition: transform 380ms cubic-bezier(.3, 1.4, .5, 1); }
+.mm .pupil { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform 300ms cubic-bezier(.3, 1.4, .5, 1), opacity 160ms; }
+.mm .smile { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; opacity: 0; transition: opacity 160ms; }
+.mm .frame { transform-box: view-box; transform-origin: 120px 70px; }
+.mm[data-state="idle"] .pupil { animation: blink 4.4s infinite; }
+.mm[data-state="glance"] .pupils { transform: translate(11px, 3px); }
+.mm[data-state="glance"] .pupil { animation: blink 4.4s 1s infinite; }
+.mm[data-state="think"] .pupils { animation: think 2.6s ease-in-out infinite; }
+.mm[data-state="think"] .pupil { transform: scaleY(.42); }
+.mm[data-state="listen"] .pulse { animation: ring 1.6s ease-out infinite; }
+.mm[data-state="listen"] .pulse.p2 { animation-delay: .8s; }
+.mm[data-state="alert"] .pupil { transform: scale(1.45); }
+.mm[data-state="alert"] .frame { animation: hop 520ms cubic-bezier(.3, .7, .4, 1) 1; }
+.mm[data-state="happy"] .pupil { opacity: 0; }
+.mm[data-state="happy"] .smile { opacity: 1; }
+.mm[data-state="happy"] .frame { animation: hop 620ms cubic-bezier(.3, .7, .4, 1) 2; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 95.5% { transform: scaleY(.08) } }
+@keyframes think { 0%, 100% { transform: translate(-8px, -7px) } 50% { transform: translate(7px, -8px) } }
+@keyframes ring { 0% { opacity: .9; transform: scale(1) } 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes hop { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-8px) } 65% { transform: translateY(1px) } }
+
+/* ---------- Notes ---------- */
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; padding-block: 36px 72px; border-top: 1px solid var(--rule-2); margin-top: 20px; }
+.notes h2 { margin: 0 0 14px; font: 450 40px/1 var(--display); font-stretch: 78%; letter-spacing: -.025em; }
+.notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.notes li { font-size: 15px; color: var(--ink-2); line-height: 1.6; padding-left: 22px; position: relative; text-wrap: pretty; }
+.notes li::before { content: ""; position: absolute; left: 0; top: .78em; width: 10px; height: 1px; background: var(--ink-3); }
+.notes li b { color: var(--ink); font-weight: 600; }
+.page-foot { font-size: 13px; color: var(--ink-3); padding-bottom: 40px; }
+
+@media (max-width: 980px) {
+  .title-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .spec > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  .intro { padding-block: 36px 28px; gap: 28px; }
+  .spec { grid-template-columns: minmax(0, 1fr); }
+  .spec > div, .spec > div + div { padding-left: 0; border-left: 0; }
+  .spec > div + div { border-top: 1px solid var(--rule); }
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .notes h2 { font-size: 32px; }
+  .controls { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; transition-delay: 0ms !important; animation: none !important; }
+  .chart .draw { stroke-dashoffset: 0; }
+  .chart .fade { opacity: 1; }
+}
+</style>
+
+<!-- Brand source (from 03-brand-kit.html): compact wordmark, no ears -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="fini">
+      <rect x="292" y="420" width="54" height="232" rx="7"/>
+      <rect x="292" y="420" width="173" height="47" rx="7"/>
+      <rect x="292" y="513" width="155" height="45" rx="7"/>
+      <rect x="482" y="487" width="52" height="165" rx="7"/>
+      <circle cx="508" cy="442" r="28"/>
+      <rect x="556" y="487" width="53" height="165" rx="7"/>
+      <path d="M556 570 C556 515 592 484 643 484 C695 484 731 517 731 570 L731 645 Q731 652 724 652 L685 652 Q678 652 678 645 L678 572 C678 545 664 529 644 529 C622 529 609 546 609 572 Z"/>
+      <rect x="752" y="487" width="53" height="165" rx="7"/>
+      <circle cx="779" cy="442" r="28"/>
+    </g>
+    <g id="wm-glasses">
+      <circle cx="922" cy="565" r="85" fill="none" stroke="var(--wm-ground)" stroke-width="44"/>
+      <circle cx="1144" cy="565" r="85" fill="none" stroke="var(--wm-ground)" stroke-width="44"/>
+      <circle cx="922" cy="565" r="85" fill="none" stroke="var(--wm-ink)" stroke-width="26"/>
+      <circle cx="1144" cy="565" r="85" fill="none" stroke="var(--wm-ink)" stroke-width="26"/>
+      <circle cx="941" cy="567" r="27" fill="var(--wm-pupil)"/>
+      <circle cx="1125" cy="567" r="27" fill="var(--wm-pupil)"/>
+      <rect x="992" y="551" width="82" height="28" rx="10" fill="var(--fox-orange)"/>
+    </g>
+    <symbol id="wordmark-compact" viewBox="276 404 1000 268">
+      <use href="#fini" fill="var(--wm-ink)"/>
+      <use href="#wm-glasses"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="wrap intro">
+  <div class="title-row">
+    <div>
+      <p class="eyebrow">Finioo · Step 3 · Direction C of 3</p>
+      <h1>Numbers <span class="c">on</span> stage</h1>
+    </div>
+    <p class="lede"><b>The founder's numbers are the interface.</b> Each screen is set like a well-made financial report: one figure at full size, the rest in a clear order beneath it, thin rules, wide margins and almost no chrome. It is still a working app. Every number explains itself, rolls when it changes, and any change can be undone in one tap.</p>
+  </div>
+
+  <div class="spec" aria-label="Type choices">
+    <div>
+      <span class="k">Latin display · figures</span>
+      <span class="sample">8.4 · (45.5)</span>
+      <span class="name">Instrument Sans, width 76–86%</span>
+      <span class="why">Real tabular and lining figures (<code>tnum</code>) and a width axis, so big numbers stand tall and narrow like a market page, without a second family. Plain, a little distinctive in the 2, 4 and 7.</span>
+    </div>
+    <div>
+      <span class="k">Latin text</span>
+      <span class="sample t">How much cash do you have today?</span>
+      <span class="name">Hanken Grotesk, 400–600</span>
+      <span class="why">Quiet and open at 13–15 px. Its digits are tabular by default, so figures inside sentences still line up.</span>
+    </div>
+    <div>
+      <span class="k">Bangla</span>
+      <span class="sample bn" lang="bn">রানওয়ে ৮.৪ মাস</span>
+      <span class="name">Anek Bangla, 400–500</span>
+      <span class="why">Same open, upright build as Hanken. Its own width axis lets Bangla figures sit beside the condensed Latin ones.</span>
+    </div>
+    <div>
+      <span class="k">Numbers</span>
+      <span class="sample">৳1.56 L</span>
+      <span class="name">Tabular, lining, bracketed</span>
+      <span class="why">Figures at full weight; the currency and unit drop to 60% in a lighter grey. Negatives in brackets. Lakh and crore by default, millions on request.</span>
+    </div>
+  </div>
+
+  <div class="tokens" aria-label="Core tokens">
+    <div class="tok"><i style="background:var(--screen)"></i><b>Screen</b><code>#FFFFFF · #101211</code></div>
+    <div class="tok"><i style="background:var(--page)"></i><b>Page</b><code>#F2F2F0 · #08090A</code></div>
+    <div class="tok"><i style="background:var(--ink)"></i><b>Ink</b><code>#0D0E0E · #EEEEEA</code></div>
+    <div class="tok"><i style="background:var(--ink-2)"></i><b>Ink 2</b><code>#555A59 · #A6AAA7</code></div>
+    <div class="tok"><i style="background:var(--rule-2)"></i><b>Rule</b><code>#D2D4D1 · #313634</code></div>
+    <div class="tok"><i style="background:var(--ember)"></i><b>Ember</b><code>#F08223 · action + bridge</code></div>
+    <div class="tok"><i style="background:var(--risk)"></i><b>Risk</b><code>#C2311B · #FF6B54</code></div>
+    <div class="tok"><i style="background:var(--caution)"></i><b>Caution</b><code>#B04F10 · #F39A5E</code></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="seg" role="tablist" aria-label="Screens" id="scene-tabs">
+      <button class="tbtn" role="tab" id="t1" aria-selected="true" aria-controls="stage" data-scene="1"><span class="n">01</span>First run</button>
+      <button class="tbtn" role="tab" id="t2" aria-selected="false" aria-controls="stage" data-scene="2" tabindex="-1"><span class="n">02</span>Return visit</button>
+      <button class="tbtn" role="tab" id="t3" aria-selected="false" aria-controls="stage" data-scene="3" tabindex="-1"><span class="n">03</span>Hospital DSCR</button>
+      <button class="tbtn" role="tab" id="t4" aria-selected="false" aria-controls="stage" data-scene="4" tabindex="-1"><span class="n">04</span>Income statement</button>
+    </div>
+    <div class="ctl-right">
+      <div class="seg mm-states" aria-label="Glasses state" id="mm-states">
+        <span class="lab">Glasses</span>
+        <button class="tbtn" data-st="idle" aria-pressed="false">idle</button>
+        <button class="tbtn" data-st="glance" aria-pressed="false">glance</button>
+        <button class="tbtn" data-st="think" aria-pressed="false">thinking</button>
+        <button class="tbtn" data-st="listen" aria-pressed="false">listening</button>
+        <button class="tbtn" data-st="alert" aria-pressed="false">alert</button>
+        <button class="tbtn" data-st="happy" aria-pressed="false">done</button>
+      </div>
+      <div class="seg" aria-label="Theme">
+        <span class="lab">Theme</span>
+        <button class="tbtn" data-theme-set="light" aria-pressed="false">Light</button>
+        <button class="tbtn" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap stage-wrap">
+  <div class="stage" id="stage-scroll">
+    <div class="stage-inner" id="stage-inner">
+      <div class="screen" id="stage" role="tabpanel" aria-labelledby="t1">
+
+        <!-- ================= SCENE 1 · FIRST RUN ================= -->
+        <section class="scene" data-scene="1" aria-label="Screen 1, first run">
+          <div class="top">
+            <div class="brand"><svg class="wmc" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg><span class="model">New model · Clinic SaaS</span></div>
+            <div class="navrow">
+              <nav class="tabs" aria-label="Model sections"><span class="tab" aria-current="page">Home</span><span class="tab">Build</span><span class="tab">Results</span><span class="tab">Scenarios</span><span class="tab">Funding</span><span class="tab">Outputs</span><span class="tab">History</span></nav>
+              <div class="tools"><span class="example">Example data</span><span class="kbd">⌘K</span></div>
+            </div>
+          </div>
+          <div class="body">
+            <aside class="chat">
+              <div class="chat-head"><svg class="mm" data-state="glance" data-home="glance" viewBox="0 0 240 140" role="img" aria-label="Finioo glasses"></svg><div class="who"><b>Finioo</b><span class="status" data-home="Proposing a value">Proposing a value</span></div></div>
+              <div class="msgs">
+                <p class="m ai">Tell me about your business.</p>
+                <p class="m me">B2B SaaS for clinics in Dhaka. ৳3,000 a month per clinic, 52 paying clinics, 6 people.</p>
+                <p class="m ai">How much cash do you have in the bank today?</p>
+                <p class="m me">৳38.5 lakh</p>
+                <p class="m ai">Got it. What's your monthly churn? If you're not sure, I can propose one.</p>
+                <p class="m me">Not sure</p>
+                <div class="card" id="proposal">
+                  <div class="card-top"><span class="tag ai">AI-proposed</span><span class="meta">Monthly churn</span></div>
+                  <div class="pfig num">2.5<span class="u">% / month</span></div>
+                  <div class="range" aria-label="Range 1.5 to 4.0 percent, proposed 2.5">
+                    <span class="tr"></span>
+                    <span class="band" style="left:20%;width:62.5%"></span>
+                    <span class="mk" style="left:45%"></span>
+                    <span class="rl" style="left:20%">1.5%</span>
+                    <span class="rl" style="left:82.5%">4.0%</span>
+                  </div>
+                  <p class="src">Source: SMB SaaS benchmark (example source) · as of 20/09/2026</p>
+                  <div class="actions"><button class="btn primary" id="use-churn">Use 2.5%</button><button class="btn ghost" id="change-churn">Change</button><span class="note" id="churn-note" aria-live="polite"></span></div>
+                </div>
+              </div>
+              <div class="composer"><span class="ph">Ask Finioo… · hold ⌥ to speak</span><button class="send" aria-label="Send"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button></div>
+            </aside>
+
+            <section class="panel">
+              <div class="p-head">
+                <span class="eyebrow">Your model · building live</span>
+                <div class="progress" style="--p:.4"><span>Model <span class="pv"><span class="roll" data-v="40" data-in>40</span>%</span> complete</span><span class="bar"><i></i></span></div>
+              </div>
+              <div class="s1-hero">
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">Runway</span>
+                  <div class="hero-fig f140"><span class="roll" data-v="8.4" data-in>8.4</span><span class="unit">months</span></div>
+                  <span class="hint"><b>Runway · how long the cash lasts</b>Cash in the bank ÷ average monthly net burn. Inputs so far: ৳38.5 L cash, 52 clinics at ৳3,000, 6 people, churn 2.5% (AI-proposed).<span class="k2"><span>Click to see the formula</span><span>↵</span></span></span>
+                </div>
+                <div class="s1-side">
+                  <div class="kpi" tabindex="0">
+                    <span class="lbl">MRR</span>
+                    <div class="mid-fig"><span class="cur">৳</span><span class="roll" data-v="1.56" data-in>1.56</span><span class="sfx">lakh / month</span></div>
+                    <span class="hint r"><b>Monthly recurring revenue</b>52 paying clinics × ৳3,000 a month = ৳1,56,000.<span class="k2"><span>Source: your answer, 20/09/2026</span><span>↵</span></span></span>
+                  </div>
+                  <div class="kpi" tabindex="0">
+                    <span class="lbl">Cash-zero</span>
+                    <div class="mid-fig">Jun <span class="roll" data-v="2027" data-in>2027</span></div>
+                    <span class="hint r"><b>The month cash runs out</b>Today plus runway, if nothing changes. No fundraising or hiring is in the model yet.<span class="k2"><span>Estimate</span><span>↵</span></span></span>
+                  </div>
+                </div>
+              </div>
+              <figure class="cash-fig" style="margin-inline:0;margin-bottom:0"><svg class="chart" id="cash-chart" width="787" height="268" viewBox="0 0 787 268" role="img" aria-label="Cash curve from 38.5 lakh today to zero in June 2027"></svg></figure>
+              <div class="todo">
+                <div class="sec-t"><h3>Still to fill</h3><span>Finioo will ask about these next</span></div>
+                <div class="todo-i"><span>Pricing tiers</span><button class="link">Add</button></div>
+                <div class="todo-i"><span>Hiring plan</span><button class="link">Add</button></div>
+                <div class="todo-i"><span>Fundraising</span><button class="link">Add</button></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= SCENE 2 · RETURN VISIT ================= -->
+        <section class="scene" data-scene="2" aria-label="Screen 2, return-visit home">
+          <div class="top">
+            <div class="brand"><svg class="wmc" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg><span class="model">Clinic SaaS · Base plan</span></div>
+            <div class="navrow">
+              <nav class="tabs" aria-label="Model sections"><span class="tab" aria-current="page">Home</span><span class="tab">Build</span><span class="tab">Results</span><span class="tab">Scenarios</span><span class="tab">Funding</span><span class="tab">Outputs</span><span class="tab">History</span></nav>
+              <div class="tools"><span class="example">Example data</span><span class="kbd">⌘K</span></div>
+            </div>
+          </div>
+          <div class="body">
+            <aside class="chat">
+              <div class="chat-head"><svg class="mm" data-state="happy" data-home="happy" viewBox="0 0 240 140" role="img" aria-label="Finioo glasses"></svg><div class="who"><b>Finioo</b><span class="status" id="s2-status" data-home="Change applied">Change applied</span></div></div>
+              <div class="msgs">
+                <p class="m ai">Welcome back, Nadia. Since 20 Sep your runway fell from <span class="figs">9.0</span> to <span class="figs">7.2</span> months, mostly because churn rose to <span class="figs caution">3.5%</span> (plan <span class="figs">2.0%</span>).</p>
+                <p class="m me">Move the two February hires to April.</p>
+                <div class="card change" id="change-card" aria-live="polite">
+                  <div class="ch-title"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg><span id="ch-title">2 changes applied</span></div>
+                  <div class="lines">
+                    <div class="ln"><span>Runway</span><span class="v"><span class="roll" id="ch-from" data-v="7.2">7.2</span><span class="arrow">→</span><span class="roll" id="ch-to" data-v="8.4">8.4</span> <span class="sfx" style="font-size:12px">mo</span></span></div>
+                    <div class="ln"><span>Cash-zero</span><span class="v"><span class="swap" id="cz-from">Apr</span><span class="arrow">→</span><span class="swap" id="cz-to">Jun</span> 2027</span></div>
+                  </div>
+                  <div class="foot"><span class="note">2 hires · Feb → Apr 2027 · <kbd>⌘Z</kbd></span><button class="btn ghost" id="undo">Undo</button></div>
+                </div>
+                <p class="m ai bn" lang="bn">আপনার রানওয়ে এখন ৮.৪ মাস। ক্যাশ শেষ হবে জুন ২০২৭-এ।<span class="lang" lang="en">Bangla reply · same numbers</span></p>
+              </div>
+              <div class="composer"><span class="ph">Ask Finioo… · hold ⌥ to speak</span><button class="send" aria-label="Send"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button></div>
+            </aside>
+
+            <section class="panel">
+              <div class="p-head">
+                <span class="eyebrow">Home · last visit 20/09/2026</span>
+                <span class="p-head ctx">October actuals in · 21/10/2026</span>
+              </div>
+              <div class="s2-hero">
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">Runway</span>
+                  <div class="hero-fig f112"><span class="roll" id="s2-runway" data-v="8.4" data-in>8.4</span><span class="unit">months</span></div>
+                  <div class="deltas">
+                    <span class="delta" id="d-before"><span class="ar">▲</span><span class="num">1.2</span><span id="d-before-t">vs before the change</span></span>
+                    <span class="delta"><span class="ar">▼</span><span class="num"><span class="roll" id="d-last" data-v="0.6">0.6</span></span>vs last visit (9.0)</span>
+                  </div>
+                  <span class="hint"><b>Runway</b>Cash in the bank ÷ average net burn over the next three months. Moving 2 hires to April lowers burn from February.<span class="k2"><span>Inputs: October actuals + plan</span><span>↵</span></span></span>
+                </div>
+                <div class="kpi" tabindex="0" style="padding-bottom:30px">
+                  <span class="lbl">Cash-zero</span>
+                  <div class="mid-fig"><span class="swap" id="s2-cz">Jun</span> <span class="roll" data-v="2027" data-in>2027</span></div>
+                  <span class="hint r"><b>The month cash runs out</b>Today plus runway, with no new funding. Starting the raise by December keeps this from moving closer.<span class="k2"><span>Estimate</span><span>↵</span></span></span>
+                </div>
+              </div>
+              <div class="ruler" id="ruler" style="--safe:75%;--w:70%" aria-hidden="true">
+                <span class="rt"></span>
+                <span class="gap"></span>
+                <span class="rb"></span>
+                <span class="safe"></span>
+                <span class="end"></span>
+                <span class="tick l0" style="left:0">Today</span>
+                <span class="tick" style="left:25%">3 mo</span>
+                <span class="tick" style="left:50%">6 mo</span>
+                <span class="tick safe-l" style="left:75%">9-month safe line</span>
+                <span class="tick" style="left:100%;transform:translateX(-100%)">12 mo</span>
+                <span class="tick gap-l" id="gap-l" style="left:72.5%"><span class="roll" id="gap-v" data-v="0.6">0.6</span> mo short</span>
+              </div>
+              <div class="s2-kpis">
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">MRR</span>
+                  <div class="sm-fig"><span class="cur">৳</span><span class="roll" data-v="1.56" data-in>1.56</span><span class="sfx">lakh</span></div>
+                  <span class="delta"><span class="ar">▲</span><span class="num">8%</span>vs last visit</span>
+                  <span class="hint"><b>Monthly recurring revenue</b>Paying clinics × price per month, from October actuals. Revenue came in 4% above plan.<span class="k2"><span>Actual · Oct 2026</span><span>↵</span></span></span>
+                </div>
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">Churn</span>
+                  <div class="sm-fig caution"><span class="roll" data-v="3.5" data-in>3.5</span><span class="sfx caution">% / month</span></div>
+                  <span class="delta caution"><span class="ar">▲</span><span class="num">1.5 pts</span><span style="color:var(--ink-2)">vs plan 2.0%</span></span>
+                  <span class="hint"><b>Churn is above plan</b>Clinics lost in October ÷ clinics at the start of October. Every 0.5 pt costs about 0.4 months of runway.<span class="k2"><span>Actual · Oct 2026</span><span>↵</span></span></span>
+                </div>
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">CAC payback</span>
+                  <div class="sm-fig"><span class="roll" data-v="7.7" data-in>7.7</span><span class="sfx">months</span></div>
+                  <span class="delta"><span class="num" style="color:var(--ink-3)">—</span>no change</span>
+                  <span class="hint r"><b>CAC payback</b>Cost to win one clinic ÷ gross profit per clinic per month.<span class="k2"><span>Actual + plan</span><span>↵</span></span></span>
+                </div>
+              </div>
+              <div class="s2-low">
+                <div class="changed">
+                  <div class="sec-t"><h3>What changed</h3><span>since 20 Sep</span></div>
+                  <div class="ci"><b>October actuals imported</b>Revenue <span class="num" style="color:var(--ink)">+4%</span> vs plan · churn <span class="num caution">3.5%</span> vs <span class="num">2.0%</span> plan</div>
+                  <div class="ci"><b>2 hires added in Feb</b>By you, via Claude · MCP</div>
+                </div>
+                <div class="recs">
+                  <div class="sec-t"><h3>What to do next</h3><span>impact already worked out</span></div>
+                  <div class="rec"><span class="i">1</span><div><b>Start your raise by December.</b><p>Runway is below the 9-month safe line.</p></div><div class="imp"><span class="num">Dec</span><small>start raising</small></div><button class="btn primary rec-btn">See plan</button></div>
+                  <div class="rec"><span class="i">2</span><div><b>Offer annual plans at 15% off.</b><p>Brings cash forward from future months.</p></div><div class="imp"><span class="num">+৳4.8 L</span><small>cash forward</small></div><button class="btn ghost rec-btn">Apply</button></div>
+                  <div class="rec"><span class="i">3</span><div><b>Fix churn first.</b><p>Each 0.5 pt of churn costs about 0.4 months.</p></div><div class="imp"><span class="num">0.4 mo</span><small>per 0.5 pt</small></div><button class="btn ghost rec-btn">Explore</button></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= SCENE 3 · HOSPITAL DSCR ================= -->
+        <section class="scene" data-scene="3" aria-label="Screen 3, hospital DSCR view">
+          <div class="top">
+            <div class="brand"><svg class="wmc" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg><span class="model">Shanti General Hospital</span></div>
+            <div class="navrow">
+              <nav class="tabs" aria-label="Model sections"><span class="tab">Home</span><span class="tab">Build</span><span class="tab">Results</span><span class="tab">Scenarios</span><span class="tab" aria-current="page">Funding</span><span class="tab">Outputs</span><span class="tab">History</span></nav>
+              <div class="tools"><span class="example">Example model</span><span class="kbd">⌘K</span></div>
+            </div>
+          </div>
+          <div class="body">
+            <aside class="chat">
+              <div class="chat-head"><svg class="mm" data-state="alert" data-home="alert" viewBox="0 0 240 140" role="img" aria-label="Finioo glasses"></svg><div class="who"><b>Finioo</b><span class="status" data-home="DSCR needs attention">DSCR needs attention</span></div></div>
+              <div class="msgs">
+                <p class="m me">Will the bank accept this?</p>
+                <p class="m ai">Not yet. DSCR is below the bank's <span class="figs">1.25</span> minimum in years 1–4. Three ways to fix it:</p>
+                <div class="recs-chat">
+                  <div class="rc"><span class="i">1</span><div><b>Phase 100 beds to year 3.</b><p>Debt falls by <span class="num" style="color:var(--ink)">৳58 Cr</span> and DSCR rises in Y1–Y2.</p><button class="btn primary sim-btn">Simulate</button></div></div>
+                  <div class="rc"><span class="i">2</span><div><b>Ask the bank for a 4-year grace period.</b><p>Pushes the first principal payment out by a year.</p><button class="btn ghost sim-btn">Simulate</button></div></div>
+                  <div class="rc"><span class="i">3</span><div><b>Raise the equity share to 45%.</b><p>Less debt to service from day one.</p><button class="btn ghost sim-btn">Simulate</button></div></div>
+                </div>
+              </div>
+              <div class="composer"><span class="ph">Ask Finioo… · hold ⌥ to speak</span><button class="send" aria-label="Send"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button></div>
+            </aside>
+
+            <section class="panel">
+              <div class="p-head">
+                <span class="ctx"><b>Shanti General Hospital</b> · 250 beds · Mirpur, Dhaka</span>
+                <span class="tag">Example model</span>
+              </div>
+              <div class="s3-hero">
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">DSCR, year 1 <span class="q">· bank minimum 1.25</span></span>
+                  <div class="hero-fig f112 risk"><span class="roll" data-v="0.62" data-in>0.62</span></div>
+                  <span class="delta" style="color:var(--risk)">Below the minimum in 4 of 10 years</span>
+                  <span class="hint"><b>Debt service coverage ratio</b>Cash available for debt service ÷ interest + principal due that year. The bank asks for at least 1.25 every year.<span class="k2"><span>Year 1 of operation</span><span>↵</span></span></span>
+                </div>
+                <div class="s3-kpis">
+                  <div class="kpi" tabindex="0"><span class="lbl">Total project cost</span><div class="sm-fig"><span class="cur">৳</span><span class="roll" data-v="420" data-in>420</span><span class="sfx">crore</span></div><span class="hint"><b>Total project cost</b>Land, building, equipment, pre-operating costs, interest during construction and working capital.<span class="k2"><span>Breakdown below</span><span>↵</span></span></span></div>
+                  <div class="kpi" tabindex="0"><span class="lbl">Break-even occupancy</span><div class="sm-fig"><span class="roll" data-v="58" data-in>58</span><span class="sfx">%</span></div><span class="hint r"><b>Break-even occupancy</b>The bed occupancy at which revenue covers operating costs and debt service.<span class="k2"><span>Estimate</span><span>↵</span></span></span></div>
+                  <div class="kpi" tabindex="0"><span class="lbl">Debt · Equity</span><div class="sm-fig"><span class="cur">৳</span>252<span class="cur" style="margin:0 4px">·</span><span class="cur">৳</span>168<span class="sfx">Cr</span></div><span class="sub">60 : 40</span><span class="hint"><b>How the project is funded</b>Term loan ৳252 Cr (60%) and promoters' equity ৳168 Cr (40%).<span class="k2"><span>Funding tab</span><span>↵</span></span></span></div>
+                  <div class="kpi" tabindex="0"><span class="lbl">Loan</span><div class="sm-fig">10<span class="sfx">yr</span><span class="cur" style="margin:0 2px">@</span>11.5<span class="sfx">%</span></div><span class="sub">3-year grace period</span><span class="hint r"><b>Term loan</b>10 years at 11.5% a year. Interest only for the first 3 years, then equal principal payments.<span class="k2"><span>Bank's indicative terms</span><span>↵</span></span></span></div>
+                </div>
+              </div>
+              <figure class="dscr-fig" style="margin-inline:0;margin-bottom:0">
+                <div class="dscr-head"><span class="lbl">DSCR by operating year</span><span class="lbl q" style="color:var(--ink-3)">Y1–Y10</span></div>
+                <svg class="chart" id="dscr-chart" width="787" height="196" viewBox="0 0 787 196" role="img" aria-label="DSCR years 1 to 10: 0.62, 0.88, 1.04, 1.18, 1.31, 1.42, 1.51, 1.58, 1.63, 1.69. Minimum 1.25. Years 1 to 4 below."></svg>
+              </figure>
+              <div class="s3-low">
+                <div>
+                  <div class="sec-t"><h3>Occupancy ramp</h3><span>Y1–Y5</span></div>
+                  <svg class="chart" id="occ-chart" width="330" height="128" viewBox="0 0 330 128" role="img" aria-label="Occupancy years 1 to 5: 35, 52, 64, 72, 76 percent"></svg>
+                </div>
+                <div>
+                  <div class="sec-t"><h3>Project cost</h3><span id="cost-sum">৳ crore</span></div>
+                  <div class="cost-bar" id="cost-bar" aria-hidden="true"></div>
+                  <div class="cost-list" id="cost-list"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= SCENE 4 · INCOME STATEMENT ================= -->
+        <section class="scene" data-scene="4" aria-label="Screen 4, income statement">
+          <div class="top">
+            <div class="brand"><svg class="wmc" viewBox="0 0 1000 268" role="img" aria-label="Finioo"><use href="#wordmark-compact"/></svg><span class="model">Clinic SaaS · Base plan</span></div>
+            <div class="navrow">
+              <nav class="tabs" aria-label="Model sections"><span class="tab">Home</span><span class="tab">Build</span><span class="tab" aria-current="page">Results</span><span class="tab">Scenarios</span><span class="tab">Funding</span><span class="tab">Outputs</span><span class="tab">History</span></nav>
+              <div class="tools"><span class="example">Example data</span><span class="kbd">⌘K</span></div>
+            </div>
+          </div>
+          <div class="body">
+            <aside class="chat">
+              <div class="chat-head"><svg class="mm" data-state="glance" data-home="glance" viewBox="0 0 240 140" role="img" aria-label="Finioo glasses"></svg><div class="who"><b>Finioo</b><span class="status" data-home="Looking at Results">Looking at Results</span></div></div>
+              <div class="msgs">
+                <p class="m ai">Here's your income statement. FY27 mixes July–October actuals with forecast; FY28 and FY29 are forecast.</p>
+                <p class="m me">Why does R&amp;D jump in FY28?</p>
+                <div class="m ai" id="rd-answer">
+                  <p>Three engineers join in Q1 FY28 (Jul–Sep 2027), as set in your hiring plan. That takes R&amp;D from <span class="figs">৳31.5 L</span> to <span class="figs">৳40.0 L</span>.</p>
+                  <p style="margin-top:8px"><button class="link" id="show-build">Show in Build</button></p>
+                </div>
+              </div>
+              <div class="composer"><span class="ph">Ask Finioo… · hold ⌥ to speak</span><button class="send" aria-label="Send"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg></button></div>
+            </aside>
+
+            <section class="panel" id="s4-panel">
+              <div class="s4-head">
+                <div>
+                  <h2>Income statement</h2>
+                  <span class="sub">৳ lakh · fiscal year Jul–Jun <span class="ex">· Example data</span></span>
+                </div>
+                <div>
+                  <div class="toggles">
+                    <div class="tg" role="group" aria-label="Period"><button aria-pressed="false">Monthly</button><button aria-pressed="false">Quarterly</button><button aria-pressed="true">Yearly</button></div>
+                    <div class="tg" role="group" aria-label="Currency"><button aria-pressed="true">৳</button><button aria-pressed="false">$</button></div>
+                    <div class="tg" role="group" aria-label="Number format"><button aria-pressed="true">lakh/crore</button><button aria-pressed="false">million</button></div>
+                  </div>
+                  <p class="tg-note" id="tg-note" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="s4-hero">
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">Revenue, FY29 <span class="q">· forecast</span></span>
+                  <div class="hero-fig f112"><span class="cur" style="font-size:.5em">৳</span><span class="roll" data-v="131.0" data-in>131.0</span><span class="unit">lakh</span></div>
+                  <span class="hint"><b>Revenue, FY29</b>Σ monthly MRR over Jul 2028–Jun 2029. Same drivers as FY28, one year on.<span class="k2"><span>Forecast</span><span>↵</span></span></span>
+                </div>
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">Growth, FY27 → FY29</span>
+                  <div class="mid-fig"><span class="roll" data-v="5.3" data-in>5.3</span><span class="sfx">×</span></div>
+                  <span class="hint r"><b>Two-year growth</b>FY29 revenue ÷ FY27 revenue: 131.0 ÷ 24.6.<span class="k2"><span>Forecast</span><span>↵</span></span></span>
+                </div>
+                <div class="kpi" tabindex="0">
+                  <span class="lbl">Net profit, FY29</span>
+                  <div class="mid-fig"><span>(<span class="roll" data-v="10.4" data-in>10.4</span>)</span></div>
+                  <span class="hint r"><b>Net loss narrows</b>From (45.5) in FY27 to (10.4) in FY29 as gross margin reaches 80%.<span class="k2"><span>Forecast · tax is an estimate</span><span>↵</span></span></span>
+                </div>
+              </div>
+              <table class="stmt" id="stmt">
+                <thead>
+                  <tr><th scope="col"><span class="sr">Line</span></th><th scope="col"><span class="fy">FY27</span><span class="basis act">Actual + forecast</span></th><th scope="col"><span class="fy">FY28</span><span class="basis">Forecast</span></th><th scope="col"><span class="fy">FY29</span><span class="basis">Forecast</span></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Revenue</td><td class="cell">24.6</td><td class="cell sel" id="rev28" tabindex="0" aria-haspopup="dialog" aria-expanded="true">58.0</td><td class="cell">131.0</td></tr>
+                  <tr><td>Cost of revenue</td><td>(5.4)</td><td>(12.2)</td><td>(26.2)</td></tr>
+                  <tr class="tot"><td>Gross profit</td><td>19.2</td><td>45.8</td><td>104.8</td></tr>
+                  <tr class="pct"><td>Gross margin</td><td>78.0%</td><td>79.0%</td><td>80.0%</td></tr>
+                  <tr><td>Sales &amp; marketing</td><td>(22.0)</td><td>(32.0)</td><td>(42.0)</td></tr>
+                  <tr id="rd-row"><td>Research &amp; development</td><td>(31.5)</td><td>(40.0)</td><td>(50.0)</td></tr>
+                  <tr><td>General &amp; admin</td><td>(9.8)</td><td>(14.0)</td><td>(20.0)</td></tr>
+                  <tr class="tot"><td>EBITDA</td><td>(44.1)</td><td>(40.2)</td><td>(7.2)</td></tr>
+                  <tr><td>Depreciation &amp; amortisation</td><td>(1.2)</td><td>(1.8)</td><td>(2.4)</td></tr>
+                  <tr class="tot"><td>Profit before tax</td><td>(45.3)</td><td>(42.0)</td><td>(9.6)</td></tr>
+                  <tr><td>Tax (minimum tax)<span class="est">Estimate</span></td><td>(0.2)</td><td>(0.4)</td><td>(0.8)</td></tr>
+                  <tr class="tot net"><td>Net profit</td><td>(45.5)</td><td>(42.4)</td><td>(10.4)</td></tr>
+                </tbody>
+              </table>
+              <div class="checks">
+                <span class="ok"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg>Balance sheet balances</span>
+                <span class="ok"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg>Cash flow ties both ways</span>
+                <span class="n">19 checks passed</span>
+              </div>
+
+              <p class="margin-hint" id="margin-hint">Click any figure to see its formula, drivers and sources. Shortcut: select a cell and press ↵.</p>
+              <div class="explain open" id="explain" role="dialog" aria-label="Explain FY28 revenue">
+                <div class="ex-top">
+                  <div><span class="lbl">Revenue · FY28 · Forecast</span><span class="v num"><span class="cur">৳</span>58.0 <span class="sfx" style="font-size:14px">lakh</span></span></div>
+                  <button class="ex-x" id="ex-close" aria-label="Close explanation"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+                </div>
+                <div class="ex-sec"><span>Formula</span><p class="formula">Σ monthly MRR × 12 months</p></div>
+                <div class="ex-sec"><span>Drivers</span>
+                  <div class="drv">
+                    <span>Clinics, start → end</span><span class="num">52<span class="arrow">→</span>140</span>
+                    <span>ARPA, per clinic per month</span><span class="num">৳3,000<span class="arrow">→</span>৳3,450</span>
+                    <span>Churn, monthly <span class="tag ai" style="font-size:9.5px;padding:0 6px;margin-left:4px">AI-proposed</span></span><span class="num">2.5%</span>
+                  </div>
+                </div>
+                <div class="ex-sec"><span>Sources</span>
+                  <div class="chips"><span class="chip">Actual · Jul–Oct 2026</span><span class="chip">Forecast</span><span class="chip ai">AI-proposed: churn</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+  <p class="caption" id="caption"><span><b id="cap-t">01 · First run</b> · <span id="cap-d">SaaS founder, first conversation. The model builds itself on the right as she answers.</span></span><span>1280 × 800 · scaled to fit · ← → to switch</span></p>
+</main>
+
+<section class="wrap notes" aria-label="Notes">
+  <div>
+    <h2>Why this direction</h2>
+    <ul>
+      <li><b>It is principle 1, taken literally.</b> The first thing on every screen is the founder's own number, at a size you can read from across the room. Everything else is ordered beneath it by type size alone.</li>
+      <li><b>It looks like the thing founders already respect.</b> Annual reports and good financial newspapers. That makes the outputs (deck numbers, a bank pack) feel finished without a redesign (principle 12).</li>
+      <li><b>Calm makes risk loud.</b> With almost no colour on screen, a red 0.62 or an amber 3.5% is impossible to miss, and Ember appears only on the one button that matters.</li>
+      <li><b>Motion carries meaning.</b> Digits roll on Undo and charts draw in, so the founder feels cause and effect without extra UI.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Trade-offs</h2>
+    <ul>
+      <li><b>Less on screen at once.</b> Giant figures cost space, so dense views (monthly tables, many scenarios) need their own denser mode, or this look breaks.</li>
+      <li><b>Typography has to be perfect.</b> Without cards and colour to lean on, any misaligned figure or bad wrap shows. It needs a strict type scale and design tests in the repo.</li>
+      <li><b>Can feel cold to first-timers.</b> The look is confident and editorial. Warmth has to come from Finioo's words and the glasses, not the interface.</li>
+      <li><b>Hard on small phones.</b> A 140 px hero has to step down to about 72 px on a phone, and the "report" feel weakens there.</li>
+    </ul>
+  </div>
+</section>
+<p class="wrap page-foot">All figures are example data from the step 3 brief (04-directions-brief.md). Glasses geometry and states come from the brand kit v0.4, with the ears off.</p>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Mascot: brand-kit markup (ears hidden by CSS) ---------- */
+  const MM = `<g class="frame">
+      <path class="ear" d="M42 52 C38 38 40 24 47 12 C66 20 80 32 90 46 Z"/><path class="ear-in" d="M51 46 C49 37 50 29 53 23 C63 29 70 36 75 44 Z"/>
+      <path class="ear" d="M198 52 C202 38 200 24 193 12 C174 20 160 32 150 46 Z"/><path class="ear-in" d="M189 46 C191 37 190 29 187 23 C177 29 170 36 165 44 Z"/>
+      <circle class="knock" cx="74" cy="80" r="40"/><circle class="knock" cx="166" cy="80" r="40"/>
+      <circle class="pulse" cx="74" cy="80" r="40"/><circle class="pulse" cx="166" cy="80" r="40"/>
+      <circle class="pulse p2" cx="74" cy="80" r="40"/><circle class="pulse p2" cx="166" cy="80" r="40"/>
+      <circle class="ring" cx="74" cy="80" r="40"/><circle class="ring" cx="166" cy="80" r="40"/>
+      <g class="pupils"><circle class="pupil" cx="83" cy="81" r="13"/><circle class="pupil" cx="157" cy="81" r="13"/></g>
+      <path class="smile" d="M60 86 Q74 66 88 86"/><path class="smile" d="M152 86 Q166 66 180 86"/>
+      <rect class="bridge" x="103" y="73" width="34" height="13" rx="5"/>
+    </g>`;
+  const STATE_LABEL = { idle: "idle", glance: "glancing at the model", think: "thinking", listen: "listening", alert: "alert", happy: "done" };
+  document.querySelectorAll("svg.mm").forEach((s) => {
+    s.innerHTML = MM;
+    s.setAttribute("aria-label", "Finioo glasses, " + STATE_LABEL[s.dataset.state]);
+  });
+
+  const scenes = [...document.querySelectorAll(".scene")];
+  let current = 1;
+  const sceneEl = (n) => scenes[n - 1];
+  const mascot = (n = current) => sceneEl(n).querySelector("svg.mm");
+  const status = (n = current) => sceneEl(n).querySelector(".chat-head .status");
+  const stateBtns = [...document.querySelectorAll("#mm-states .tbtn")];
+
+  function setMascot(state, n = current) {
+    const m = mascot(n);
+    if (!m) return;
+    m.dataset.state = "idle";
+    // restart one-shot animations (hop) by re-applying on the next frames
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      m.dataset.state = state;
+      m.setAttribute("aria-label", "Finioo glasses, " + STATE_LABEL[state]);
+    }));
+    if (n === current) stateBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.st === state)));
+  }
+  function setStatus(text, n = current) {
+    const s = status(n);
+    if (s) s.textContent = text;
+  }
+  let statusTimer;
+  function flash(state, text, ms = 1800) {
+    clearTimeout(statusTimer);
+    const m = mascot();
+    const prevState = m.dataset.home;
+    const prevText = status().dataset.home;
+    setMascot(state);
+    setStatus(text);
+    statusTimer = setTimeout(() => { setMascot(prevState); setStatus(prevText); }, ms);
+  }
+  stateBtns.forEach((b) => b.addEventListener("click", () => setMascot(b.dataset.st)));
+
+  // Hold ⌥ (Alt) to speak → listening
+  let listening = false;
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Alt" && !listening) { listening = true; setMascot("listen"); setStatus("Listening…"); }
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "Alt" && listening) { listening = false; setMascot(mascot().dataset.home); setStatus(status().dataset.home); }
+  });
+  window.addEventListener("blur", () => { if (listening) { listening = false; setMascot(mascot().dataset.home); setStatus(status().dataset.home); } });
+
+  /* ---------- Rolling digits ---------- */
+  const isD = (c) => c >= "0" && c <= "9";
+  function build(el, text) {
+    el.innerHTML = "";
+    const sr = document.createElement("span"); sr.className = "sr"; sr.textContent = text;
+    const rw = document.createElement("span"); rw.className = "rw"; rw.setAttribute("aria-hidden", "true");
+    el._cols = [];
+    for (const ch of text) {
+      if (isD(ch)) {
+        const c = document.createElement("span"); c.className = "c";
+        const ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "0";
+        const st = document.createElement("span"); st.className = "st";
+        st.innerHTML = "0123456789".split("").map((d) => `<span>${d}</span>`).join("");
+        c.append(ph, st); rw.append(c); el._cols.push({ ph, st });
+      } else {
+        const s = document.createElement("span"); s.className = "s"; s.textContent = ch; rw.append(s);
+      }
+    }
+    el.append(sr, rw);
+    el._sig = [...text].map((c) => (isD(c) ? "#" : c)).join("");
+    el._sr = sr;
+  }
+  function roll(el, text, instant) {
+    const sig = [...text].map((c) => (isD(c) ? "#" : c)).join("");
+    if (el._sig !== sig) { build(el, text.replace(/\d/g, "0")); instant = instant || false; void el.offsetWidth; }
+    if (instant || reduce.matches) el.classList.add("instant");
+    const digits = [...text].filter(isD);
+    const n = digits.length;
+    digits.forEach((d, i) => {
+      const col = el._cols[i];
+      col.ph.textContent = d;
+      col.st.style.transitionDelay = instant ? "0ms" : (n - 1 - i) * 70 + "ms";
+      col.st.style.transform = `translateY(${-Number(d)}em)`;
+    });
+    el._sr.textContent = text;
+    el.dataset.v = text;
+    if (instant || reduce.matches) { void el.offsetWidth; el.classList.remove("instant"); }
+  }
+  document.querySelectorAll(".roll").forEach((el) => { build(el, el.dataset.v); roll(el, el.dataset.v, true); });
+
+  function swapText(el, text) {
+    if (el.textContent === text) return;
+    if (reduce.matches) { el.textContent = text; return; }
+    el.classList.add("out");
+    setTimeout(() => { el.textContent = text; el.classList.remove("out"); }, 260);
+  }
+
+  /* ---------- Charts ---------- */
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    if (parent) parent.append(n);
+    return n;
+  }
+
+  // Scene 1 · cash curve: ৳38.5 L today (20 Sep 2026) → 0 at 8.4 months (Jun 2027)
+  (function cashChart() {
+    const svg = document.getElementById("cash-chart");
+    const W = 787, H = 268, L = 2, R = 150, T = 40, B = 236;
+    const months = 10, runway = 8.4;
+    const x = (t) => L + (t / months) * (W - L - R + 120);
+    const y = (v) => B - (v / 38.5) * (B - T);
+    const cash = (t) => Math.max(0, 38.5 - 3 * t - (38.5 - 3 * runway) / (runway * runway) * t * t);
+    el("line", { class: "base", x1: L, x2: W, y1: B, y2: B }, svg);
+    // month ticks (today = 20 Sep 2026)
+    [["Oct", 0.35], ["Jan 2027", 3.37], ["Apr", 6.35], ["Jul", 9.35]].forEach(([t, m]) => {
+      el("line", { class: "grid", x1: x(m), x2: x(m), y1: B, y2: B + 5 }, svg);
+      el("text", { class: "t", x: x(m), y: B + 22, "text-anchor": "middle" }, svg, t);
+    });
+    let d = "", area = "";
+    for (let i = 0; i <= 84; i++) {
+      const t = (i / 84) * runway;
+      d += (i ? "L" : "M") + x(t).toFixed(1) + " " + y(cash(t)).toFixed(1);
+    }
+    area = d + `L${x(runway).toFixed(1)} ${B}L${x(0)} ${B}Z`;
+    el("path", { class: "area", d: area }, svg);
+    el("path", { class: "ln draw", d, pathLength: 1 }, svg);
+    el("circle", { class: "dot solid fade", cx: x(0), cy: y(38.5), r: 4 }, svg);
+    el("text", { class: "big fade", x: x(0), y: T - 16 }, svg, "৳38.5 L");
+    el("text", { class: "t fade", x: x(0) + 58, y: T - 16 }, svg, "in the bank today · 20/09/2026");
+    const zx = x(runway);
+    el("line", { class: "thr fade", x1: zx, x2: zx, y1: T - 30, y2: B }, svg);
+    el("circle", { class: "dot fade", cx: zx, cy: B, r: 4.5 }, svg);
+    el("text", { class: "big fade", x: zx + 12, y: T - 16 }, svg, "Cash-zero");
+    el("text", { class: "t2 fade", x: zx + 12, y: T + 2 }, svg, "Jun 2027 · 8.4 months");
+  })();
+
+  // Scene 3 · DSCR Y1–Y10 with minimum at 1.25
+  (function dscrChart() {
+    const svg = document.getElementById("dscr-chart");
+    const v = [0.62, 0.88, 1.04, 1.18, 1.31, 1.42, 1.51, 1.58, 1.63, 1.69];
+    const W = 787, T = 24, B = 158, MIN = 1.25, lo = 0.5, hi = 1.75;
+    const x = (i) => 22 + i * ((W - 44) / 9);
+    const y = (d) => B - ((d - lo) / (hi - lo)) * (B - T);
+    const defs = el("defs", {}, svg);
+    const cpB = el("clipPath", { id: "below-min" }, defs); el("rect", { x: 0, y: y(MIN), width: W, height: 200 }, cpB);
+    const cpA = el("clipPath", { id: "above-min" }, defs); el("rect", { x: 0, y: -20, width: W, height: y(MIN) + 20 }, cpA);
+    el("line", { class: "base", x1: 0, x2: W, y1: B + 10, y2: B + 10 }, svg);
+    el("line", { class: "thr", x1: 0, x2: W, y1: y(MIN), y2: y(MIN) }, svg);
+    el("text", { class: "t2", x: 0, y: y(MIN) - 9 }, svg, "Bank minimum 1.25");
+    const d = v.map((d, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(d).toFixed(1)).join("");
+    el("path", { class: "ln draw", d, pathLength: 1, "clip-path": "url(#above-min)" }, svg);
+    el("path", { class: "ln rk draw", d, pathLength: 1, "clip-path": "url(#below-min)" }, svg);
+    v.forEach((d, i) => {
+      const bad = d < MIN;
+      el("circle", { class: "dot fade" + (bad ? " rk" : ""), cx: x(i), cy: y(d), r: bad ? 4 : 3.6 }, svg);
+      el("text", { class: "fade" + (bad ? " rk big" : ""), x: x(i), y: bad ? y(d) + 22 : y(d) - 12, "text-anchor": "middle" }, svg, d.toFixed(2));
+      el("text", { class: "t", x: x(i), y: B + 30, "text-anchor": "middle" }, svg, "Y" + (i + 1));
+    });
+  })();
+
+  // Scene 3 · occupancy ramp Y1–Y5, break-even 58%
+  (function occChart() {
+    const svg = document.getElementById("occ-chart");
+    const v = [35, 52, 64, 72, 76], BE = 58;
+    const W = 330, T = 22, B = 98, lo = 25, hi = 85;
+    const x = (i) => 16 + i * ((W - 32) / 4);
+    const y = (d) => B - ((d - lo) / (hi - lo)) * (B - T);
+    el("line", { class: "thr", x1: 0, x2: W, y1: y(BE), y2: y(BE) }, svg);
+    el("text", { class: "t", x: 0, y: y(BE) - 7 }, svg, "Break-even 58%");
+    const d = v.map((d, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(d).toFixed(1)).join("");
+    el("path", { class: "ln thin draw", d, pathLength: 1 }, svg);
+    v.forEach((d, i) => {
+      const bad = d < BE;
+      el("circle", { class: "dot fade" + (bad ? " ct" : ""), cx: x(i), cy: y(d), r: 3.4 }, svg);
+      el("text", { class: "fade" + (bad ? " ct" : ""), x: x(i), y: bad ? y(d) + 20 : y(d) - 10, "text-anchor": "middle" }, svg, d + "%");
+      el("text", { class: "t", x: x(i), y: B + 26, "text-anchor": "middle" }, svg, "Y" + (i + 1));
+    });
+  })();
+
+  // Scene 3 · project cost breakdown (৳ Cr), sums to 420
+  (function cost() {
+    const items = [["Land", 95], ["Building", 170], ["Medical equipment", 110], ["Pre-operating", 15], ["Interest during construction", 18], ["Working capital", 12]];
+    const total = items.reduce((a, [, v]) => a + v, 0);
+    const op = [1, .72, .5, .34, .24, .16];
+    const bar = document.getElementById("cost-bar"), list = document.getElementById("cost-list");
+    items.forEach(([name, v], i) => {
+      const seg = document.createElement("i");
+      seg.style.flex = `${v} 1 0`; seg.style.opacity = op[i]; seg.style.transitionDelay = i * 90 + "ms";
+      bar.append(seg);
+      const d = document.createElement("div");
+      d.innerHTML = `<span class="num">${v}</span><span><i style="opacity:${op[i]}"></i>${name}</span>`;
+      list.append(d);
+    });
+    document.getElementById("cost-sum").innerHTML = `৳ crore · total <span class="num" style="color:var(--ink);font-size:15px">= ${total}</span>`;
+  })();
+
+  /* ---------- Scene switching ---------- */
+  const CAPS = {
+    1: ["01 · First run", "SaaS founder, first conversation. The model builds itself on the right as she answers."],
+    2: ["02 · Return visit", "A month later. Try Undo on the change card (or ⌘Z): runway and cash-zero roll back."],
+    3: ["03 · Hospital DSCR", "Example hospital model. Red only where DSCR fails the bank's minimum; amber where occupancy is below break-even."],
+    4: ["04 · Income statement", "Results tab. FY28 revenue is open in the explain popover; click any figure to explain it."],
+  };
+  const tabs = [...document.querySelectorAll("#scene-tabs .tbtn")];
+  const stage = document.getElementById("stage");
+
+  function enter(n, first) {
+    current = n;
+    scenes.forEach((s, i) => {
+      const on = i === n - 1;
+      s.classList.toggle("on", on);
+      s.setAttribute("aria-hidden", String(!on));
+      s.inert = !on;
+      if (!on) s.classList.remove("drawn");
+    });
+    tabs.forEach((t) => { const on = Number(t.dataset.scene) === n; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    stage.setAttribute("aria-labelledby", "t" + n);
+    document.getElementById("cap-t").textContent = CAPS[n][0];
+    document.getElementById("cap-d").textContent = CAPS[n][1];
+    const s = sceneEl(n);
+    // roll hero figures up from zero
+    s.querySelectorAll(".roll[data-in]").forEach((r) => {
+      const target = r.dataset.target || r.dataset.v;
+      r.dataset.target = target;
+      roll(r, target.replace(/\d/g, "0"), true);
+    });
+    void s.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      s.classList.add("drawn");
+      s.querySelectorAll(".roll[data-in]").forEach((r) => roll(r, r.dataset.target));
+      if (n === 2) applyS2(s2Applied, true);
+    }));
+    // Mascot: scene 1 thinks first, then glances at the number it proposed
+    if (n === 1 && !first) {
+      setMascot("think"); setStatus("Working out your runway…");
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { setMascot(mascot().dataset.home); setStatus(status().dataset.home); }, 1300);
+    } else {
+      setMascot(mascot().dataset.home);
+      setStatus(status().dataset.home);
+    }
+    try { localStorage.setItem("finioo-dirC-scene", String(n)); } catch (e) {}
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => enter(Number(t.dataset.scene))));
+  document.getElementById("scene-tabs").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const n = ((current - 1 + (e.key === "ArrowRight" ? 1 : 3)) % 4) + 1;
+    enter(n); tabs[n - 1].focus(); e.preventDefault();
+  });
+
+  /* ---------- Scale the 1280×800 screen to the page ---------- */
+  const scroller = document.getElementById("stage-scroll");
+  const inner = document.getElementById("stage-inner");
+  function fit() {
+    const w = scroller.clientWidth - 8;
+    const s = Math.min(1, Math.max(0.5, w / 1280));
+    inner.style.setProperty("--s", s.toFixed(4));
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(scroller); else window.addEventListener("resize", fit);
+  fit();
+
+  /* ---------- Theme ---------- */
+  const themeBtns = [...document.querySelectorAll("[data-theme-set]")];
+  const sysDark = window.matchMedia("(prefers-color-scheme: dark)");
+  function setTheme(t, save) {
+    root.setAttribute("data-theme", t);
+    themeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === t)));
+    if (save) { try { localStorage.setItem("finioo-dirC-theme", t); } catch (e) {} }
+  }
+  themeBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet, true)));
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("finioo-dirC-theme"); } catch (e) {}
+  setTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : (sysDark.matches ? "dark" : "light"), false);
+
+  /* ---------- Scene 1 · proposal card ---------- */
+  const useBtn = document.getElementById("use-churn");
+  const churnNote = document.getElementById("churn-note");
+  useBtn.addEventListener("click", () => {
+    const used = useBtn.classList.toggle("done");
+    useBtn.classList.toggle("primary", !used);
+    useBtn.textContent = used ? "Using 2.5%" : "Use 2.5%";
+    churnNote.textContent = used ? "Added to your model · Undo in History" : "";
+    if (used) flash("happy", "Churn set to 2.5%", 1600);
+  });
+  document.getElementById("change-churn").addEventListener("click", () => {
+    churnNote.textContent = "Say a number, e.g. “use 3%”, or drag in Build.";
+    flash("listen", "Listening…", 1800);
+  });
+
+  /* ---------- Scene 2 · Undo / Redo ---------- */
+  let s2Applied = true;
+  const ruler = document.getElementById("ruler");
+  function applyS2(applied, silent) {
+    s2Applied = applied;
+    const run = applied ? "8.4" : "7.2";
+    const short = applied ? "0.6" : "1.8";
+    roll(document.getElementById("s2-runway"), run);
+    document.getElementById("s2-runway").dataset.target = run;
+    roll(document.getElementById("d-last"), short);
+    roll(document.getElementById("gap-v"), short);
+    swapText(document.getElementById("s2-cz"), applied ? "Jun" : "Apr");
+    // ruler: 12 months = 100%
+    const w = (parseFloat(run) / 12) * 100;
+    ruler.style.setProperty("--w", w / 100);
+    document.getElementById("gap-l").style.left = ((w + 75) / 2) + "%";
+    // runway delta vs before the change
+    const dB = document.getElementById("d-before");
+    dB.querySelector(".ar").style.display = applied ? "" : "none";
+    dB.querySelector(".num").style.display = applied ? "" : "none";
+    document.getElementById("d-before-t").textContent = applied ? "vs before the change" : "change undone";
+    // change card
+    document.getElementById("ch-title").textContent = applied ? "2 changes applied" : "2 changes undone";
+    roll(document.getElementById("ch-from"), applied ? "7.2" : "8.4");
+    roll(document.getElementById("ch-to"), applied ? "8.4" : "7.2");
+    swapText(document.getElementById("cz-from"), applied ? "Apr" : "Jun");
+    swapText(document.getElementById("cz-to"), applied ? "Jun" : "Apr");
+    document.getElementById("undo").textContent = applied ? "Undo" : "Redo";
+    const m = mascot(2), st = status(2);
+    m.dataset.home = applied ? "happy" : "idle";
+    st.dataset.home = applied ? "Change applied" : "Change undone";
+    if (!silent) { setMascot(m.dataset.home, 2); setStatus(st.dataset.home, 2); }
+  }
+  document.getElementById("undo").addEventListener("click", () => applyS2(!s2Applied));
+  window.addEventListener("keydown", (e) => {
+    if (current === 2 && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+      e.preventDefault();
+      applyS2(e.shiftKey ? true : !s2Applied);
+    }
+  });
+
+  /* ---------- Recommendation / simulate buttons (not wired in this mock) ---------- */
+  document.querySelectorAll(".rec-btn, .sim-btn").forEach((b) => b.addEventListener("click", () => flash("think", "Preview only in this mock", 1600)));
+  document.querySelectorAll(".todo-i .link").forEach((b) => b.addEventListener("click", () => flash("glance", "I'll ask about this next", 1600)));
+
+  /* ---------- Scene 4 · explain popover ---------- */
+  const panel4 = document.getElementById("s4-panel");
+  const explain = document.getElementById("explain");
+  const rev28 = document.getElementById("rev28");
+  function placeExplain() {
+    const p = panel4.getBoundingClientRect(), c = rev28.getBoundingClientRect();
+    const s = p.width / panel4.offsetWidth || 1;
+    const cx = (c.left - p.left) / s, cy = (c.top - p.top) / s, cw = c.width / s, ch = c.height / s;
+    // Margin note: sits in the right margin beside the table, pointing at the selected cell
+    const t = document.getElementById("stmt");
+    const left = (t.getBoundingClientRect().right - p.left) / s + 22;
+    const top = cy - 12;
+    explain.style.left = left + "px";
+    explain.style.top = top + "px";
+    explain.style.width = (panel4.offsetWidth - 56 - left) + "px";
+    explain.style.setProperty("--ay", (cy + ch / 2 - top - 6) + "px");
+    const hint = document.getElementById("margin-hint");
+    hint.style.left = left + "px";
+    hint.style.top = (cy + 2) + "px";
+  }
+  function openExplain(open) {
+    explain.classList.toggle("open", open);
+    rev28.classList.toggle("sel", open);
+    rev28.setAttribute("aria-expanded", String(open));
+    document.getElementById("margin-hint").classList.toggle("show", !open);
+    if (open) { placeExplain(); flash("glance", "Explaining FY28 revenue", 1400); }
+  }
+  rev28.addEventListener("click", () => openExplain(!explain.classList.contains("open")));
+  rev28.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openExplain(!explain.classList.contains("open")); } });
+  document.getElementById("ex-close").addEventListener("click", () => { openExplain(false); rev28.focus(); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && explain.classList.contains("open")) openExplain(false); });
+  document.querySelectorAll("#stmt td.cell:not(#rev28)").forEach((c) => {
+    c.title = "Click to explain this number";
+    c.addEventListener("click", () => flash("glance", "Explains like FY28 revenue", 1400));
+  });
+
+  // R&D answer lights the R&D row
+  const rdRow = document.getElementById("rd-row");
+  const rdAns = document.getElementById("rd-answer");
+  ["mouseenter", "focusin"].forEach((ev) => rdAns.addEventListener(ev, () => rdRow.classList.add("lit")));
+  ["mouseleave", "focusout"].forEach((ev) => rdAns.addEventListener(ev, () => rdRow.classList.remove("lit")));
+  document.getElementById("show-build").addEventListener("click", () => flash("glance", "Opens the hiring plan in Build", 1600));
+
+  // View toggles: pressed state only; the example shows yearly ৳ lakh
+  const DEF = ["Yearly", "৳", "lakh/crore"];
+  document.querySelectorAll(".tg").forEach((g) => {
+    g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const pressed = [...document.querySelectorAll(".tg button[aria-pressed='true']")].map((x) => x.textContent);
+      const isDefault = pressed.every((t, i) => t === DEF[i]);
+      document.getElementById("tg-note").textContent = isDefault ? "" : "This example shows yearly ৳ lakh only.";
+    }));
+  });
+
+  /* ---------- Start ---------- */
+  let startScene = 1;
+  try { const v = Number(localStorage.getItem("finioo-dirC-scene")); if (v >= 1 && v <= 4) startScene = v; } catch (e) {}
+  enter(startScene, true);
+  // place popover once fonts settle
+  const settle = () => { placeExplain(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  setTimeout(settle, 400);
+})();
+</script>

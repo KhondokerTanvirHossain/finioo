@@ -1,0 +1,145 @@
+<!-- @dsCard group="Inputs" height=400 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; align-items: start; }
+  .pv-col { display: grid; gap: 18px; min-width: 0; }
+  .pv-label { margin: 0 0 2px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-open { min-height: 250px; }
+  .fn-select { width: 100%; max-width: 280px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-updown" viewBox="0 0 24 24"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-card">
+    <div class="pv-col">
+      <div class="fn-formfield">
+        <p class="pv-label">Default · Enter, Space or ↓ opens; type to jump</p>
+        <span class="fn-formfield-label" id="se-tpl-l">Model template</span>
+        <div class="fn-select">
+          <button type="button" class="fn-select-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="se-tpl-l se-tpl-v"><span class="fn-select-value" id="se-tpl-v">SaaS · subscription</span><svg class="fn-ic" aria-hidden="true"><use href="#i-updown"/></svg></button>
+          <ul class="fn-select-menu fn-glass" role="listbox" tabindex="-1" aria-labelledby="se-tpl-l">
+            <li class="fn-select-option" role="option" aria-selected="true"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">SaaS · subscription</span></li>
+            <li class="fn-select-option" role="option" aria-selected="false"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Hospital · project finance</span></li>
+            <li class="fn-select-option" role="option" aria-selected="false"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Generic business</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fn-formfield">
+        <p class="pv-label">Placeholder · error</p>
+        <span class="fn-formfield-label" id="se-cur-l">Bank account currency</span>
+        <div class="fn-select">
+          <button type="button" class="fn-select-button" aria-haspopup="listbox" aria-expanded="false" aria-invalid="true" aria-labelledby="se-cur-l se-cur-v" aria-describedby="se-cur-e"><span class="fn-select-value" id="se-cur-v" data-placeholder>Choose a currency</span><svg class="fn-ic" aria-hidden="true"><use href="#i-updown"/></svg></button>
+          <ul class="fn-select-menu fn-glass" role="listbox" tabindex="-1" aria-labelledby="se-cur-l">
+            <li class="fn-select-option" role="option" aria-selected="false"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Taka (BDT)</span><span class="fn-select-option-meta" lang="bn">৳</span></li>
+            <li class="fn-select-option" role="option" aria-selected="false"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">US dollar (USD)</span><span class="fn-select-option-meta">$</span></li>
+          </ul>
+        </div>
+        <p class="fn-formfield-error" id="se-cur-e"><svg class="fn-ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Choose the currency your bank statement uses.</span></p>
+      </div>
+      <div class="fn-formfield" data-disabled="true">
+        <p class="pv-label">Disabled</p>
+        <span class="fn-formfield-label" id="se-st-l">Business stage</span>
+        <div class="fn-select">
+          <button type="button" class="fn-select-button" aria-haspopup="listbox" aria-expanded="false" aria-disabled="true" aria-labelledby="se-st-l se-st-v" aria-describedby="se-st-h"><span class="fn-select-value" id="se-st-v">Revenue · 52 clinics</span><svg class="fn-ic" aria-hidden="true"><use href="#i-updown"/></svg></button>
+        </div>
+        <p class="fn-formfield-help" id="se-st-h">Set from your billing data.</p>
+      </div>
+    </div>
+
+    <div class="pv-col pv-open">
+      <div class="fn-formfield">
+        <p class="pv-label">Open · ↑ ↓ move, Enter picks, Esc closes</p>
+        <span class="fn-formfield-label" id="se-fy-l">Fiscal year</span>
+        <div class="fn-select" data-open id="se-fy">
+          <button type="button" class="fn-select-button" aria-haspopup="listbox" aria-expanded="true" aria-labelledby="se-fy-l se-fy-v"><span class="fn-select-value" id="se-fy-v">Jul–Jun · Bangladesh</span><svg class="fn-ic" aria-hidden="true"><use href="#i-updown"/></svg></button>
+          <ul class="fn-select-menu fn-glass" role="listbox" tabindex="-1" aria-labelledby="se-fy-l">
+            <li class="fn-select-group" role="presentation">Most used</li>
+            <li class="fn-select-option" role="option" aria-selected="true" data-value="Jul–Jun · Bangladesh"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Jul–Jun</span><span class="fn-select-option-meta">Bangladesh · FY27</span></li>
+            <li class="fn-select-option" role="option" aria-selected="false" data-value="Jan–Dec · calendar"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Jan–Dec</span><span class="fn-select-option-meta">Calendar · FY26</span></li>
+            <li class="fn-select-sep" role="separator"></li>
+            <li class="fn-select-option" role="option" aria-selected="false" data-value="Apr–Mar · India, UK"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Apr–Mar</span><span class="fn-select-option-meta">India, UK</span></li>
+            <li class="fn-select-option" role="option" aria-selected="false" aria-disabled="true"><svg class="fn-ic fn-select-check" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-select-option-text">Custom start month</span><span class="fn-select-option-meta">Soon</span></li>
+          </ul>
+        </div>
+        <p class="fn-formfield-help">Every statement title names it: “FY27 (Jul 2026–Jun 2027)”.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* Select: a button that opens a listbox. Focus moves into the listbox (aria-activedescendant); ↑ ↓ Home End move,
+   typing jumps to the next option that starts with the typed letters, Enter or Space picks, Esc or Tab closes. */
+(() => {
+  "use strict";
+  let uid = 0;
+  document.querySelectorAll(".fn-select").forEach((sel) => {
+    const btn = sel.querySelector(".fn-select-button"), menu = sel.querySelector(".fn-select-menu"), value = sel.querySelector(".fn-select-value");
+    if (!menu) return;
+    const opts = [...menu.querySelectorAll(".fn-select-option")];
+    const live = () => opts.filter((o) => o.getAttribute("aria-disabled") !== "true");
+    opts.forEach((o) => { o.id = o.id || "se-o" + uid++; });
+    let active = null, typed = "", typedAt = 0;
+    const mark = (o) => {
+      opts.forEach((x) => x.toggleAttribute("data-active", x === o)); active = o;
+      if (o) { menu.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); }
+    };
+    const open = () => {
+      if (btn.getAttribute("aria-disabled") === "true") return;
+      sel.setAttribute("data-open", ""); btn.setAttribute("aria-expanded", "true");
+      const r = btn.getBoundingClientRect(); menu.toggleAttribute("data-up", innerHeight - r.bottom < 200 && r.top > innerHeight - r.bottom);
+      mark(opts.find((o) => o.getAttribute("aria-selected") === "true") || live()[0]); menu.focus({ preventScroll: true });
+    };
+    const close = (refocus) => { sel.removeAttribute("data-open"); btn.setAttribute("aria-expanded", "false"); mark(null); if (refocus) btn.focus(); };
+    const pick = (o) => {
+      if (!o || o.getAttribute("aria-disabled") === "true") return;
+      opts.forEach((x) => x.setAttribute("aria-selected", String(x === o)));
+      value.textContent = o.dataset.value || o.querySelector(".fn-select-option-text").textContent;
+      value.removeAttribute("data-placeholder"); btn.removeAttribute("aria-invalid");
+      const err = sel.parentElement.querySelector(".fn-formfield-error"); if (err) err.remove();
+      close(true);
+    };
+    btn.addEventListener("click", () => (sel.hasAttribute("data-open") ? close(true) : open()));
+    btn.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
+    menu.addEventListener("keydown", (e) => {
+      const l = live(), i = l.indexOf(active);
+      if (e.key === "ArrowDown") { e.preventDefault(); mark(l[Math.min(l.length - 1, i + 1)]); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); mark(l[Math.max(0, i - 1)]); }
+      else if (e.key === "Home" || e.key === "PageUp") { e.preventDefault(); mark(l[0]); }
+      else if (e.key === "End" || e.key === "PageDown") { e.preventDefault(); mark(l[l.length - 1]); }
+      else if (e.key === "Enter" || (e.key === " " && !typed)) { e.preventDefault(); pick(active); }
+      else if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (e.key === "Tab") close(false);
+      else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
+        const now = Date.now(); typed = now - typedAt > 600 ? e.key.toLowerCase() : typed + e.key.toLowerCase(); typedAt = now;
+        const start = typed.length === 1 ? i + 1 : i;
+        const order = l.slice(start).concat(l.slice(0, start));
+        const hit = order.find((o) => o.querySelector(".fn-select-option-text").textContent.toLowerCase().startsWith(typed));
+        if (hit) mark(hit);
+        setTimeout(() => { if (Date.now() - typedAt >= 600) typed = ""; }, 650);
+      }
+    });
+    menu.addEventListener("pointermove", (e) => { const o = e.target.closest(".fn-select-option"); if (o && o !== active && o.getAttribute("aria-disabled") !== "true") mark(o); });
+    menu.addEventListener("click", (e) => pick(e.target.closest(".fn-select-option")));
+    document.addEventListener("pointerdown", (e) => { if (sel.hasAttribute("data-open") && !sel.contains(e.target)) close(false); });
+    if (sel.hasAttribute("data-open")) mark(opts.find((o) => o.getAttribute("aria-selected") === "true"));
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+/* Finioo components · 10 Actions & navigation.
+   Button, IconButton, SegmentedControl, Tabs, Toolbar, CommandBar, Sheet, Tag, Delta, Toast, KeyHint.
+   Source: 05-direction-b-plus.html (decision B10), all five grafts on. Tokens only; both themes come from tokens.css.
+   Loaded after 00-base.css (uses .fn, .fn-ic, .fn-glass, .fn-sr, --spring, --spring-soft). */
+
+/* =====================================================================
+   Button
+   ===================================================================== */
+.fn-button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-6);
+  height: 28px; padding: 0 var(--space-12); margin: 0; border: 0; border-radius: var(--radius-7);
+  background: var(--fill); color: var(--fg); font: 500 13px/1 var(--font-sans); letter-spacing: 0;
+  white-space: nowrap; text-decoration: none; cursor: pointer; vertical-align: middle;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-press) ease-out, background-color var(--duration-fade), color var(--duration-fade), box-shadow var(--duration-fade);
+}
+.fn-button:hover { background: var(--fill-press); }
+.fn-button:active { transform: scale(0.96); }
+.fn-button .fn-ic { width: 16px; height: 16px; }
+/* Primary: the ONE main action per screen. Ember fill, on-ember text. */
+.fn-button--primary { background: var(--ember); color: var(--on-ember); font-weight: 600; box-shadow: inset 0 0.5px 0 var(--hi), var(--shadow-sm); }
+.fn-button--primary:hover { background: var(--ember-press); }
+/* Secondary is the default look; the class exists for explicit markup. */
+.fn-button--secondary { background: var(--fill); }
+.fn-button--ghost { background: transparent; }
+.fn-button--ghost:hover { background: var(--fill); }
+/* Sizes */
+.fn-button--sm { height: 24px; padding: 0 9px; gap: 5px; font-size: 12px; border-radius: var(--radius-6); }
+.fn-button--sm .fn-ic { width: 13px; height: 13px; }
+.fn-button--lg { height: 32px; padding: 0 15px; font-size: 13.5px; border-radius: var(--radius-8); }
+/* Toggle (pressed) */
+.fn-button[aria-pressed="true"] { background: var(--fill-press); color: var(--fg); }
+/* Busy: the spinner replaces the leading icon; the label names the work ("Exporting…"). */
+.fn-button[aria-busy="true"] { cursor: progress; }
+.fn-button[aria-busy="true"]:active { transform: none; }
+.fn-button-spinner {
+  width: 14px; height: 14px; flex: none; border-radius: 50%;
+  border: 1.8px solid currentColor; border-right-color: transparent;
+  animation: fn-button-spin 0.8s linear infinite;
+}
+.fn-button--sm .fn-button-spinner { width: 12px; height: 12px; border-width: 1.6px; }
+@keyframes fn-button-spin { to { transform: rotate(360deg); } }
+/* Disabled: fg-3 text, no shadow, default cursor. Primary loses its ember. */
+.fn-button:disabled, .fn-button[aria-disabled="true"] { background: var(--fill-2); color: var(--fg-3); box-shadow: none; cursor: default; transform: none; }
+.fn-button--ghost:disabled, .fn-button--ghost[aria-disabled="true"] { background: transparent; }
+
+/* =====================================================================
+   IconButton
+   ===================================================================== */
+.fn-iconbutton {
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; padding: 0; margin: 0; border: 0; border-radius: 50%;
+  background: var(--fill); color: var(--fg-2); cursor: pointer; vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-press) ease-out, background-color var(--duration-fade), color var(--duration-fade);
+}
+.fn-iconbutton:hover { background: var(--fill-press); color: var(--fg); }
+.fn-iconbutton:active { transform: scale(0.9); }
+.fn-iconbutton .fn-ic { width: 16px; height: 16px; }
+/* Plain: toolbar search and close buttons. Transparent until hovered. */
+.fn-iconbutton--plain { border-radius: var(--radius-8); background: transparent; }
+.fn-iconbutton--plain:hover { background: var(--fill); color: var(--fg); }
+.fn-iconbutton--plain:active { transform: scale(0.92); }
+.fn-iconbutton--sm { width: 24px; height: 24px; }
+.fn-iconbutton--sm.fn-iconbutton--plain { border-radius: var(--radius-6); }
+.fn-iconbutton--sm .fn-ic { width: 14px; height: 14px; }
+/* Primary: send, once there is something to send. */
+.fn-iconbutton--primary { background: var(--ember); color: var(--on-ember); }
+.fn-iconbutton--primary:hover { background: var(--ember-press); color: var(--on-ember); }
+/* Toggle (pressed) */
+.fn-iconbutton[aria-pressed="true"] { background: var(--fill-press); color: var(--fg); }
+/* Listening: the mic while ⌥ is held. Ember fill with one ember ring pulsing outward. */
+.fn-iconbutton--listen[aria-pressed="true"] { background: var(--ember); color: var(--on-ember); }
+.fn-iconbutton--listen[aria-pressed="true"]::before {
+  content: ""; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--ember); opacity: 0.5; animation: fn-iconbutton-halo 1.4s ease-out infinite;
+}
+@keyframes fn-iconbutton-halo { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.35); opacity: 0; } }
+.fn-iconbutton:disabled, .fn-iconbutton[aria-disabled="true"] { background: var(--fill-2); color: var(--fg-3); cursor: default; transform: none; }
+.fn-iconbutton--plain:disabled, .fn-iconbutton--plain[aria-disabled="true"] { background: transparent; }
+
+/* =====================================================================
+   SegmentedControl
+   ===================================================================== */
+.fn-segmented {
+  position: relative; display: inline-flex; flex: none; vertical-align: middle; isolation: isolate;
+  padding: 2px; border-radius: var(--radius-9); background: var(--fill);
+}
+.fn-segmented-item {
+  position: relative; z-index: 1; height: 28px; padding: 0 13px; margin: 0; border: 0; border-radius: var(--radius-7);
+  background: transparent; color: var(--fg); font: 500 13px/1 var(--font-sans); white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-press) ease-out, color var(--duration-fade);
+}
+.fn-segmented-item:active:not(:disabled):not([aria-disabled="true"]) { transform: scale(0.96); }
+.fn-segmented-item:not([aria-checked="true"]):not([aria-selected="true"]):not([aria-pressed="true"]):not(:disabled):not([aria-disabled="true"]):hover { color: var(--fg-2); }
+.fn-segmented-item:is(:hover, :focus-visible) { z-index: 2; }
+.fn-segmented-item:disabled, .fn-segmented-item[aria-disabled="true"] { color: var(--fg-3); cursor: default; }
+/* The thumb springs between items. Script adds it and sets width + translateX. */
+.fn-segmented-thumb {
+  position: absolute; z-index: 0; top: 2px; left: 0; width: 0; height: calc(100% - 4px); pointer-events: none;
+  border-radius: var(--radius-7); background: var(--seg-thumb); box-shadow: var(--shadow-thumb);
+  transition: transform var(--duration-spring) var(--spring), width var(--duration-spring) var(--spring);
+}
+.fn-segmented-thumb--instant { transition: none; }
+/* Before script runs (or without it), the selected item carries the thumb itself. */
+.fn-segmented:not(:has(.fn-segmented-thumb)) .fn-segmented-item:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) { background: var(--seg-thumb); box-shadow: var(--shadow-thumb); }
+.fn-segmented--sm .fn-segmented-item { height: 24px; padding: 0 10px; font-size: 12px; border-radius: var(--radius-6); }
+.fn-segmented--sm .fn-segmented-thumb { border-radius: var(--radius-6); }
+.fn-segmented--off { opacity: 0.45; }
+
+/* =====================================================================
+   Tabs (the panel toolbar tabs: a small segmented control with tab semantics)
+   Markup: .fn-tabs.fn-segmented.fn-segmented--sm > .fn-segmented-item.fn-tabs-tab
+   ===================================================================== */
+.fn-tabs { flex: none; }
+.fn-tabs-tab { min-width: 0; }
+
+/* =====================================================================
+   Toolbar (the panel toolbar). Markup: .fn-toolbar.fn-glass
+   ===================================================================== */
+.fn-toolbar {
+  --g: var(--toolbar); --gs: var(--toolbar-solid); --gb: 20px;
+  position: relative; z-index: 5; display: flex; align-items: center; gap: var(--space-12);
+  height: 56px; padding: 0 var(--space-14) 0 20px; border-bottom: 0.5px solid var(--sep); color: var(--fg);
+}
+.fn-toolbar-title { display: flex; align-items: center; gap: var(--space-8); min-width: 0; flex: 1 1 auto; }
+.fn-toolbar-name { margin: 0; font: 600 13.5px/1.2 var(--font-sans); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fn-toolbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-4); flex: 0 0 auto; }
+
+/* =====================================================================
+   CommandBar (⌘K). Markup: .fn-commandbar-layer > .fn-commandbar-scrim + .fn-commandbar.fn-glass
+   ===================================================================== */
+.fn-commandbar-layer { position: absolute; inset: 0; z-index: 75; visibility: hidden; transition: visibility 0s linear 0.25s; }
+.fn-commandbar-layer--open { visibility: visible; transition: none; }
+.fn-commandbar-scrim { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity 0.25s ease; }
+.fn-commandbar-layer--open .fn-commandbar-scrim { opacity: 0.55; }
+.fn-commandbar {
+  --g: var(--pop); --gs: var(--pop-solid); --gb: 40px;
+  position: absolute; top: var(--fn-commandbar-top, 112px); left: 50%; width: min(640px, calc(100% - 32px));
+  border-radius: var(--radius-16); box-shadow: var(--shadow-lg); overflow: hidden; color: var(--fg);
+  opacity: 0; transform: translate(-50%, -8px) scale(0.98); transform-origin: 50% 0;
+  transition: opacity 0.15s ease, transform 0.3s ease;
+}
+.fn-commandbar-layer--open .fn-commandbar { opacity: 1; transform: translate(-50%, 0); transition: opacity 0.18s ease, transform 0.55s var(--spring); }
+.fn-commandbar-field { display: flex; align-items: center; gap: var(--space-12); height: 56px; padding: 0 var(--space-14) 0 var(--space-18); }
+.fn-commandbar-field > .fn-ic { width: 20px; height: 20px; color: var(--fg-2); stroke-width: 2; }
+.fn-commandbar-input {
+  flex: 1; min-width: 0; height: 40px; padding: 0; margin: 0; border: 0; background: transparent; outline: none;
+  color: var(--fg); font: 500 20px/1.2 var(--font-display); letter-spacing: -0.015em;
+}
+/* The input always holds focus while the bar is open; the caret is the indicator, as in Spotlight. */
+.fn-commandbar-input:focus-visible { outline: none; }
+.fn-commandbar-input::placeholder { color: var(--fg-3); }
+.fn-commandbar-list { border-top: 0.5px solid var(--sep); padding: var(--space-6) var(--space-8) var(--space-8); max-height: 392px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.fn-commandbar-group { font: 600 11.5px/1 var(--font-sans); color: var(--fg-3); padding: var(--space-10) var(--space-10) var(--space-6); }
+.fn-commandbar-option {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--space-12); align-items: center;
+  min-height: 44px; padding: var(--space-6) var(--space-10); border-radius: var(--radius-10); cursor: pointer;
+}
+.fn-commandbar-option-icon { width: 28px; height: 28px; border-radius: var(--radius-8); display: grid; place-items: center; background: var(--fill); color: var(--fg-2); }
+.fn-commandbar-option-icon .fn-ic { width: 15px; height: 15px; }
+.fn-commandbar-option-text { min-width: 0; }
+.fn-commandbar-option-title { display: block; font: 600 14px/1.3 var(--font-sans); color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-commandbar-option-sub { display: block; font: 400 12px/1.35 var(--font-sans); color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-commandbar-option-keys { display: flex; gap: var(--space-4); opacity: 0; transition: opacity 0.12s; }
+.fn-commandbar-option[aria-selected="true"] { background: var(--fill); }
+.fn-commandbar-option[aria-selected="true"] .fn-commandbar-option-icon { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); }
+.fn-commandbar-option[aria-selected="true"] .fn-commandbar-option-keys, .fn-commandbar-option:hover .fn-commandbar-option-keys { opacity: 1; }
+/* "Ask Finioo: …" fallback row */
+.fn-commandbar-option--ask .fn-commandbar-option-icon, .fn-commandbar-option--ask[aria-selected="true"] .fn-commandbar-option-icon { background: var(--ember-soft); color: var(--fg); box-shadow: none; }
+.fn-commandbar-empty { padding: var(--space-18) var(--space-12); font-size: 13px; color: var(--fg-2); }
+.fn-commandbar-footer { display: flex; align-items: center; gap: var(--space-14); padding: 9px var(--space-16); border-top: 0.5px solid var(--sep); font: 400 11.5px/1.3 var(--font-sans); color: var(--fg-3); }
+.fn-commandbar-footer-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.fn-commandbar-footer-note { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-commandbar-footer .fn-keyhint-cap { min-width: 18px; height: 18px; padding: 0 var(--space-4); }
+
+/* =====================================================================
+   Sheet (drops from the toolbar). Markup: .fn-sheet-scrim + .fn-sheet[role=dialog]
+   ===================================================================== */
+.fn-sheet-scrim { position: absolute; inset: 0; z-index: 70; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+.fn-sheet-scrim--open { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+.fn-sheet {
+  position: absolute; z-index: 71; top: var(--fn-sheet-top, 56px); left: 50%; width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - var(--fn-sheet-top, 56px) - 16px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--surface); color: var(--fg); border-radius: 0 0 var(--radius-14) var(--radius-14); box-shadow: var(--shadow-lg);
+  padding: 20px 20px var(--space-16);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -24px);
+  transition: transform 0.35s ease, opacity 0.2s ease, visibility 0s linear 0.35s;
+}
+.fn-sheet--open { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: transform var(--duration-spring) var(--spring), opacity 0.2s ease; }
+.fn-sheet-title { margin: 0 0 var(--space-4); font: 600 16px/1.25 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.fn-sheet-lead { margin: 0 0 var(--space-14); font-size: 13px; line-height: 1.45; color: var(--fg-2); }
+.fn-sheet-section + .fn-sheet-section { margin-top: var(--space-14); }
+.fn-sheet-label { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-8); margin: 0 var(--space-4) var(--space-6); font: 600 12px/1.2 var(--font-sans); color: var(--fg-2); }
+.fn-sheet-label small { font-weight: 500; font-size: 12px; color: var(--fg-2); }
+.fn-sheet-list { list-style: none; margin: 0; padding: 0; border-radius: var(--radius-10); background: var(--fill-2); }
+.fn-sheet-row { position: relative; display: flex; align-items: center; gap: var(--space-12); min-height: 44px; padding: var(--space-8) var(--space-10) var(--space-8) var(--space-12); }
+.fn-sheet-row + .fn-sheet-row::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 0.5px; background: var(--sep); }
+.fn-sheet-row-icon { width: 28px; height: 28px; flex: none; border-radius: var(--radius-7); display: grid; place-items: center; background: var(--fill); color: var(--fg-2); }
+.fn-sheet-row-icon .fn-ic { width: 15px; height: 15px; }
+.fn-sheet-row-main { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+.fn-sheet-row-title { display: block; font-weight: 600; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-sheet-row-sub { display: block; font-size: 12.5px; color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-sheet-row-meta { flex: none; font-size: 12px; color: var(--fg-2); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.fn-sheet-link { display: block; font: 12.5px/1.35 var(--font-mono); color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fn-sheet-note { margin: var(--space-14) var(--space-4) 0; font-size: 12px; line-height: 1.45; color: var(--fg-2); }
+.fn-sheet-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-8); margin-top: var(--space-16); }
+
+/* =====================================================================
+   Tag (certainty labels, numbers.md) + neutral model labels (Example, Draft)
+   ===================================================================== */
+.fn-tag {
+  display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border: 1px solid transparent;
+  border-radius: var(--radius-4); background: transparent; color: var(--fg-2);
+  font: 600 11px/1 var(--font-sans); letter-spacing: 0.01em; white-space: nowrap; vertical-align: middle;
+}
+.fn-tag--actual { border: 1px solid var(--fg-2); }
+.fn-tag--forecast { border: 1px dotted var(--fg-2); }
+.fn-tag--estimate { border: 1px dashed var(--fg-2); }
+.fn-tag--ai { background: var(--ember-soft); color: var(--fg); padding-left: 6px; }
+.fn-tag--neutral { background: var(--fill); color: var(--fg-2); }
+.fn-tag--sm { height: 18px; padding: 0 6px; }
+.fn-tag--sm.fn-tag--ai { padding-left: 5px; }
+/* The glasses glyph (wordmark geometry, no ears): rings and pupils in ink, the bridge in ember (brand artwork). */
+.fn-tag-glyph { width: 17px; height: 9px; flex: none; overflow: visible; color: var(--fg); }
+.fn-tag-glyph .fn-tag-bridge { fill: var(--ember); }
+
+/* =====================================================================
+   Delta (▲ / ▼ change with value and word)
+   ===================================================================== */
+.fn-delta { display: inline-flex; align-items: baseline; gap: var(--space-4); font: 400 12.5px/1.4 var(--font-sans); color: var(--fg-2); white-space: nowrap; }
+.fn-delta-value { font-family: var(--font-fig); font-stretch: 84%; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; color: var(--fg-2); }
+.fn-delta-arrow { font-family: var(--font-sans); font-stretch: 100%; }
+.fn-delta-word { color: var(--fg-2); }
+.fn-delta--pos .fn-delta-value { color: var(--pos); }
+.fn-delta--caution .fn-delta-value { color: var(--caution); }
+.fn-delta--risk .fn-delta-value { color: var(--risk); }
+.fn-delta--flat .fn-delta-value { color: var(--fg-2); }
+.fn-delta--md { font-size: 13.5px; }
+
+/* =====================================================================
+   Toast (brief status pill). Markup: .fn-toast-region > .fn-toast.fn-glass[role=status]
+   ===================================================================== */
+.fn-toast {
+  --g: var(--pop); --gs: var(--pop-solid);
+  display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 10px var(--space-16);
+  border-radius: var(--radius-pill); box-shadow: var(--shadow-lg); color: var(--fg);
+  font: 400 13px/1.3 var(--font-sans); white-space: nowrap;
+}
+.fn-toast > .fn-ic { color: var(--fg-2); }
+.fn-toast-text b { font-weight: 600; }
+.fn-toast--action { padding-top: var(--space-6); padding-bottom: var(--space-6); padding-right: var(--space-6); }
+.fn-toast-action {
+  position: relative; height: 28px; margin: 0 0 0 var(--space-4); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-pill);
+  background: var(--fill); color: var(--fg); font: 600 13px/1 var(--font-sans); cursor: pointer; white-space: nowrap;
+  transition: transform var(--duration-press) ease-out, background-color var(--duration-fade);
+}
+.fn-toast-action:hover { background: var(--fill-press); }
+.fn-toast-action:active { transform: scale(0.96); }
+.fn-toast-region {
+  position: absolute; z-index: 60; left: var(--fn-toast-x, 50%); bottom: var(--fn-toast-bottom, 22px);
+  display: grid; justify-items: center; transform: translateX(-50%); pointer-events: none;
+}
+.fn-toast-region .fn-toast { opacity: 0; transform: translateY(20px) scale(0.96); pointer-events: none; transition: opacity 0.2s ease, transform var(--duration-spring) var(--spring); }
+.fn-toast-region .fn-toast--shown { opacity: 1; transform: none; pointer-events: auto; }
+
+/* =====================================================================
+   KeyHint. Floating chip: shown only while its host is hovered or keyboard-focused.
+   Inline keycap (.fn-keyhint-cap): static, inside the ⌘K bar and menus.
+   ===================================================================== */
+.fn-keyhint-host { position: relative; }
+.fn-keyhint {
+  position: absolute; z-index: 20; left: 100%; top: 0;
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--space-6);
+  border-radius: var(--radius-6); background: var(--pop-solid); color: var(--fg); box-shadow: var(--shadow-md);
+  font: 600 11px/1 var(--font-sans); letter-spacing: 0.02em; white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translate(-60%, -55%) scale(0.85);
+  transition: opacity 0.12s ease, transform 0.45s var(--spring);
+}
+:hover > .fn-keyhint, :focus-visible > .fn-keyhint, .fn-keyhint--shown {
+  opacity: 1; transform: translate(-60%, -55%) scale(1); transition-delay: 90ms;
+}
+/* Below: centred under the host (tabs: "G then B"). */
+.fn-keyhint--below { left: 50%; top: calc(100% + var(--space-6)); transform: translate(-50%, -3px) scale(0.92); transform-origin: 50% 0; }
+:hover > .fn-keyhint--below, :focus-visible > .fn-keyhint--below, .fn-keyhint--below.fn-keyhint--shown { transform: translate(-50%, 0) scale(1); }
+/* Touch: never on hover. */
+@media (hover: none) { :hover:not(:focus-visible) > .fn-keyhint:not(.fn-keyhint--shown) { opacity: 0; } }
+.fn-keyhint-cap {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--space-6);
+  border-radius: var(--radius-6); background: var(--fill); color: var(--fg-2);
+  font: 600 11px/1 var(--font-sans); white-space: nowrap; vertical-align: middle;
+}
+
+/* Reduced motion: 00-base.css stops every animation and transition inside .fn, so thumbs, sheets, the ⌘K bar,
+   toasts and key hints appear in place, the spinner and the listening ring hold still. Nothing extra is needed here. */

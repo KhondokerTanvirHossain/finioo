@@ -1,0 +1,129 @@
+<!-- @dsCard group="Charts" height=800 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaterfallChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">MRR bridge · movement tone: increases in pos, decreases in caution, every step signed · example values</p>
+      <button type="button" class="fn-button" data-replay="wf-1"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-waterfallchart" id="wf-1" data-chart>
+      <div class="fn-waterfallchart-head"><h3><span id="wf-1-t">MRR movement · October 2026 to date</span></h3><div class="fn-waterfallchart-meta"><span class="fn-tag fn-tag--actual">Actual</span><span><span lang="bn">৳</span> lakh</span></div></div>
+      <svg class="fn-waterfallchart-svg" viewBox="0 0 816 232" role="group" aria-labelledby="wf-1-t wf-1-sum"><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="190" y2="190"></line><text class="fn-waterfallchart-ax" x="38" y="194" text-anchor="end">0</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="143.3" y2="143.3"></line><text class="fn-waterfallchart-ax" x="38" y="147.3" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>0.5 L</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="96.7" y2="96.7"></line><text class="fn-waterfallchart-ax" x="38" y="100.7" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>1.0 L</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="50" y2="50"></line><text class="fn-waterfallchart-ax" x="38" y="54" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>1.5 L</text><path class="fn-waterfallchart-bar" data-kind="total" data-k="0" style="--i:0" d="M88.8,190V57.6Q88.8,55.6 90.8,55.6H126.8Q128.8,55.6 128.8,57.6V190Z"/><path class="fn-waterfallchart-bar" data-kind="inc" data-tone="pos" data-k="1" style="--i:1" d="M214.5,38.8H254.5V55.6H214.5Z"/><path class="fn-waterfallchart-bar" data-kind="inc" data-tone="pos" data-k="2" style="--i:2" d="M340.2,36H380.2V38.8H340.2Z"/><path class="fn-waterfallchart-bar" data-kind="dec" data-tone="caution" data-k="3" style="--i:3" d="M465.8,36H505.8V38H465.8Z"/><path class="fn-waterfallchart-bar" data-kind="dec" data-tone="caution" data-k="4" style="--i:4" d="M591.5,36.9H631.5V44.4H591.5Z"/><path class="fn-waterfallchart-bar" data-kind="total" data-k="5" style="--i:5" d="M717.2,190V46.4Q717.2,44.4 719.2,44.4H755.2Q757.2,44.4 757.2,46.4V190Z"/><line class="fn-waterfallchart-link" style="--i:0" x1="128.8" x2="214.5" y1="55.6" y2="55.6"></line><line class="fn-waterfallchart-link" style="--i:1" x1="254.5" x2="340.2" y1="38.8" y2="38.8"></line><line class="fn-waterfallchart-link" style="--i:2" x1="380.2" x2="465.8" y1="36" y2="36"></line><line class="fn-waterfallchart-link" style="--i:3" x1="505.8" x2="591.5" y1="36.9" y2="36.9"></line><line class="fn-waterfallchart-link" style="--i:4" x1="631.5" x2="717.2" y1="44.4" y2="44.4"></line><g class="fn-waterfallchart-vals"><text class="fn-waterfallchart-lbl" data-num="" data-k="0" x="108.8" y="48.6" text-anchor="middle">1.44</text><text class="fn-waterfallchart-ax" data-strong="" x="108.8" y="208" text-anchor="middle">Start</text><text class="fn-waterfallchart-sub" x="108.8" y="222" text-anchor="middle">1 Oct</text><text class="fn-waterfallchart-lbl" data-num="" data-k="1" x="234.5" y="31.8" text-anchor="middle">+0.18</text><text class="fn-waterfallchart-ax" data-strong="" x="234.5" y="208" text-anchor="middle">New</text><text class="fn-waterfallchart-sub" x="234.5" y="222" text-anchor="middle">6 clinics</text><text class="fn-waterfallchart-lbl" data-num="" data-k="2" x="360.2" y="29" text-anchor="middle">+0.03</text><text class="fn-waterfallchart-ax" data-strong="" x="360.2" y="208" text-anchor="middle">Expansion</text><text class="fn-waterfallchart-lbl" data-num="" data-k="3" x="485.8" y="29" text-anchor="middle">−0.01</text><text class="fn-waterfallchart-ax" data-strong="" x="485.8" y="208" text-anchor="middle">Contraction</text><text class="fn-waterfallchart-lbl" data-num="" data-k="4" x="611.5" y="29.9" text-anchor="middle">−0.08</text><text class="fn-waterfallchart-ax" data-strong="" x="611.5" y="208" text-anchor="middle">Churn</text><text class="fn-waterfallchart-lbl" data-num="" data-k="5" x="737.2" y="37.4" text-anchor="middle">1.56</text><text class="fn-waterfallchart-ax" data-strong="" x="737.2" y="208" text-anchor="middle">Today</text><text class="fn-waterfallchart-sub" x="737.2" y="222" text-anchor="middle">21 Oct</text></g><rect class="fn-waterfallchart-hit" data-hit data-k="0" data-tip-title="MRR on 1 Oct 2026" data-tip="[[&quot;bar&quot;, &quot;1.44 L&quot;, &quot;start&quot;]]" role="img" aria-label="MRR on 1 Oct 2026: 1.44 L start" x="49" y="8" width="119.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="1" data-tip-title="New MRR" data-tip="[[&quot;pos&quot;, &quot;+0.18 L&quot;, &quot;6 new clinics&quot;], [&quot;&quot;, &quot;1.62 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="New MRR: +0.18 L 6 new clinics; 1.62 L after this step" x="174.7" y="8" width="119.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="2" data-tip-title="Expansion" data-tip="[[&quot;pos&quot;, &quot;+0.03 L&quot;, &quot;upgrades and add-ons&quot;], [&quot;&quot;, &quot;1.65 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Expansion: +0.03 L upgrades and add-ons; 1.65 L after this step" x="300.3" y="8" width="119.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="3" data-tip-title="Contraction" data-tip="[[&quot;caution&quot;, &quot;−0.01 L&quot;, &quot;downgrades&quot;], [&quot;&quot;, &quot;1.64 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Contraction: −0.01 L downgrades; 1.64 L after this step" x="426" y="8" width="119.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="4" data-tip-title="Churn" data-tip="[[&quot;caution&quot;, &quot;−0.08 L&quot;, &quot;clinics that left&quot;], [&quot;&quot;, &quot;1.56 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Churn: −0.08 L clinics that left; 1.56 L after this step" x="551.7" y="8" width="119.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="5" data-tip-title="MRR on 21 Oct 2026" data-tip="[[&quot;bar&quot;, &quot;1.56 L&quot;, &quot;today&quot;]]" role="img" aria-label="MRR on 21 Oct 2026: 1.56 L today" x="677.3" y="8" width="119.7" height="222" rx="8"></rect></svg>
+      <p class="fn-waterfallchart-summary" id="wf-1-sum">MRR grew from <span lang="bn">৳</span>1.44 L on 1 Oct to <span lang="bn">৳</span>1.56 L today: +0.18 L from 6 new clinics and +0.03 L expansion, less 0.01 L contraction and 0.08 L churn.</p>
+      <div class="fn-waterfallchart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Cash bridge · neutral tone: outflows are expected, so steps stay grey · example values</p>
+      <button type="button" class="fn-button" data-replay="wf-2"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-waterfallchart" id="wf-2" data-chart>
+      <div class="fn-waterfallchart-head"><h3><span id="wf-2-t">Cash bridge · Oct 2026 to Feb 2027</span></h3><div class="fn-waterfallchart-meta"><span class="fn-tag fn-tag--forecast">Forecast</span><span><span lang="bn">৳</span> lakh</span></div></div>
+      <svg class="fn-waterfallchart-svg" viewBox="0 0 816 232" role="group" aria-labelledby="wf-2-t wf-2-sum"><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="190" y2="190"></line><text class="fn-waterfallchart-ax" x="38" y="194" text-anchor="end">0</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="152.7" y2="152.7"></line><text class="fn-waterfallchart-ax" x="38" y="156.7" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>10 L</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="115.3" y2="115.3"></line><text class="fn-waterfallchart-ax" x="38" y="119.3" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>20 L</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="78" y2="78"></line><text class="fn-waterfallchart-ax" x="38" y="82" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>30 L</text><line class="fn-waterfallchart-grid" x1="46" x2="800" y1="40.7" y2="40.7"></line><text class="fn-waterfallchart-ax" x="38" y="44.7" text-anchor="end"><tspan class="fn-waterfallchart-cur">৳</tspan>40 L</text><path class="fn-waterfallchart-bar" data-kind="total" data-k="0" style="--i:0" d="M79.9,190V48.3Q79.9,46.3 81.9,46.3H117.9Q119.9,46.3 119.9,48.3V190Z"/><path class="fn-waterfallchart-bar" data-kind="inc" data-tone="neutral" data-k="1" style="--i:1" d="M187.6,14.2H227.6V46.3H187.6Z"/><path class="fn-waterfallchart-bar" data-kind="dec" data-tone="neutral" data-k="2" style="--i:2" d="M295.3,14.2H335.3V92.6H295.3Z"/><path class="fn-waterfallchart-bar" data-kind="dec" data-tone="neutral" data-k="3" style="--i:3" d="M403,92.6H443V112.7H403Z"/><path class="fn-waterfallchart-bar" data-kind="dec" data-tone="neutral" data-k="4" style="--i:4" d="M510.7,112.7H550.7V124.7H510.7Z"/><path class="fn-waterfallchart-bar" data-kind="dec" data-tone="neutral" data-k="5" style="--i:5" d="M618.4,124.7H658.4V135.1H618.4Z"/><path class="fn-waterfallchart-bar" data-kind="total" data-k="6" style="--i:6" d="M726.1,190V137.1Q726.1,135.1 728.1,135.1H764.1Q766.1,135.1 766.1,137.1V190Z"/><line class="fn-waterfallchart-link" style="--i:0" x1="119.9" x2="187.6" y1="46.3" y2="46.3"></line><line class="fn-waterfallchart-link" style="--i:1" x1="227.6" x2="295.3" y1="14.2" y2="14.2"></line><line class="fn-waterfallchart-link" style="--i:2" x1="335.3" x2="403" y1="92.6" y2="92.6"></line><line class="fn-waterfallchart-link" style="--i:3" x1="443" x2="510.7" y1="112.7" y2="112.7"></line><line class="fn-waterfallchart-link" style="--i:4" x1="550.7" x2="618.4" y1="124.7" y2="124.7"></line><line class="fn-waterfallchart-link" style="--i:5" x1="658.4" x2="726.1" y1="135.1" y2="135.1"></line><g class="fn-waterfallchart-vals"><text class="fn-waterfallchart-lbl" data-num="" data-k="0" x="99.9" y="39.3" text-anchor="middle">38.5</text><text class="fn-waterfallchart-ax" data-strong="" x="99.9" y="208" text-anchor="middle">Opening</text><text class="fn-waterfallchart-sub" x="99.9" y="222" text-anchor="middle">1 Oct 2026</text><text class="fn-waterfallchart-lbl" data-num="" data-k="1" x="207.6" y="7.2" text-anchor="middle">+8.6</text><text class="fn-waterfallchart-ax" data-strong="" x="207.6" y="208" text-anchor="middle">Collections</text><text class="fn-waterfallchart-lbl" data-num="" data-k="2" x="315.3" y="7.2" text-anchor="middle">−21.0</text><text class="fn-waterfallchart-ax" data-strong="" x="315.3" y="208" text-anchor="middle">Salaries</text><text class="fn-waterfallchart-sub" x="315.3" y="222" text-anchor="middle">6 people</text><text class="fn-waterfallchart-lbl" data-num="" data-k="3" x="423" y="85.6" text-anchor="middle">−5.4</text><text class="fn-waterfallchart-ax" data-strong="" x="423" y="208" text-anchor="middle">Marketing</text><text class="fn-waterfallchart-lbl" data-num="" data-k="4" x="530.7" y="105.7" text-anchor="middle">−3.2</text><text class="fn-waterfallchart-ax" data-strong="" x="530.7" y="208" text-anchor="middle">Tools, hosting</text><text class="fn-waterfallchart-lbl" data-num="" data-k="5" x="638.4" y="117.7" text-anchor="middle">−2.8</text><text class="fn-waterfallchart-ax" data-strong="" x="638.4" y="208" text-anchor="middle">Office, other</text><text class="fn-waterfallchart-lbl" data-num="" data-k="6" x="746.1" y="128.1" text-anchor="middle">14.7</text><text class="fn-waterfallchart-ax" data-strong="" x="746.1" y="208" text-anchor="middle">Closing</text><text class="fn-waterfallchart-sub" x="746.1" y="222" text-anchor="middle">28 Feb 2027</text></g><rect class="fn-waterfallchart-hit" data-hit data-k="0" data-tip-title="Cash on 1 Oct 2026" data-tip="[[&quot;bar&quot;, &quot;38.5 L&quot;, &quot;opening&quot;]]" role="img" aria-label="Cash on 1 Oct 2026: 38.5 L opening" x="49" y="8" width="101.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="1" data-tip-title="Collections" data-tip="[[&quot;3&quot;, &quot;+8.6 L&quot;, &quot;subscriptions and setup fees&quot;], [&quot;&quot;, &quot;47.1 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Collections: +8.6 L subscriptions and setup fees; 47.1 L after this step" x="156.7" y="8" width="101.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="2" data-tip-title="Salaries" data-tip="[[&quot;3&quot;, &quot;−21.0 L&quot;, &quot;6 people&quot;], [&quot;&quot;, &quot;26.1 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Salaries: −21.0 L 6 people; 26.1 L after this step" x="264.4" y="8" width="101.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="3" data-tip-title="Marketing" data-tip="[[&quot;3&quot;, &quot;−5.4 L&quot;, &quot;ads and events&quot;], [&quot;&quot;, &quot;20.7 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Marketing: −5.4 L ads and events; 20.7 L after this step" x="372.1" y="8" width="101.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="4" data-tip-title="Tools and hosting" data-tip="[[&quot;3&quot;, &quot;−3.2 L&quot;, &quot;software and cloud&quot;], [&quot;&quot;, &quot;17.5 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Tools and hosting: −3.2 L software and cloud; 17.5 L after this step" x="479.9" y="8" width="101.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="5" data-tip-title="Office and other" data-tip="[[&quot;3&quot;, &quot;−2.8 L&quot;, &quot;rent, travel, fees&quot;], [&quot;&quot;, &quot;14.7 L&quot;, &quot;after this step&quot;]]" role="img" aria-label="Office and other: −2.8 L rent, travel, fees; 14.7 L after this step" x="587.6" y="8" width="101.7" height="222" rx="8"></rect><rect class="fn-waterfallchart-hit" data-hit data-k="6" data-tip-title="Cash on 28 Feb 2027" data-tip="[[&quot;bar&quot;, &quot;14.7 L&quot;, &quot;closing&quot;]]" role="img" aria-label="Cash on 28 Feb 2027: 14.7 L closing" x="695.3" y="8" width="101.7" height="222" rx="8"></rect></svg>
+      <p class="fn-waterfallchart-summary" id="wf-2-sum">Cash falls from <span lang="bn">৳</span>38.5 L to <span lang="bn">৳</span>14.7 L over five months. Collections bring in 8.6 L; salaries (21.0 L) are the largest outflow.</p>
+      <div class="fn-waterfallchart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+<script>
+/* Chart hover and focus layer (preview copy of the contract in 50-charts.css).
+   card[data-chart] > [data-tip-box]; marks [data-hit][data-k] with data-tip-title, data-tip (JSON rows: tone, value, label)
+   and an aria-label. The tooltip follows the pointer, or sits over the focused mark. One tab stop per chart; arrows move (by row and column on grids), Home/End jump, Escape hides.
+   Tooltip text is set with textContent only. */
+const fnChart = (() => {
+  "use strict";
+  const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+  function setup(card) {
+    const box = card.querySelector("[data-tip-box]");
+    const hits = [...card.querySelectorAll("[data-hit]")];
+    if (!box || !hits.length) return;
+    let cur = null;
+    const linked = (k) => card.querySelectorAll(`[data-k="${k}"], [data-x="${k}"]`);
+    const hide = () => {
+      if (!cur) return;
+      linked(cur.dataset.k).forEach((m) => m.removeAttribute("data-on"));
+      card.removeAttribute("data-active"); box.removeAttribute("data-show"); cur = null;
+    };
+    const place = (pt) => {
+      const cb = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x, top;
+      if (pt) { x = pt.clientX - cb.left; top = pt.clientY - cb.top - h - 14; if (top < 4) top = pt.clientY - cb.top + 20; }
+      else {
+        const hb = (cur.querySelector("[data-anchor]") || cur).getBoundingClientRect();
+        x = hb.left + hb.width / 2 - cb.left; top = hb.top - cb.top - h - 8;
+        if (top < 4) top = hb.bottom - cb.top + 8;
+      }
+      box.style.left = Math.max(6, Math.min(cb.width - w - 6, x - w / 2)) + "px";
+      box.style.top = top + "px";
+    };
+    const show = (hit, pt) => {
+      if (cur === hit) { if (pt) place(pt); return; }
+      hide(); cur = hit;
+      card.setAttribute("data-active", "");
+      linked(hit.dataset.k).forEach((m) => m.setAttribute("data-on", ""));
+      box.textContent = "";
+      box.append(el("b", hit.dataset.tipTitle || ""));
+      let rows = []; try { rows = JSON.parse(hit.dataset.tip || "[]"); } catch (e) { rows = []; }
+      rows.forEach(([tone, value, label]) => {
+        const row = el("span"), key = el("i");
+        if (tone) key.dataset.c = tone;
+        row.append(key, el("strong", value), el("em", label)); box.append(row);
+      });
+      place(pt);
+      box.setAttribute("data-show", "");
+    };
+    const go = (from, to) => { if (!to || to === from) return; from.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+    hits.forEach((hit, i) => {
+      hit.tabIndex = i ? -1 : 0;
+      hit.addEventListener("pointermove", (e) => show(hit, e));
+      hit.addEventListener("pointerdown", (e) => show(hit, e));
+      hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+      hit.addEventListener("focus", () => show(hit));
+      hit.addEventListener("blur", hide);
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); return; }
+        const row = hit.dataset.row, col = Number(hit.dataset.col);
+        let to = null;
+        if (row !== undefined && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          const r2 = Number(row) + (e.key === "ArrowDown" ? 1 : -1);
+          const inRow = hits.filter((h) => Number(h.dataset.row) === r2);
+          to = inRow.find((h) => Number(h.dataset.col) === col) || inRow[inRow.length - 1];
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = hits[i + 1];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = hits[i - 1];
+        else if (e.key === "Home") to = hits[0];
+        else if (e.key === "End") to = hits[hits.length - 1];
+        else return;
+        e.preventDefault(); go(hit, to);
+      });
+    });
+    card.addEventListener("pointerleave", hide);
+  }
+  const replay = (root) => { if (!root || !root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+  document.querySelectorAll("[data-chart]").forEach(setup);
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => replay(document.getElementById(b.dataset.replay))));
+  return { setup, replay };
+})();
+
+</script>
+</body>
+</html>

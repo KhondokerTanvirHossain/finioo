@@ -1,0 +1,117 @@
+<!-- @dsCard group="Charts" height=474 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComboChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">FY27–FY29 · bars and the margin line share the x axis, each on its own scale in its own band · from the income statement</p>
+      <button type="button" class="fn-button" data-replay="cc-1"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-combochart" id="cc-1" data-chart>
+      <div class="fn-combochart-head"><h3><span id="cc-1-t">Revenue and gross margin</span></h3><div class="fn-combochart-meta"><span class="fn-tag fn-tag--forecast">Forecast</span><span>Fiscal year Jul–Jun</span></div></div>
+      <svg class="fn-combochart-svg" viewBox="0 0 816 280" role="group" aria-labelledby="cc-1-t cc-1-sum"><text class="fn-combochart-band" x="0" y="10">Revenue · <tspan class="fn-combochart-cur">৳</tspan> lakh</text><text class="fn-combochart-band" x="0" y="188">Gross margin · %</text><line class="fn-combochart-grid" x1="46" x2="800" y1="150" y2="150"></line><text class="fn-combochart-ax" x="38" y="154" text-anchor="end">0</text><line class="fn-combochart-grid" x1="46" x2="800" y1="108" y2="108"></line><text class="fn-combochart-ax" x="38" y="112" text-anchor="end">50</text><line class="fn-combochart-grid" x1="46" x2="800" y1="66" y2="66"></line><text class="fn-combochart-ax" x="38" y="70" text-anchor="end">100</text><line class="fn-combochart-grid" x1="46" x2="800" y1="24" y2="24"></line><text class="fn-combochart-ax" x="38" y="28" text-anchor="end">150</text><line class="fn-combochart-grid" x1="46" x2="800" y1="248" y2="248"></line><text class="fn-combochart-ax" x="38" y="252" text-anchor="end">0%</text><line class="fn-combochart-grid" x1="46" x2="800" y1="225" y2="225"></line><text class="fn-combochart-ax" x="38" y="229" text-anchor="end">50%</text><line class="fn-combochart-grid" x1="46" x2="800" y1="202" y2="202"></line><text class="fn-combochart-ax" x="38" y="206" text-anchor="end">100%</text><path class="fn-combochart-bar" data-k="0" style="--i:0" d="M149.7,150V131.3Q149.7,129.3 151.7,129.3H191.7Q193.7,129.3 193.7,131.3V150Z"/><text class="fn-combochart-ax" data-strong="" x="171.7" y="270" text-anchor="middle">FY27</text><path class="fn-combochart-bar" data-k="1" style="--i:1" d="M401,150V103.3Q401,101.3 403,101.3H443Q445,101.3 445,103.3V150Z"/><text class="fn-combochart-ax" data-strong="" x="423" y="270" text-anchor="middle">FY28</text><path class="fn-combochart-bar" data-k="2" style="--i:2" d="M652.3,150V42Q652.3,40 654.3,40H694.3Q696.3,40 696.3,42V150Z"/><text class="fn-combochart-ax" data-strong="" x="674.3" y="270" text-anchor="middle">FY29</text><path class="fn-combochart-line" d="M171.7,212.1L423,211.7L674.3,211.2" pathLength="1"/><g class="fn-combochart-vals"><text class="fn-combochart-lbl" data-num="" data-k="0" x="171.7" y="122.3" text-anchor="middle">24.6</text><circle class="fn-combochart-pt" data-k="0" cx="171.7" cy="212.1" r="4.5"></circle><text class="fn-combochart-lbl" data-num="" data-k="0" x="171.7" y="202.1" text-anchor="middle">78.0%</text><text class="fn-combochart-lbl" data-num="" data-k="1" x="423" y="94.3" text-anchor="middle">58.0</text><circle class="fn-combochart-pt" data-k="1" cx="423" cy="211.7" r="4.5"></circle><text class="fn-combochart-lbl" data-num="" data-k="1" x="423" y="201.7" text-anchor="middle">79.0%</text><text class="fn-combochart-lbl" data-num="" data-k="2" x="674.3" y="33" text-anchor="middle">131.0</text><circle class="fn-combochart-pt" data-k="2" cx="674.3" cy="211.2" r="4.5"></circle><text class="fn-combochart-lbl" data-num="" data-k="2" x="674.3" y="201.2" text-anchor="middle">80.0%</text></g><rect class="fn-combochart-hit" data-hit data-k="0" data-tip-title="FY27 · Jul 2026 – Jun 2027" data-tip="[[&quot;bar&quot;, &quot;24.6 L&quot;, &quot;revenue&quot;], [&quot;line&quot;, &quot;78.0%&quot;, &quot;gross margin&quot;], [&quot;&quot;, &quot;19.2 L&quot;, &quot;gross profit&quot;]]" role="img" aria-label="FY27 · Jul 2026 – Jun 2027: 24.6 L revenue; 78.0% gross margin; 19.2 L gross profit" x="50" y="6" width="243.3" height="270" rx="8"></rect><rect class="fn-combochart-hit" data-hit data-k="1" data-tip-title="FY28 · Jul 2027 – Jun 2028" data-tip="[[&quot;bar&quot;, &quot;58.0 L&quot;, &quot;revenue&quot;], [&quot;line&quot;, &quot;79.0%&quot;, &quot;gross margin&quot;], [&quot;&quot;, &quot;45.8 L&quot;, &quot;gross profit&quot;]]" role="img" aria-label="FY28 · Jul 2027 – Jun 2028: 58.0 L revenue; 79.0% gross margin; 45.8 L gross profit" x="301.3" y="6" width="243.3" height="270" rx="8"></rect><rect class="fn-combochart-hit" data-hit data-k="2" data-tip-title="FY29 · Jul 2028 – Jun 2029" data-tip="[[&quot;bar&quot;, &quot;131.0 L&quot;, &quot;revenue&quot;], [&quot;line&quot;, &quot;80.0%&quot;, &quot;gross margin&quot;], [&quot;&quot;, &quot;104.8 L&quot;, &quot;gross profit&quot;]]" role="img" aria-label="FY29 · Jul 2028 – Jun 2029: 131.0 L revenue; 80.0% gross margin; 104.8 L gross profit" x="552.7" y="6" width="243.3" height="270" rx="8"></rect></svg>
+      <p class="fn-combochart-summary" id="cc-1-sum">Revenue grows from <span lang="bn">৳</span>24.6 L in FY27 to <span lang="bn">৳</span>58.0 L in FY28 and <span lang="bn">৳</span>131.0 L in FY29, 5.3× in two years. Gross margin holds steady at 78.0%, 79.0% and 80.0%.</p>
+      <div class="fn-combochart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+<script>
+/* Chart hover and focus layer (preview copy of the contract in 50-charts.css).
+   card[data-chart] > [data-tip-box]; marks [data-hit][data-k] with data-tip-title, data-tip (JSON rows: tone, value, label)
+   and an aria-label. The tooltip follows the pointer, or sits over the focused mark. One tab stop per chart; arrows move (by row and column on grids), Home/End jump, Escape hides.
+   Tooltip text is set with textContent only. */
+const fnChart = (() => {
+  "use strict";
+  const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+  function setup(card) {
+    const box = card.querySelector("[data-tip-box]");
+    const hits = [...card.querySelectorAll("[data-hit]")];
+    if (!box || !hits.length) return;
+    let cur = null;
+    const linked = (k) => card.querySelectorAll(`[data-k="${k}"], [data-x="${k}"]`);
+    const hide = () => {
+      if (!cur) return;
+      linked(cur.dataset.k).forEach((m) => m.removeAttribute("data-on"));
+      card.removeAttribute("data-active"); box.removeAttribute("data-show"); cur = null;
+    };
+    const place = (pt) => {
+      const cb = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x, top;
+      if (pt) { x = pt.clientX - cb.left; top = pt.clientY - cb.top - h - 14; if (top < 4) top = pt.clientY - cb.top + 20; }
+      else {
+        const hb = (cur.querySelector("[data-anchor]") || cur).getBoundingClientRect();
+        x = hb.left + hb.width / 2 - cb.left; top = hb.top - cb.top - h - 8;
+        if (top < 4) top = hb.bottom - cb.top + 8;
+      }
+      box.style.left = Math.max(6, Math.min(cb.width - w - 6, x - w / 2)) + "px";
+      box.style.top = top + "px";
+    };
+    const show = (hit, pt) => {
+      if (cur === hit) { if (pt) place(pt); return; }
+      hide(); cur = hit;
+      card.setAttribute("data-active", "");
+      linked(hit.dataset.k).forEach((m) => m.setAttribute("data-on", ""));
+      box.textContent = "";
+      box.append(el("b", hit.dataset.tipTitle || ""));
+      let rows = []; try { rows = JSON.parse(hit.dataset.tip || "[]"); } catch (e) { rows = []; }
+      rows.forEach(([tone, value, label]) => {
+        const row = el("span"), key = el("i");
+        if (tone) key.dataset.c = tone;
+        row.append(key, el("strong", value), el("em", label)); box.append(row);
+      });
+      place(pt);
+      box.setAttribute("data-show", "");
+    };
+    const go = (from, to) => { if (!to || to === from) return; from.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+    hits.forEach((hit, i) => {
+      hit.tabIndex = i ? -1 : 0;
+      hit.addEventListener("pointermove", (e) => show(hit, e));
+      hit.addEventListener("pointerdown", (e) => show(hit, e));
+      hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+      hit.addEventListener("focus", () => show(hit));
+      hit.addEventListener("blur", hide);
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); return; }
+        const row = hit.dataset.row, col = Number(hit.dataset.col);
+        let to = null;
+        if (row !== undefined && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          const r2 = Number(row) + (e.key === "ArrowDown" ? 1 : -1);
+          const inRow = hits.filter((h) => Number(h.dataset.row) === r2);
+          to = inRow.find((h) => Number(h.dataset.col) === col) || inRow[inRow.length - 1];
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = hits[i + 1];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = hits[i - 1];
+        else if (e.key === "Home") to = hits[0];
+        else if (e.key === "End") to = hits[hits.length - 1];
+        else return;
+        e.preventDefault(); go(hit, to);
+      });
+    });
+    card.addEventListener("pointerleave", hide);
+  }
+  const replay = (root) => { if (!root || !root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+  document.querySelectorAll("[data-chart]").forEach(setup);
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => replay(document.getElementById(b.dataset.replay))));
+  return { setup, replay };
+})();
+
+</script>
+</body>
+</html>

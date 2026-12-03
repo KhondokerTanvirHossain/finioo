@@ -1,0 +1,56 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--page); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--page); }
+  .cover svg { position: absolute; inset: 0; width: 960px; height: 288px; }
+  .forest { fill: var(--brand-forest); }
+  .ember { fill: var(--brand-ember); }
+  .sage { fill: var(--brand-sage); }
+  .sand { fill: var(--brand-sand); }
+  .tile { rx: var(--radius-14); }
+  .lens { fill: none; stroke: var(--brand-cream); stroke-width: var(--space-12); }
+  .pupil { fill: var(--brand-cream); }
+  .bridge { fill: var(--brand-ember); rx: var(--radius-6); }
+  .ring-sm { fill: none; stroke: var(--brand-forest); stroke-width: var(--space-6); }
+  .text { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .name { font: 700 120px/0.92 var(--font-display); letter-spacing: -0.04em; color: var(--fg); margin: 0; }
+  .tag { font: 400 14px/1.4 var(--font-sans); color: var(--fg-2); margin: 10px 0 0 4px; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg viewBox="0 0 960 288" aria-hidden="true">
+    <!-- blocks: brand-forest 232x320 slab (bleeds top/bottom), brand-ember 216x152, brand-sage 104x96, brand-sand 96x96; radius-14 -->
+    <!-- arrangement: one tall slab with satellites, staggered right of x=480 -->
+    <!-- pattern: literal motif (the fox's lenses), two lens rings built from discs on the slab, plus small rings on the ember block; chosen because the glasses are Finioo's whole identity -->
+    <!-- steps and radii: gap space-16, lens stroke space-12, small ring stroke space-6, radius-14 tiles, radius-6 bridge -->
+    <rect class="forest tile" x="488" y="-16" width="232" height="320"/>
+    <rect class="ember tile" x="736" y="24" width="200" height="152"/>
+    <rect class="sage tile" x="736" y="192" width="96" height="96"/>
+    <rect class="sand tile" x="848" y="192" width="88" height="96"/>
+    <circle class="lens" cx="552" cy="150" r="40"/>
+    <circle class="lens" cx="656" cy="150" r="40"/>
+    <circle class="pupil" cx="562" cy="152" r="12"/>
+    <circle class="pupil" cx="646" cy="152" r="12"/>
+    <rect class="bridge" x="586" y="141" width="36" height="14"/>
+    <circle class="ring-sm" cx="784" cy="72" r="22"/>
+    <circle class="ring-sm" cx="840" cy="72" r="22"/>
+    <circle class="ring-sm" cx="896" cy="72" r="22"/>
+    <circle class="ring-sm" cx="784" cy="128" r="22"/>
+    <circle class="ring-sm" cx="840" cy="128" r="22"/>
+    <circle class="ring-sm" cx="896" cy="128" r="22"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">Finioo</h1>
+    <p class="tag">An AI co-pilot for founders' business models.</p>
+  </div>
+</div>
+</body>
+</html>

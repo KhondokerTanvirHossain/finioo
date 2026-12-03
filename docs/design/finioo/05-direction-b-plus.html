@@ -1,0 +1,2235 @@
+<meta charset="utf-8">
+<title>Finioo Direction B Plus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+/* Direction B Plus · Apple calm with five borrowed ideas. Light-first; every colour is a token.
+   Each graft is switched by a class on <html>: graft-focus, graft-hero, graft-figfont, graft-motion, graft-keys. */
+:root {
+  --page: #f5f5f3;
+  --canvas: #f3f3f1;
+  --surface: #ffffff;
+  --surface-2: #fafaf9;
+  --fg: #1d1d1f;
+  --fg-2: #6b6b70;
+  --fg-3: #737378;
+  --sep: rgba(60, 60, 67, 0.14);
+  --sep-strong: rgba(60, 60, 67, 0.26);
+  --fill: rgba(118, 118, 128, 0.12);
+  --fill-2: rgba(118, 118, 128, 0.07);
+  --fill-press: rgba(118, 118, 128, 0.2);
+  --seg-thumb: #ffffff;
+  --material: rgba(248, 248, 246, 0.66);
+  --material-solid: #f1f1ef;
+  --toolbar: rgba(252, 252, 251, 0.74);
+  --toolbar-solid: #fbfbfa;
+  --pop: rgba(255, 255, 255, 0.82);
+  --pop-solid: #ffffff;
+  --bubble: #ffffff;
+  --hi: rgba(255, 255, 255, 0.4);
+  --scrim: rgba(20, 20, 22, 0.18);
+  --ember: #f08223;
+  --ember-press: #e3741a;
+  --ember-soft: rgba(240, 130, 35, 0.14);
+  --on-ember: #1c1107;
+  --forest: #1f4d3a;
+  --risk: #d0342b;
+  --risk-soft: rgba(208, 52, 43, 0.08);
+  --caution: #bf4517;
+  --pos: #2b7a4b;
+  --focus: #1d1d1f;
+  --fig: #0b0b0c;          /* graft 1: figure ink, a step stronger than --fg */
+  --chart-bar: #3a3a3c;
+  --chart-area: #1d1d1f;
+  --c1: #2c2c2e; --c2: #545458; --c3: #7c7c80; --c4: #a3a3a8; --c5: #c7c7cc; --c6: #e0e0e4;
+  --wall-1: rgba(167, 196, 160, 0.55);
+  --wall-2: #f1efe9;
+  --wall-3: rgba(240, 130, 35, 0.10);
+  --bezel: #1c1c1e;
+  --bezel-edge: #48484a;
+  --base: #d4d4d7;
+  --base-2: #b6b6ba;
+  --shadow-sm: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.06), 0 12px 30px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 10px 24px rgba(0, 0, 0, 0.10), 0 30px 70px rgba(0, 0, 0, 0.16);
+  --shadow-thumb: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.10);
+  --shadow-device: 0 2px 4px rgba(0, 0, 0, 0.08), 0 30px 60px -20px rgba(0, 0, 0, 0.35);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", "Helvetica Neue", system-ui, "Segoe UI", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Figtree", "Helvetica Neue", system-ui, "Segoe UI", sans-serif;
+  --font-bn: "Hind Siliguri", "Noto Sans Bengali", "Bangla Sangam MN", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* graft 3: figures only, as in Direction C */
+  --font-fig: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Figtree", system-ui, "Segoe UI", sans-serif;
+  /* graft 4: Direction C's easing for count-ups and draw-ins */
+  --ease-c: cubic-bezier(.22, .9, .24, 1);
+  --ease-draw: cubic-bezier(.35, .1, .2, 1);
+
+  /* Springs: damping 0.72 (digits, popovers) and 0.88 (surfaces) */
+  --spring: linear(0, 0.0417, 0.1428, 0.2738, 0.4138, 0.5487, 0.6699, 0.7729, 0.8562, 0.9206, 0.9679, 1.0006, 1.0214, 1.033, 1.0379, 1.038, 1.0352, 1.0306, 1.0253, 1.02, 1.015, 1.0107, 1.0071, 1.0043, 1.0021, 1.0006, 0.9995, 0.9989, 0.9986, 0.9985, 0.9986, 0.9987, 0.9989, 0.9991, 0.9993, 0.9995, 1);
+  --spring-soft: linear(0, 0.051, 0.1661, 0.3048, 0.4435, 0.5692, 0.6765, 0.7639, 0.8325, 0.8848, 0.9235, 0.9513, 0.9707, 0.9838, 0.9923, 0.9976, 1.0007, 1.0022, 1.0029, 1.0029, 1.0027, 1.0023, 1.0019, 1.0015, 1.0012, 1.0009, 1.0006, 1.0004, 1);
+  --rh: 1.25em;
+}
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root { --spring: cubic-bezier(0.34, 1.32, 0.64, 1); --spring-soft: cubic-bezier(0.25, 1.08, 0.5, 1); }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0f1010; --canvas: #141415; --surface: #1f1f21; --surface-2: #242426;
+  --fg: #f5f5f7; --fg-2: #a1a1a6; --fg-3: #8e8e93;
+  --sep: rgba(235, 235, 245, 0.11); --sep-strong: rgba(235, 235, 245, 0.2);
+  --fill: rgba(118, 118, 128, 0.26); --fill-2: rgba(118, 118, 128, 0.14); --fill-press: rgba(118, 118, 128, 0.36);
+  --seg-thumb: #5b5b5f;
+  --material: rgba(30, 30, 32, 0.62); --material-solid: #1c1c1e;
+  --toolbar: rgba(24, 24, 26, 0.72); --toolbar-solid: #19191b;
+  --pop: rgba(44, 44, 46, 0.82); --pop-solid: #2c2c2e;
+  --bubble: #2c2c2e; --hi: rgba(255, 255, 255, 0.28); --scrim: rgba(0, 0, 0, 0.42);
+  --ember-press: #f7943d; --ember-soft: rgba(240, 130, 35, 0.2);
+  --risk: #ff6a5e; --risk-soft: rgba(255, 106, 94, 0.1); --caution: #ff8d66; --pos: #4fc487;
+  --focus: #f5f5f7; --fig: #ffffff; --chart-bar: #c7c7cc; --chart-area: #f5f5f7;
+  --c1: #f2f2f7; --c2: #c7c7cc; --c3: #98989d; --c4: #6e6e73; --c5: #4a4a4e; --c6: #38383b;
+  --wall-1: rgba(31, 77, 58, 0.6); --wall-2: #121513; --wall-3: rgba(240, 130, 35, 0.08);
+  --bezel: #2a2a2c; --bezel-edge: #4a4a4d; --base: #3a3a3d; --base-2: #262628;
+  --shadow-sm: 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.5), 0 34px 80px rgba(0, 0, 0, 0.5);
+  --shadow-thumb: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-device: 0 2px 4px rgba(0, 0, 0, 0.4), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --page: #0f1010; --canvas: #141415; --surface: #1f1f21; --surface-2: #242426;
+  --fg: #f5f5f7; --fg-2: #a1a1a6; --fg-3: #8e8e93;
+  --sep: rgba(235, 235, 245, 0.11); --sep-strong: rgba(235, 235, 245, 0.2);
+  --fill: rgba(118, 118, 128, 0.26); --fill-2: rgba(118, 118, 128, 0.14); --fill-press: rgba(118, 118, 128, 0.36);
+  --seg-thumb: #5b5b5f;
+  --material: rgba(30, 30, 32, 0.62); --material-solid: #1c1c1e;
+  --toolbar: rgba(24, 24, 26, 0.72); --toolbar-solid: #19191b;
+  --pop: rgba(44, 44, 46, 0.82); --pop-solid: #2c2c2e;
+  --bubble: #2c2c2e; --hi: rgba(255, 255, 255, 0.28); --scrim: rgba(0, 0, 0, 0.42);
+  --ember-press: #f7943d; --ember-soft: rgba(240, 130, 35, 0.2);
+  --risk: #ff6a5e; --risk-soft: rgba(255, 106, 94, 0.1); --caution: #ff8d66; --pos: #4fc487;
+  --focus: #f5f5f7; --fig: #ffffff; --chart-bar: #c7c7cc; --chart-area: #f5f5f7;
+  --c1: #f2f2f7; --c2: #c7c7cc; --c3: #98989d; --c4: #6e6e73; --c5: #4a4a4e; --c6: #38383b;
+  --wall-1: rgba(31, 77, 58, 0.6); --wall-2: #121513; --wall-3: rgba(240, 130, 35, 0.08);
+  --bezel: #2a2a2c; --bezel-edge: #4a4a4d; --base: #3a3a3d; --base-2: #262628;
+  --shadow-sm: 0 0 0 0.5px rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 28px rgba(0, 0, 0, 0.5), 0 34px 80px rgba(0, 0, 0, 0.5);
+  --shadow-thumb: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-device: 0 2px 4px rgba(0, 0, 0, 0.4), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--fg); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+html.theming body, html.theming body * { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important; }
+:lang(bn) { font-family: var(--font-bn); --rh: 1.5em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+kbd { font: 500 0.86em/1 var(--font); color: var(--fg-3); }
+.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Material: translucent with a solid fallback */
+.glass { background: var(--g, var(--material)); -webkit-backdrop-filter: blur(var(--gb, 24px)) saturate(1.8); backdrop-filter: blur(var(--gb, 24px)) saturate(1.8); }
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--gs, var(--material-solid)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) { :root { --sep: var(--fg-3); } .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gs, var(--material-solid)); } }
+
+/* ---------- Page ---------- */
+.page { max-width: 1400px; margin: 0 auto; padding-block: 0 88px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.pbar { --g: var(--toolbar); --gs: var(--toolbar-solid); position: sticky; top: 0; z-index: 80; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-bottom: 0.5px solid var(--sep); }
+.pbar-in { max-width: 1368px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand svg { height: 20px; width: auto; color: var(--fg); flex: none; }
+.brand span { font-size: 13px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hero { padding-top: 56px; display: grid; gap: 14px; }
+.eyebrow { font: 600 12px/1.2 var(--font); color: var(--fg-2); letter-spacing: 0.01em; }
+h1 { font: 700 clamp(40px, 6vw, 64px)/1.02 var(--font-display); letter-spacing: -0.035em; margin: 0; }
+.lead { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; color: var(--fg-2); max-width: 62ch; margin: 0; letter-spacing: -0.01em; }
+.lead b { color: var(--fg); font-weight: 600; }
+.spec { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; margin-top: 26px; }
+.types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tcard { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 16px 16px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.tcard .k { font: 600 12px/1 var(--font); color: var(--fg-2); }
+.tcard .spc { font: 600 26px/1.15 var(--font-display); letter-spacing: -0.02em; min-height: 62px; display: flex; align-items: flex-end; }
+.tcard .spc.bn { font-family: var(--font-bn); letter-spacing: 0; font-weight: 600; }
+.tcard p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--fg-2); }
+.tcard .btn { justify-self: start; }
+.tokens { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 6px 0; display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+.tok { display: flex; align-items: center; gap: 10px; padding: 7px 14px; min-width: 0; }
+.tok i { width: 22px; height: 22px; border-radius: 6px; flex: none; box-shadow: inset 0 0 0 0.5px var(--sep-strong); }
+.tok b { font-weight: 500; font-size: 13px; display: block; line-height: 1.2; }
+.tok code { font: 11px/1.2 var(--mono); color: var(--fg-3); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tok > span { min-width: 0; }
+
+.stage { margin-top: 64px; }
+.stage-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
+h2.sec { font: 700 28px/1.1 var(--font-display); letter-spacing: -0.025em; margin: 0 0 4px; }
+.stage-head p { margin: 0; color: var(--fg-2); font-size: 14px; }
+.hscroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.hscroll::-webkit-scrollbar { display: none; }
+.stage-ctl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin: 18px 0 18px; }
+.ctl-label { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13px; color: var(--fg-2); }
+.scene-cap { font-size: 14px; color: var(--fg-2); margin: 0; min-height: 21px; }
+.scene-cap b { color: var(--fg); font-weight: 600; }
+
+.viewport { width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 0 30px; overscroll-behavior-x: contain; }
+.sizer { position: relative; margin: 0 auto; }
+.laptop { position: absolute; top: 0; left: 0; transform-origin: 0 0; width: 1376px; }
+.lid { width: 1312px; margin: 0 auto; background: var(--bezel); border-radius: 22px 22px 8px 8px; padding: 16px 16px 22px; box-shadow: inset 0 0 0 1px var(--bezel-edge), var(--shadow-device); position: relative; }
+.lid::before { content: ""; position: absolute; top: 6px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--bezel-edge); }
+.screen { position: relative; width: 1280px; height: 800px; overflow: hidden; border-radius: 6px; background: var(--canvas); color: var(--fg); font-size: 14px; }
+.base { height: 14px; border-radius: 0 0 16px 16px / 0 0 12px 12px; background: linear-gradient(var(--base), var(--base-2)); position: relative; }
+.base::before { content: ""; position: absolute; left: 50%; top: 0; width: 140px; margin-left: -70px; height: 6px; border-radius: 0 0 8px 8px; background: var(--base-2); }
+.scroll-note { display: none; font-size: 12.5px; color: var(--fg-3); margin: -18px 0 0; }
+.viewport.scrolls + .scroll-note { display: block; }
+
+/* ---------- Segmented control ---------- */
+.seg { position: relative; display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; isolation: isolate; flex: none; }
+.seg button { position: relative; z-index: 1; border: 0; background: transparent; color: var(--fg); font: 500 13px/1 var(--font); height: 28px; padding: 0 13px; border-radius: 7px; cursor: pointer; white-space: nowrap; transition: transform 0.1s ease-out, color 0.2s; }
+.seg button:active:not([aria-disabled="true"]) { transform: scale(0.96); }
+.seg button[aria-disabled="true"] { color: var(--fg-3); cursor: not-allowed; }
+.seg button:not([aria-selected="true"]):not([aria-pressed="true"]):not([aria-disabled="true"]):hover { color: var(--fg-2); }
+.seg .thumb { position: absolute; z-index: 0; top: 2px; left: 0; height: calc(100% - 4px); border-radius: 7px; background: var(--seg-thumb); box-shadow: var(--shadow-thumb); transition: transform 0.6s var(--spring), width 0.6s var(--spring); }
+.seg .thumb.nt { transition: none; }
+.seg.sm button { height: 24px; font-size: 12px; padding: 0 10px; border-radius: 6px; }
+.seg.sm .thumb { border-radius: 6px; }
+
+/* ---------- Buttons, tags, tooltips ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 7px; border: 0; background: var(--fill); color: var(--fg); font: 500 13px/1 var(--font); cursor: pointer; white-space: nowrap; transition: transform 0.12s ease-out, background-color 0.15s; }
+.btn:hover { background: var(--fill-press); }
+.btn:active { transform: scale(0.96); }
+.btn.primary { background: var(--ember); color: var(--on-ember); font-weight: 600; box-shadow: inset 0 0.5px 0 var(--hi), var(--shadow-sm); }
+.btn.primary:hover { background: var(--ember-press); }
+.btn.lg { height: 32px; padding: 0 15px; font-size: 13.5px; border-radius: 8px; }
+.btn.sm { height: 24px; padding: 0 9px; font-size: 12px; border-radius: 6px; }
+.btn.ghost { background: transparent; }
+.btn.ghost:hover { background: var(--fill); }
+.btn kbd { margin-left: 2px; }
+.ibtn { width: 30px; height: 30px; border-radius: 8px; border: 0; background: transparent; color: var(--fg-2); display: inline-grid; place-items: center; cursor: pointer; transition: background-color 0.15s, transform 0.12s ease-out; }
+.ibtn:hover { background: var(--fill); color: var(--fg); }
+.ibtn:active { transform: scale(0.92); }
+.link { border: 0; background: none; padding: 0; color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sep-strong); text-underline-offset: 3px; cursor: pointer; }
+.link:hover { text-decoration-color: var(--fg); }
+
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border-radius: 6px; font: 600 11px/1 var(--font); letter-spacing: 0.01em; background: var(--fill-2); color: var(--fg-2); white-space: nowrap; vertical-align: middle; }
+.tag.ai { background: var(--ember-soft); color: var(--fg); }
+.tag.ai svg { width: 17px; height: 9px; color: var(--fg); }
+.tag.act { background: var(--fill); color: var(--fg); }
+.tag.act::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); }
+.tag.fc { background: transparent; box-shadow: inset 0 0 0 1px var(--sep-strong); }
+.tag.fc::before { content: ""; width: 6px; height: 6px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--fg-2); }
+.tag.risk { background: var(--risk-soft); color: var(--risk); }
+.tag.ex { background: var(--fill); color: var(--fg-2); }
+
+[data-tip] { position: relative; }
+[data-tip]::after { content: attr(data-tip); position: absolute; z-index: 90; top: calc(100% + 8px); left: 50%; transform: translate(-50%, -3px) scale(0.96); white-space: nowrap; font: 500 11.5px/1 var(--font); letter-spacing: 0; color: var(--fg); background: var(--pop-solid); padding: 7px 9px; border-radius: 7px; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transition: opacity 0.12s ease, transform 0.45s var(--spring); }
+[data-tip].up::after { top: auto; bottom: calc(100% + 8px); transform: translate(-50%, 3px) scale(0.96); }
+[data-tip].left::after { left: auto; right: 0; transform: translate(0, -3px) scale(0.96); }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0) scale(1); transition-delay: 0.35s; }
+[data-tip].left:hover::after, [data-tip].left:focus-visible::after { transform: none; }
+
+/* ---------- App shell (inside the frame) ---------- */
+.scene { position: absolute; inset: 0; display: grid; grid-template-columns: 372px minmax(0, 1fr); opacity: 0; visibility: hidden; transform: scale(0.985); transition: opacity 0.3s ease, transform 0.6s var(--spring-soft), visibility 0s linear 0.3s; }
+.scene.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.6s var(--spring-soft), visibility 0s; }
+
+.chat { position: relative; overflow: hidden; isolation: isolate; border-right: 0.5px solid var(--sep); }
+.wall { position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 38% at 0% 0%, var(--wall-1), transparent 70%), radial-gradient(60% 40% at 110% 60%, var(--wall-3), transparent 70%), radial-gradient(80% 50% at 20% 110%, var(--wall-1), transparent 70%), var(--wall-2); }
+.chat-mat { --gb: 40px; position: absolute; inset: 0; z-index: -1; }
+.chat-h { --g: var(--toolbar); --gs: var(--toolbar-solid); --gb: 20px; position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 60px; display: flex; align-items: center; gap: 11px; padding: 0 12px 0 16px; border-bottom: 0.5px solid var(--sep); }
+.chat-h .who { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.chat-h .who b { font: 600 14px/1.2 var(--font); }
+.chat-h .who span { font-size: 12px; line-height: 1.2; color: var(--fg-2); white-space: nowrap; }
+.msgs { position: absolute; inset: 0; overflow-y: auto; padding: 76px 18px 112px; scrollbar-width: thin; scrollbar-color: var(--fill-press) transparent; }
+.m { margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+.m.fin { padding-right: 18px; }
+.m.you { margin-left: auto; width: fit-content; max-width: 84%; background: var(--bubble); padding: 8px 13px; border-radius: 18px 18px 6px 18px; box-shadow: var(--shadow-sm); }
+.m-meta { display: block; font: 500 11px/1.2 var(--font); color: var(--fg-3); margin-bottom: 4px; letter-spacing: 0.01em; }
+.m[lang="bn"] { font-size: 15px; line-height: 1.6; }
+.ctx { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--fg-2); margin: 0 0 16px; padding: 9px 12px; background: var(--fill-2); border-radius: 10px; }
+.ctx b { color: var(--fg); font-weight: 600; }
+.ctx .ic { margin-top: 1px; }
+.ctx .tag { margin-top: 6px; }
+
+.ccard { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 14px; margin: 0 0 14px; }
+.ccard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ccard .lbl { font-size: 12px; color: var(--fg-2); }
+.propose-v { display: flex; align-items: baseline; gap: 6px; margin: 10px 0 2px; }
+.propose-v .big { font: 600 34px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.propose-v .u { color: var(--fg-2); font-size: 14px; }
+.range { position: relative; height: 34px; margin: 6px 2px 2px; }
+.range .tr { position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: var(--fill); }
+.range .band { position: absolute; top: 9px; height: 4px; border-radius: 2px; background: var(--fg-3); left: 14.29%; width: 71.43%; }
+.range .dot { position: absolute; top: 4px; left: 42.86%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 3.5px var(--fg) inset, var(--shadow-sm); }
+.range .rl0, .range .rl1 { position: absolute; top: 20px; font-size: 11px; color: var(--fg-3); font-variant-numeric: tabular-nums; transform: translateX(-50%); }
+.range .rl0 { left: 14.29%; } .range .rl1 { left: 85.71%; }
+.src { font-size: 12px; color: var(--fg-2); line-height: 1.45; margin: 4px 0 12px; }
+.btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.accepted { display: none; align-items: center; gap: 8px; font-size: 13px; }
+.accepted .ok { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--pos); }
+.propose.is-used .btns { display: none; }
+.propose.is-used .accepted { display: flex; }
+
+.change-h { display: flex; align-items: center; gap: 9px; }
+.change-h .ok { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--pos); flex: none; transition: color 0.3s; }
+.change.is-undone .change-h .ok { color: var(--fg-3); }
+.change-h b { font-weight: 600; font-size: 14px; flex: 1; }
+.change-h time { font-size: 11.5px; color: var(--fg-3); }
+.change ul { list-style: none; padding: 0; margin: 10px 0 0; border-radius: 10px; background: var(--fill-2); }
+.change li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 11px; font-size: 13px; transition: opacity 0.3s; }
+.change li + li { border-top: 0.5px solid var(--sep); }
+.change li span { color: var(--fg-2); }
+.change li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.change.is-undone li { opacity: 0.5; }
+.change.is-undone li b { text-decoration: line-through; text-decoration-color: var(--fg-3); }
+.change .btns { margin-top: 12px; justify-content: space-between; }
+.chg-note { font-size: 12px; color: var(--fg-3); }
+
+.rec-c { display: grid; gap: 4px; padding: 12px 14px; }
+.rec-c + .rec-c { border-top: 0.5px solid var(--sep); }
+.rec-c b { font-weight: 600; font-size: 13.5px; }
+.rec-c p { margin: 0; font-size: 12.5px; color: var(--fg-2); line-height: 1.45; }
+.rec-c .btns { margin-top: 6px; }
+.ccard.flush { padding: 0; overflow: hidden; }
+
+.composer { --g: var(--pop); --gs: var(--pop-solid); position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 6px; padding: 7px 7px 7px 14px; border-radius: 16px; box-shadow: var(--shadow-md); transition: box-shadow 0.2s; }
+.composer:focus-within { box-shadow: var(--shadow-md), 0 0 0 2px var(--focus); }
+.composer input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: 14px/1.4 var(--font); outline: none; height: 30px; }
+.composer input::placeholder { color: var(--fg-3); }
+.composer .ib { width: 30px; height: 30px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--fill); color: var(--fg-2); cursor: pointer; flex: none; position: relative; transition: transform 0.12s ease-out, background-color 0.2s, color 0.2s; }
+.composer .ib:active { transform: scale(0.9); }
+.composer .send.on { background: var(--ember); color: var(--on-ember); }
+.composer .wave { display: none; align-items: center; gap: 3px; flex: 1; height: 30px; font-size: 13px; color: var(--fg-2); }
+.composer .wave i { width: 3px; height: 14px; border-radius: 2px; background: var(--fg); animation: wv 0.9s ease-in-out infinite; }
+.composer .wave i:nth-child(2) { animation-delay: 0.12s; } .composer .wave i:nth-child(3) { animation-delay: 0.24s; } .composer .wave i:nth-child(4) { animation-delay: 0.36s; } .composer .wave i:nth-child(5) { animation-delay: 0.48s; }
+.composer .wave span { margin-left: 8px; }
+@keyframes wv { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.composer.listening input { display: none; }
+.composer.listening .wave { display: flex; }
+.composer.listening .mic { background: var(--ember); color: var(--on-ember); }
+.composer.listening .mic::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 2px var(--ember); opacity: 0.5; animation: halo 1.4s ease-out infinite; }
+@keyframes halo { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.35); opacity: 0; } }
+
+/* Panel */
+.panel { position: relative; overflow: hidden; background: var(--canvas); }
+.ptool { --g: var(--toolbar); --gs: var(--toolbar-solid); --gb: 20px; position: absolute; top: 0; left: 0; right: 0; z-index: 5; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 20px; border-bottom: 0.5px solid var(--sep); }
+.proj { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+.proj b { font: 600 13.5px/1.2 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptool .tabs { flex: none; }
+.ptool .right { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; justify-content: flex-end; }
+.pscroll { position: absolute; inset: 0; overflow-y: auto; padding: 76px 28px 28px; scrollbar-width: thin; scrollbar-color: var(--fill-press) transparent; }
+.p-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.p-head h2 { font: 700 26px/1.15 var(--font-display); letter-spacing: -0.024em; margin: 0; }
+.p-head h2 .u { font-weight: 500; color: var(--fg-2); letter-spacing: -0.01em; font-size: 20px; }
+.p-head .sub { font-size: 13px; color: var(--fg-2); margin-top: 4px; }
+.progress { display: grid; gap: 7px; justify-items: end; font-size: 12.5px; color: var(--fg-2); }
+.progress b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pbar-t { width: 180px; height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.pbar-t i { display: block; height: 100%; width: 100%; border-radius: 3px; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.1s var(--spring-soft) 0.2s; }
+.is-on .pbar-t i { transform: scaleX(0.4); }
+.live { display: inline-flex; align-items: center; gap: 6px; }
+.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pos); animation: livep 2s ease-in-out infinite; }
+@keyframes livep { 50% { opacity: 0.3; } }
+
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 14px; }
+.kpis.k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi { position: relative; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 13px 16px 14px; outline-offset: 3px; transition: box-shadow 0.25s ease, transform 0.5s var(--spring); }
+.kpi:hover { box-shadow: var(--shadow-md); }
+.kpi-l { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--fg-2); }
+.kpi-l .q { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font: 600 10px/1 var(--font); color: var(--fg-3); box-shadow: inset 0 0 0 1px var(--sep-strong); opacity: 0; transition: opacity 0.2s; }
+.kpi:hover .q, .kpi:focus-visible .q { opacity: 1; }
+.kpi-v { font: 600 32px/1.2 var(--font-display); letter-spacing: -0.022em; margin-top: 4px; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.kpi-v .cur { font-weight: 500; margin-right: 1px; }
+.kpi-v .u { font-size: 16px; font-weight: 500; color: var(--fg-2); margin-left: 4px; letter-spacing: 0; }
+.kpi-v.md { font-size: 24px; }
+.kpi-s { font-size: 12.5px; color: var(--fg-2); margin-top: 3px; line-height: 1.4; }
+.kpi-s + .kpi-s { margin-top: 1px; }
+.d { font-weight: 600; font-variant-numeric: tabular-nums; }
+.d.good { color: var(--pos); } .d.bad { color: var(--caution); } .d.flat { color: var(--fg-3); } .d.risk { color: var(--risk); }
+.hint { --g: var(--pop); --gs: var(--pop-solid); position: absolute; z-index: 40; left: 8px; top: calc(100% + 8px); width: 268px; padding: 11px 13px 12px; border-radius: 12px; box-shadow: var(--shadow-lg); font-size: 12.5px; line-height: 1.45; color: var(--fg); opacity: 0; transform: translateY(-6px) scale(0.95); transform-origin: 28px 0; pointer-events: none; transition: opacity 0.14s ease, transform 0.5s var(--spring); }
+.hint::before { content: ""; position: absolute; top: -5px; left: 22px; width: 10px; height: 10px; background: var(--pop-solid); transform: rotate(45deg); border-radius: 2px 0 0 0; }
+.hint b { display: block; font-weight: 600; margin-bottom: 3px; }
+.hint .f { display: block; font: 11.5px/1.45 var(--mono); color: var(--fg-2); margin: 4px 0; }
+.hint .s { display: block; color: var(--fg-2); }
+.kpi:hover .hint, .kpi:focus-visible .hint { opacity: 1; transform: none; transition-delay: 0.15s; }
+.kpis .kpi:last-child .hint { left: auto; right: 8px; transform-origin: calc(100% - 28px) 0; }
+.kpis .kpi:last-child .hint::before { left: auto; right: 22px; }
+
+.card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 14px 18px 16px; margin-bottom: 14px; }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.card-h h3 { font: 600 14px/1.3 var(--font); margin: 0; }
+.card-h .meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--fg-3); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.cols.wide-r { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.cols > .card { margin-bottom: 0; }
+
+.gl-h { display: flex; justify-content: space-between; align-items: baseline; font: 600 13px/1.2 var(--font); color: var(--fg-2); margin: 0 4px 8px; }
+.gl-h small { font-weight: 500; font-size: 12px; color: var(--fg-3); }
+.glist { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-sm); overflow: hidden; }
+.glist li { position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 14px; min-height: 42px; }
+.glist li + li::before { content: ""; position: absolute; top: 0; left: 54px; right: 0; height: 0.5px; background: var(--sep); }
+.glist.noico li + li::before { left: 14px; }
+.glist .ico { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; background: var(--fill); color: var(--fg-2); flex: none; }
+.glist .ico.ok { color: var(--pos); }
+.glist .ico.warn { color: var(--caution); }
+.glist .t { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+.glist .t b { font-weight: 600; display: block; }
+.glist .t span { color: var(--fg-2); font-size: 12.5px; }
+.glist .v { font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.glist .v.strong { color: var(--fg); font-weight: 500; }
+.glist .chev { color: var(--fg-3); width: 14px; height: 14px; }
+.glist li.tap { cursor: pointer; transition: background-color 0.15s; }
+.glist li.tap:hover { background: var(--fill-2); }
+.glist li.new { overflow: hidden; transition: max-height 0.55s var(--spring-soft), min-height 0.55s var(--spring-soft), padding 0.55s var(--spring-soft), opacity 0.25s; max-height: 70px; }
+.glist li.new.gone { max-height: 0; min-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; }
+.glist .shim { display: block; height: 8px; width: 60%; border-radius: 4px; background: linear-gradient(90deg, var(--fill-2), var(--fill), var(--fill-2)); background-size: 200% 100%; animation: shim 1.6s linear infinite; margin-top: 5px; }
+@keyframes shim { to { background-position: -200% 0; } }
+
+.rec { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 14px 16px; position: relative; }
+.rec + .rec::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 0.5px; background: var(--sep); }
+.rec .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); font: 600 12px/1 var(--font); color: var(--fg-2); font-variant-numeric: tabular-nums; margin-top: 1px; }
+.rec b { font-weight: 600; font-size: 14px; display: block; letter-spacing: -0.005em; }
+.rec p { margin: 3px 0 0; font-size: 12.5px; color: var(--fg-2); line-height: 1.45; }
+.rec .imp { display: inline-flex; margin-top: 8px; gap: 6px; }
+.rec .btn { margin-top: 1px; }
+
+/* Gauge */
+.gauge { padding: 14px 18px 12px; }
+.gauge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; }
+.gauge-top b { font-weight: 600; }
+.gauge-top .short { color: var(--caution); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gtrack { position: relative; height: 8px; border-radius: 4px; background: var(--fill); margin: 14px 0 6px; }
+.gfill { position: absolute; inset: 0; border-radius: 4px; background: var(--fg); transform-origin: 0 50%; transition: transform 0.8s var(--spring); }
+.gknob-w { position: absolute; inset: 0; transition: transform 0.8s var(--spring); pointer-events: none; }
+.gknob { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 3.5px var(--fg), var(--shadow-sm); }
+.gsafe { position: absolute; top: -6px; bottom: -6px; left: 75%; width: 0; border-left: 1.5px dashed var(--fg-2); }
+.gscale { position: relative; height: 14px; font-size: 11px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.gscale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.gscale span:first-child { transform: none; } .gscale span:last-child { transform: translateX(-100%); }
+.gscale .safe { color: var(--fg-2); font-weight: 600; }
+
+/* Charts */
+.chart { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+.chart .grid { stroke: var(--sep); stroke-width: 1; }
+.chart .ax { fill: var(--fg-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .lbl { fill: var(--fg); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.chart .lbl.r { fill: var(--risk); }
+.chart .lbl.in { fill: var(--surface); stroke: none; }
+.chart .lbl.m { fill: var(--fg-2); font-weight: 500; }
+.chart .bar { fill: var(--chart-bar); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); }
+.chart .bar.r { fill: var(--risk); }
+.is-on .chart .bar { transform: scaleY(1); transition: transform 0.8s var(--spring) calc(var(--i) * 45ms + 150ms); }
+.chart .min { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .band { fill: var(--risk-soft); }
+.chart .bandl { fill: var(--risk); font-size: 11px; font-weight: 600; }
+.chart .line { fill: none; stroke: var(--fg); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-on .chart .line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.2s; }
+.chart .area { opacity: 0; }
+.is-on .chart .area { opacity: 1; transition: opacity 0.8s ease 1s; }
+.chart .pt { fill: var(--fg); stroke: var(--surface); stroke-width: 2.5; }
+.chart .pt.hollow { fill: var(--surface); stroke: var(--fg-2); stroke-width: 2; }
+.chart .zero { fill: var(--surface); stroke: var(--risk); stroke-width: 2.5; }
+.chart .fade-in { opacity: 0; }
+.is-on .chart .fade-in { opacity: 1; transition: opacity 0.5s ease 1.4s; }
+.chart .be { stroke: var(--fg-2); stroke-width: 1.25; stroke-dasharray: 4 4; }
+
+.stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; margin: 4px 0 12px; }
+.stack i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); }
+.is-on .stack i { transform: scaleX(1); transition: transform 0.7s var(--spring-soft) calc(var(--i) * 60ms + 200ms); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.legend div { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 30px; gap: 8px; align-items: center; font-size: 12.5px; padding: 5px 0; border-top: 0.5px solid var(--sep); }
+.legend div:nth-child(-n+2) { border-top: 0; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.legend b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.legend em { font-style: normal; color: var(--fg-3); font-variant-numeric: tabular-nums; text-align: right; }
+.legend span { line-height: 1.3; color: var(--fg-2); }
+.total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--sep-strong); font-size: 13px; }
+.total b { font-variant-numeric: tabular-nums; }
+
+.status { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 8px; background: var(--risk-soft); color: var(--risk); font-size: 12.5px; font-weight: 600; }
+
+/* Statement */
+.ctl-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -2px 0 14px; }
+.seg.off { opacity: 0.45; }
+.ctl-row .rate { margin-left: auto; font-size: 12px; color: var(--fg-3); opacity: 0; transition: opacity 0.3s; }
+.ctl-row .rate.on { opacity: 1; }
+.stmt { padding: 4px 6px 6px; }
+.stmt table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.stmt th, .stmt td { padding: 0 12px; height: 33px; text-align: right; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.stmt th:first-child, .stmt td:first-child { text-align: left; width: 40%; }
+.stmt thead th { height: 58px; vertical-align: bottom; padding-bottom: 9px; font-weight: 600; border-bottom: 0.5px solid var(--sep-strong); }
+.stmt thead th .yr { display: block; font: 600 15px/1.2 var(--font-display); margin-bottom: 5px; }
+.stmt thead th:first-child { font-weight: 500; color: var(--fg-3); font-size: 12px; }
+.stmt tbody tr { transition: background-color 0.15s; }
+.stmt tbody tr:hover { background: var(--fill-2); }
+.stmt tbody td { border-bottom: 0.5px solid var(--sep); }
+.stmt tbody tr:last-child td { border-bottom: 0; }
+.stmt tr.tot td { font-weight: 600; }
+.stmt tr.tot td:first-child { font-weight: 600; }
+.stmt tr.pre td { border-bottom-color: var(--sep-strong); }
+.stmt tr.pct td { color: var(--fg-2); font-size: 12.5px; }
+.stmt tr.pct td:first-child { padding-left: 24px; }
+.stmt tr.net td { font-size: 14.5px; }
+.stmt tbody tr:first-child td, .stmt tbody tr:first-child:hover { background: transparent; }
+.stmt td.sel { position: relative; padding: 0 4px; }
+.cellbtn { width: 100%; height: 27px; border: 0; border-radius: 7px; background: var(--fill-2); color: var(--fg); font: 600 13.5px/1 var(--font); font-variant-numeric: tabular-nums; text-align: right; padding: 0 8px; cursor: pointer; box-shadow: inset 0 0 0 2px var(--fg); transition: transform 0.12s ease-out, box-shadow 0.2s; }
+.cellbtn[aria-expanded="false"] { box-shadow: inset 0 0 0 1px var(--sep-strong); font-weight: 500; }
+.cellbtn:active { transform: scale(0.97); }
+.checks { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 11px 16px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm); font-size: 13px; }
+.checks span { display: inline-flex; align-items: center; gap: 7px; }
+.checks .ic { color: var(--pos); }
+.checks .cnt { margin-left: auto; color: var(--fg-2); }
+.dim { transition: opacity 0.3s; }
+.dim.off { opacity: 0.35; }
+
+.pop { --g: var(--pop); --gs: var(--pop-solid); position: absolute; z-index: 30; top: calc(100% + 10px); left: 50%; width: 336px; margin-left: -168px; text-align: left; white-space: normal; padding: 14px 16px 14px; border-radius: 14px; box-shadow: var(--shadow-lg); font-size: 13px; line-height: 1.45; transform-origin: 50% -8px; transition: opacity 0.18s ease, transform 0.55s var(--spring), visibility 0s; }
+.pop[hidden] { display: block; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.92); pointer-events: none; transition: opacity 0.15s ease, transform 0.3s ease, visibility 0s linear 0.3s; }
+.pop::before { content: ""; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; background: var(--pop-solid); transform: rotate(45deg); border-radius: 3px 0 0 0; }
+.pop-h { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 10px; }
+.pop-h .eyebrow { font-size: 11px; color: var(--fg-3); margin-bottom: 2px; }
+.pop-h b { font: 600 16px/1.25 var(--font-display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.pop-sec { padding: 9px 0; border-top: 0.5px solid var(--sep); }
+.pop-sec .lbl { font: 600 11.5px/1.2 var(--font); color: var(--fg-2); margin-bottom: 6px; }
+.pop code { display: inline-block; font: 12.5px/1.4 var(--mono); padding: 4px 8px; border-radius: 6px; background: var(--fill-2); }
+.drv { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.drv li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+.drv li span { color: var(--fg-2); }
+.drv li b { font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; gap: 6px; align-items: center; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.pop-f { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 0.5px solid var(--sep); }
+.pop-f span { font-size: 11.5px; color: var(--fg-3); }
+
+/* Toast and sheet */
+.toast { --g: var(--pop); --gs: var(--pop-solid); position: absolute; z-index: 60; left: calc(372px + (100% - 372px) / 2); bottom: 22px; transform: translate(-50%, 20px) scale(0.96); opacity: 0; display: flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow-lg); font-size: 13px; white-space: nowrap; pointer-events: none; transition: opacity 0.2s ease, transform 0.6s var(--spring); }
+.toast.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast .ic { color: var(--fg-2); }
+.scrim { position: absolute; inset: 0; z-index: 70; background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s linear 0.25s; }
+.scrim.on { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+.sheet { position: absolute; z-index: 71; top: 56px; left: 50%; width: 460px; margin-left: -230px; background: var(--surface); border-radius: 0 0 14px 14px; box-shadow: var(--shadow-lg); padding: 20px 20px 16px; transform: translateY(-24px); opacity: 0; visibility: hidden; transition: transform 0.35s ease, opacity 0.2s ease, visibility 0s linear 0.35s; }
+.sheet.on { transform: none; opacity: 1; visibility: visible; transition: transform 0.6s var(--spring), opacity 0.2s ease; }
+.sheet h3 { font: 600 16px/1.25 var(--font-display); margin: 0 0 4px; }
+.sheet p { margin: 0 0 14px; font-size: 13px; color: var(--fg-2); }
+.sheet .glist { box-shadow: none; background: var(--fill-2); }
+.opt { cursor: pointer; outline-offset: -3px; border-radius: 10px; }
+.opt .chk { width: 18px; height: 18px; color: var(--fg); opacity: 0; transition: opacity 0.15s; }
+.opt[aria-checked="true"] .chk { opacity: 1; }
+.opt:hover { background: var(--fill-2); }
+.sheet .btns { justify-content: flex-end; margin-top: 16px; }
+
+/* ---------- Mascot (brand-kit geometry, ears off) ---------- */
+.mm { width: 46px; height: auto; overflow: visible; color: var(--fg); flex: none; }
+.mm .ring { fill: none; stroke: currentColor; stroke-width: 13; }
+.mm .bridge { fill: var(--ember); }
+.mm .pulse { fill: none; stroke: var(--ember); stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mm .pupils { transition: transform 380ms cubic-bezier(.3, 1.4, .5, 1); }
+.mm .pupil { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform 300ms cubic-bezier(.3, 1.4, .5, 1), opacity 160ms; }
+.mm .smile { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; opacity: 0; transition: opacity 160ms; }
+.mm .frame { transform-box: view-box; transform-origin: 120px 70px; }
+.mm[data-state="idle"] .pupil { animation: blink 4.4s infinite; }
+.mm[data-state="glance"] .pupils { transform: translate(11px, 3px); }
+.mm[data-state="glance"] .pupil { animation: blink 4.4s 1s infinite; }
+.mm[data-state="think"] .pupils { animation: think 2.6s ease-in-out infinite; }
+.mm[data-state="think"] .pupil { transform: scaleY(.42); }
+.mm[data-state="listen"] .pulse { animation: ring 1.6s ease-out infinite; }
+.mm[data-state="listen"] .pulse.p2 { animation-delay: .8s; }
+.mm[data-state="alert"] .pupil { transform: scale(1.45); }
+.mm[data-state="alert"] .frame { animation: hop 520ms cubic-bezier(.3, .7, .4, 1) 1; }
+.mm[data-state="happy"] .pupil { opacity: 0; }
+.mm[data-state="happy"] .smile { opacity: 1; }
+.mm[data-state="happy"] .frame { animation: hop 620ms cubic-bezier(.3, .7, .4, 1) 2; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 95.5% { transform: scaleY(.08) } }
+@keyframes think { 0%, 100% { transform: translate(-8px, -7px) } 50% { transform: translate(7px, -8px) } }
+@keyframes ring { 0% { opacity: .9; transform: scale(1) } 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes hop { 0%, 100% { transform: translateY(0) } 35% { transform: translateY(-8px) } 65% { transform: translateY(1px) } }
+.mm-status { transition: opacity 0.2s; }
+
+/* ---------- Rolling digits ---------- */
+.roll { white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.rl { white-space: nowrap; }
+.slot { position: relative; display: inline-block; line-height: var(--rh); clip-path: inset(0 -0.1em); contain: paint; }
+.slot .ph { visibility: hidden; }
+.strip { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; transition: transform 0.75s var(--spring); will-change: transform; }
+.strip span { display: block; height: var(--rh); line-height: var(--rh); }
+.wroll { display: inline-grid; clip-path: inset(-0.15em -0.2em); contain: paint; vertical-align: baseline; }
+.wroll .w { grid-area: 1 / 1; white-space: nowrap; transition: transform 0.65s var(--spring), opacity 0.3s ease; }
+
+/* ---------- Notes ---------- */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+.note { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 20px 22px; }
+.note h3 { font: 600 17px/1.25 var(--font-display); letter-spacing: -0.012em; margin: 0 0 10px; }
+.note ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
+.note li b { color: var(--fg); font-weight: 600; }
+.note kbd { color: var(--fg); background: var(--fill); padding: 2px 5px; border-radius: 4px; font-size: 12px; }
+footer.fine { margin-top: 36px; font-size: 12.5px; color: var(--fg-3); }
+
+/* =====================================================================
+   B PLUS · the comparison panel and the five grafts
+   ===================================================================== */
+.grafts { margin-top: 18px; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 14px 16px 14px; display: grid; gap: 12px; }
+.gr-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+.gr-top .gr-t { display: grid; gap: 2px; min-width: 0; }
+.gr-top .gr-t b { font: 600 15px/1.25 var(--font-display); letter-spacing: -0.01em; }
+.gr-top .gr-t span { font-size: 13px; color: var(--fg-2); line-height: 1.4; }
+.gr-top .gr-r { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gr-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.gr { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--fill-2); cursor: pointer; transition: background-color 0.15s; min-width: 0; }
+.gr:hover { background: var(--fill); }
+.gr input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.gbox { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 5px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--sep-strong); display: grid; place-items: center; transition: background-color 0.2s, box-shadow 0.2s; }
+.gbox svg { width: 12px; height: 12px; fill: none; stroke: var(--page); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.4s var(--spring); }
+.gr input:checked + .gbox { background: var(--fg); box-shadow: none; }
+.gr input:checked + .gbox svg { opacity: 1; transform: none; }
+.gr input:focus-visible + .gbox { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gr .gt { display: grid; gap: 1px; min-width: 0; }
+.gr .gt b { font-weight: 600; font-size: 13px; line-height: 1.3; }
+.gr .gt small { font-size: 11.5px; color: var(--fg-2); line-height: 1.35; }
+.gr .gt .from { display: inline-block; margin: 0; font-size: 11px; font-weight: 600; color: var(--fg-3); }
+
+/* KPI figures are wrapped in roll spans so they can count up (graft 4). The slots are 1.25em tall
+   against B's 1.2em line; trim the difference so Pure B keeps B's exact card heights.
+   #k-run was already a roll in B, so it keeps B's own metrics. */
+.kpi-v .roll:not(#k-run) .slot { margin-block: -0.028em; }
+
+/* Shared hide/show for graft 2 (hero) */
+html:not(.graft-hero) .hero-only { display: none !important; }
+html.graft-hero .nohero { display: none !important; }
+
+/* ---------- Graft 1 · Focused numbers (from A) ---------- */
+html.graft-focus :is(.kpi-v, .hfig, .propose-v .big, .cellbtn, .legend b, .total b, .change li b, .glist .v.strong, .progress b, .drv li b, .stmt thead th .yr, .tcard .spc.num) { color: var(--fig); }
+html.graft-focus .kpi-v { font-weight: 700; letter-spacing: -0.026em; }
+html.graft-focus .kpi-v .u { color: var(--fg-3); font-weight: 500; }
+html.graft-focus .kpi-v .u.yrn { color: var(--fig) !important; font-weight: 700 !important; }
+html.graft-focus .kpi-l, html.graft-focus .kpi-s { color: var(--fg-2); }
+html.graft-focus .hfig { font-weight: 700; }
+html.graft-focus :is(.propose-v .big, .cellbtn, .legend b, .total b, .change li b, .progress b, .drv li b) { font-weight: 700; }
+html.graft-focus .glist .v.strong { font-weight: 600; }
+html.graft-focus .stmt tbody td:first-child { color: var(--fg-2); }
+html.graft-focus .stmt tbody td:not(:first-child) { color: var(--fig); font-weight: 500; }
+html.graft-focus .stmt tr.tot td:first-child { color: var(--fg); font-weight: 600; }
+html.graft-focus .stmt tr.tot td:not(:first-child) { font-weight: 700; }
+html.graft-focus .stmt tr.pct td, html.graft-focus .stmt tr.pct td:not(:first-child) { color: var(--fg-2); font-weight: 400; }
+html.graft-focus .chart .lbl:not(.m):not(.r):not(.in) { fill: var(--fig); font-weight: 700; }
+html.graft-focus .chart .lbl.in, html.graft-focus .chart .lbl.r { font-weight: 700; }
+html.graft-focus .gauge-top .short { font-weight: 700; }
+/* Figfont at 500 is already crisp; focus lifts it one step */
+html.graft-focus.graft-figfont .kpi-v { font-weight: 600; }
+html.graft-focus.graft-figfont .hfig { font-weight: 600; }
+html.graft-focus.graft-figfont .stmt tbody td:not(:first-child) { font-weight: 500; }
+
+/* ---------- Graft 2 · Hero number moment (from C), inside a B card ---------- */
+.hfig { --rh: 1.04em; display: flex; align-items: baseline; gap: 10px; margin-top: 4px; font: 600 76px/1 var(--font-display); letter-spacing: -0.045em; font-stretch: 85%; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; color: var(--fg); }
+.hfig .hu { font: 500 20px/1 var(--font); letter-spacing: -0.01em; color: var(--fg-2); font-stretch: 100%; }
+.hfig.risk { color: var(--risk) !important; }
+.hfig.f88 { font-size: 84px; }
+.hfig.f72 { font-size: 70px; }
+.hfig.f64 { font-size: 66px; }
+.kpis.k3h .kpi.hero-k { padding: 11px 18px 10px; }
+.kpis.k3h .hfig { margin-top: 0; --rh: 1em; }
+.kpis.k3h .kpi.hero-k .kpi-s { margin-top: 2px; }
+.kpi.hero-k { order: -1; padding: 14px 18px 16px; }
+.kpi.hero-k .kpi-s { margin-top: 6px; }
+html.graft-hero .kpis.k3h { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr); }
+html.graft-hero .kpis.k3h > .kpi:not(.hero-k) { display: flex; flex-direction: column; }
+html.graft-hero .kpis.k3h > .kpi:not(.hero-k) .kpi-v { margin-top: auto; padding-top: 8px; }
+html.graft-hero .kpis.k4.k4h { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero-wide { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 14px; }
+.hero-wide .gauge { padding: 0 0 2px; }
+.hero-wide .gtrack { margin-top: 18px; }
+.dscr-body { display: block; }
+html.graft-hero .dscr-body { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 24px; align-items: center; }
+.dscr-hero { display: grid; gap: 6px; align-content: center; padding: 6px 0 8px; border-right: 0.5px solid var(--sep); padding-right: 18px; }
+.dscr-hero .kpi-l { font-size: 12.5px; }
+.dscr-hero .minl { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2); }
+.dscr-hero .minl i { width: 22px; height: 0; border-top: 1.5px dashed var(--fg); }
+.dscr-hero .minl b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dscr-hero .fail { justify-self: start; }
+.s4-grid { display: block; }
+html.graft-hero .s4-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 14px; align-items: start; }
+html.graft-hero .s4-grid .stmt { margin-bottom: 0; }
+html.graft-hero .s4-grid .stmt th, html.graft-hero .s4-grid .stmt td { padding: 0 9px; }
+html.graft-hero .s4-grid .stmt td.sel { padding: 0 3px; }
+html.graft-hero .s4-grid + .checks { margin-top: 14px; }
+.kpi.hero-k.s4-hero { order: 1; display: grid; gap: 4px; align-content: start; }
+.s4-hero .kpi-l .tag { font-weight: 600; }
+.s4-hero .hint { left: auto; right: 8px; transform-origin: calc(100% - 28px) 0; }
+.s4-hero .hint::before { left: auto; right: 22px; }
+.spark { display: block; width: 100%; max-width: 208px; height: auto; margin-top: 10px; overflow: visible; font-family: var(--font); }
+.spark .zl { stroke: var(--sep-strong); stroke-width: 1; }
+.spark .sb { fill: var(--chart-bar); transform-box: fill-box; transform-origin: 50% 0; }
+.spark .sb.last { fill: var(--fg); }
+.spark .sv { fill: var(--fg); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.spark .sx { fill: var(--fg-3); font-size: 11px; }
+.s4-hero .trend { font-size: 12.5px; color: var(--fg-2); line-height: 1.4; margin-top: 2px; }
+.s4-hero .trend b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Graft 3 · Figure font (from C): numbers only ---------- */
+html.graft-figfont :is(.kpi-v, .hfig, .propose-v .big, .stmt td:not(:first-child), .cellbtn, .stmt thead th .yr, .legend b, .legend em, .total b, .change li b, .glist .v, .drv li b, .pop-h .pv, .progress b, .gauge-top .short, .gscale, .range .rl0, .range .rl1, .rec .n, .tcard .spc.num, .d .roll, .dscr-hero .minl b, .s4-hero .trend b) {
+  font-family: var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums;
+}
+html.graft-figfont .kpi-v { font-stretch: 82%; font-weight: 500; font-size: 35px; line-height: 1.1; --rh: 1.15em; letter-spacing: -0.02em; }
+html.graft-figfont .kpi-v.md { font-size: 27px; }
+html.graft-figfont .kpi-v .u:not(.yrn) { font-family: var(--font); font-stretch: 100%; }
+html.graft-figfont .kpi-v .u.yrn { font-weight: 500 !important; }
+html.graft-figfont .hfig { font-stretch: 78%; font-weight: 450; letter-spacing: -0.035em; }
+html.graft-figfont .hfig .hu { font-family: var(--font); font-stretch: 100%; }
+html.graft-figfont .stmt td:not(:first-child), html.graft-figfont .cellbtn { font-stretch: 86%; font-size: 14.5px; }
+html.graft-figfont .stmt tr.net td:not(:first-child) { font-size: 15.5px; }
+html.graft-figfont .stmt thead th .yr { font-size: 17px; font-weight: 500; }
+html.graft-figfont .propose-v .big { font-stretch: 80%; font-weight: 500; font-size: 38px; }
+html.graft-figfont .change li b { font-size: 14px; font-weight: 500; }
+html.graft-figfont .chart .nv, html.graft-figfont .spark .sv { font-family: var(--font-fig); font-stretch: 84%; font-size: 13px; }
+html.graft-figfont .tcard .spc.num { font-size: 30px; font-weight: 500; }
+
+/* The explain popover sits inside a number cell: give it back B's text styles */
+html.graft-figfont .stmt td .pop, html.graft-focus .stmt td .pop { font-family: var(--font); font-stretch: 100%; font-size: 13px; font-weight: 400; color: var(--fg); }
+
+/* ---------- Graft 4 · Motion (from C) ---------- */
+.roll.cu .strip { transition: transform 1000ms var(--ease-c); }
+html.graft-motion .is-on .chart .line { transition: stroke-dashoffset 1500ms var(--ease-draw) 0.15s; }
+html.graft-motion .is-on .chart .area { transition: opacity 900ms ease 600ms; }
+html.graft-motion .is-on .chart .fade-in { transition: opacity 600ms ease 900ms; }
+html.graft-motion .is-on .chart .bar { transition: transform 900ms var(--ease-c) calc(var(--i) * 70ms + 150ms); }
+html.graft-motion .chart .min, html.graft-motion .chart .be { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+html.graft-motion .is-on .chart .min, html.graft-motion .is-on .chart .be { transform: none; transition: transform 1100ms var(--ease-draw) 250ms; }
+html.graft-motion .is-on .pbar-t i { transition: transform 1400ms var(--ease-c) 0.2s; }
+html.graft-motion .is-on .stack i { transition: transform 900ms var(--ease-c) calc(var(--i) * 70ms + 200ms); }
+.spark .sb { transform: none; }
+html.graft-motion .spark .sb { transform: scaleY(0); }
+html.graft-motion .is-on .spark .sb { transform: none; transition: transform 900ms var(--ease-c) calc(var(--i) * 90ms + 300ms); }
+html.graft-motion .spark .sb.neg { transform-origin: 50% 0; }
+
+/* ---------- Graft 5 · ⌘K command bar and key hints (from A, in B's material) ---------- */
+.kchip { position: fixed; z-index: 200; left: 0; top: 0; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; display: inline-grid; place-items: center; font: 600 11px/1 var(--font); letter-spacing: 0.02em; color: var(--fg); background: var(--pop-solid); box-shadow: var(--shadow-md); white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-60%, -55%) scale(0.85); transition: opacity 0.12s ease, transform 0.45s var(--spring); }
+.kchip.on { opacity: 1; transform: translate(-60%, -55%) scale(1); }
+.kc { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; font: 600 11px/1 var(--font); color: var(--fg-2); background: var(--fill); white-space: nowrap; }
+.cmd-layer { position: absolute; inset: 0; z-index: 75; visibility: hidden; transition: visibility 0s linear 0.25s; }
+.cmd-layer.on { visibility: visible; transition: none; }
+.cmd-catch { position: absolute; inset: 0; background: var(--scrim); opacity: 0; transition: opacity 0.25s ease; }
+.cmd-layer.on .cmd-catch { opacity: 0.55; }
+.cmd { --g: var(--pop); --gs: var(--pop-solid); --gb: 40px; position: absolute; top: 112px; left: 50%; width: 640px; margin-left: -320px; border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; opacity: 0; transform: translateY(-8px) scale(0.96); transform-origin: 50% 0; transition: opacity 0.15s ease, transform 0.3s ease; }
+.cmd-layer.on .cmd { opacity: 1; transform: none; transition: opacity 0.18s ease, transform 0.55s var(--spring); }
+.cmd-in { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px 0 18px; }
+.cmd-in .ic { width: 20px; height: 20px; color: var(--fg-2); stroke-width: 2; }
+.cmd-in input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; color: var(--fg); font: 500 20px/1.2 var(--font-display); letter-spacing: -0.015em; height: 40px; }
+.cmd-in input::placeholder { color: var(--fg-3); }
+.cmd-list { border-top: 0.5px solid var(--sep); padding: 6px 8px 8px; max-height: 392px; overflow-y: auto; scrollbar-width: thin; }
+.cmd-g { font: 600 11.5px/1 var(--font); color: var(--fg-3); padding: 10px 10px 6px; }
+.cmd-o { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: 10px; cursor: pointer; }
+.cmd-o .oi { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--fill); color: var(--fg-2); }
+.cmd-o .oi .ic { width: 15px; height: 15px; }
+.cmd-o b { display: block; font-weight: 600; font-size: 14px; line-height: 1.3; }
+.cmd-o small { display: block; font-size: 12px; color: var(--fg-2); line-height: 1.35; }
+.cmd-o .ok { display: flex; gap: 4px; opacity: 0; transition: opacity 0.12s; }
+.cmd-o[aria-selected="true"] { background: var(--fill); }
+.cmd-o[aria-selected="true"] .oi { background: var(--surface); color: var(--fg); box-shadow: var(--shadow-sm); }
+.cmd-o[aria-selected="true"] .ok, .cmd-o:hover .ok { opacity: 1; }
+.cmd-o.ask .oi { background: var(--ember-soft); color: var(--fg); }
+.cmd-empty { padding: 18px 12px; font-size: 13px; color: var(--fg-2); }
+.cmd-f { display: flex; align-items: center; gap: 14px; padding: 9px 16px; border-top: 0.5px solid var(--sep); font-size: 11.5px; color: var(--fg-3); }
+.cmd-f span { display: inline-flex; align-items: center; gap: 5px; }
+.cmd-f .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-f .kc { min-width: 18px; height: 18px; padding: 0 4px; font-size: 11px; }
+
+/* Five-ideas cards under the stage */
+.ideas { margin-top: 40px; }
+.ideas-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.idea { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 16px 16px 14px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.idea .k { font: 600 12px/1.2 var(--font); color: var(--fg-2); }
+.idea h3 { font: 600 16px/1.25 var(--font-display); letter-spacing: -0.01em; margin: 0; }
+.idea p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-2); }
+.idea p b { color: var(--fg); font-weight: 600; }
+.idea .watch { border-top: 0.5px solid var(--sep); padding-top: 8px; }
+.ideas .stage-head p, .ideas > p { margin: 0; color: var(--fg-2); font-size: 14px; }
+
+@media (max-width: 1180px) { .gr-list, .ideas-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .gr-list, .ideas-g { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 1080px) {
+  .spec { grid-template-columns: minmax(0, 1fr); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .types { grid-template-columns: minmax(0, 1fr); }
+  .tokens { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 36px; }
+  .stage { margin-top: 48px; }
+  .brand span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .scene { transform: none !important; transition: opacity 0.2s ease, visibility 0s !important; }
+  .toast, .pop, .hint { transition-property: opacity !important; transition-duration: 0.15s !important; }
+}
+</style>
+<script>
+/* Set the graft classes before first paint. Default: all five on ("B + borrowed"). */
+(function () {
+  var all = ["focus", "hero", "figfont", "motion", "keys"], on = all;
+  try { var v = JSON.parse(localStorage.getItem("finioo-dir-b-plus-grafts")); if (Array.isArray(v)) on = v.filter(function (g) { return all.indexOf(g) > -1; }); } catch (e) {}
+  on.forEach(function (g) { document.documentElement.classList.add("graft-" + g); });
+})();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="wm" viewBox="276 404 970 268">
+      <g fill="currentColor">
+        <rect x="292" y="420" width="54" height="232" rx="7"/><rect x="292" y="420" width="173" height="47" rx="7"/><rect x="292" y="513" width="155" height="45" rx="7"/>
+        <rect x="482" y="487" width="52" height="165" rx="7"/><circle cx="508" cy="442" r="28"/>
+        <rect x="556" y="487" width="53" height="165" rx="7"/>
+        <path d="M556 570 C556 515 592 484 643 484 C695 484 731 517 731 570 L731 645 Q731 652 724 652 L685 652 Q678 652 678 645 L678 572 C678 545 664 529 644 529 C622 529 609 546 609 572 Z"/>
+        <rect x="752" y="487" width="53" height="165" rx="7"/><circle cx="779" cy="442" r="28"/>
+      </g>
+      <circle cx="922" cy="565" r="85" fill="none" stroke="currentColor" stroke-width="26"/>
+      <circle cx="1144" cy="565" r="85" fill="none" stroke="currentColor" stroke-width="26"/>
+      <circle cx="941" cy="567" r="27" fill="currentColor"/><circle cx="1125" cy="567" r="27" fill="currentColor"/>
+      <rect x="992" y="551" width="82" height="28" rx="10" style="fill: var(--ember)"/>
+    </symbol>
+    <symbol id="gl" viewBox="24 30 192 100">
+      <circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/>
+      <circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/>
+      <circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/>
+      <rect x="103" y="71" width="34" height="17" rx="6" style="fill: var(--ember)"/>
+    </symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></symbol>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5"/><path d="M17.5 3.5l3 3-8 8H9.5v-3z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4M12 16.8v.2"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M7 7.5h10v3a5 5 0 0 1-10 0z M12 15.5v5"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v10.5M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 16.5l5-5 4 4 7-7M15 8.5h5v5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.5M18 14.3c1.8.7 3 2.5 3 5.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.5 9.5L12 4l8.5 5.5zM5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12.5h6M9 16h6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15M7 16.5v-5M11 16.5V7M15 16.5v-7M19 16.5V5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20.5v-15h9v15M13.5 9.5h6v11M3 20.5h18M7.5 9h3M7.5 12.5h3M7.5 16h3M16 13h1M16 16.5h1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9.5v-6"/><path d="M7.5 14.5h9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6A1.5 1.5 0 0 1 6 4.5h12A1.5 1.5 0 0 1 19.5 6v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5A1.5 1.5 0 0 1 4.5 15z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></symbol>
+  </defs>
+</svg>
+
+<div class="pbar glass">
+  <div class="pbar-in">
+    <div class="brand"><svg viewBox="0 0 970 268" role="img" aria-label="Finioo"><use href="#wm"/></svg><span>Design directions · B Plus</span></div>
+    <div class="ctl-label">
+      <span class="sr" id="theme-l">Theme</span>
+      <div class="seg sm" role="group" aria-labelledby="theme-l" data-group="theme">
+        <button type="button" aria-pressed="true" data-v="auto">Auto</button>
+        <button type="button" aria-pressed="false" data-v="light">Light</button>
+        <button type="button" aria-pressed="false" data-v="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">Finioo · Step 3 · Direction B Plus</div>
+    <h1>Apple calm, plus five ideas</h1>
+    <p class="lead">This is <b>Direction B, the one you chose</b>, with five ideas borrowed from A and C laid on top. From A: <b>focused, high-contrast numbers</b> and a <b>⌘K command bar with key hints</b>. From C: a <b>hero number</b> on each screen, C's <b>condensed figure font</b>, and its <b>motion</b>. The data, screens, Undo, glasses, explain popover and Bangla are B, unchanged.</p>
+    <p class="lead" style="font-size:15px">To compare: under the screen switcher, flip <b>Pure B | B + borrowed</b> to see the whole difference at once, then tick the five boxes one at a time to judge each idea on its own. <b>Replay screen</b> re-runs the opening motion.</p>
+
+    <div class="spec">
+      <div class="types">
+        <div class="tcard">
+          <span class="k">Latin</span>
+          <div class="spc">Runway 8.4 mo</div>
+          <p>System face first: SF Pro on Apple devices, with Figtree as the web fallback. Weights 400 / 500 / 600 / 700. Tight tracking on large sizes.</p>
+        </div>
+        <div class="tcard">
+          <span class="k">Bangla</span>
+          <div class="spc bn" lang="bn">রানওয়ে ৮.৪ মাস</div>
+          <p>Hind Siliguri, falling back to Noto Sans Bengali. A little more line height than Latin, so the matras never collide.</p>
+        </div>
+        <div class="tcard">
+          <span class="k">Numbers</span>
+          <div class="spc num"><span><span class="cur">৳</span><span class="roll" id="demo-roll" data-roll="1,56,000">1,56,000</span></span></div>
+          <p>Tabular, lining figures. Lakh/crore grouping. Negatives in brackets: (45.5). With idea 3 on, figures switch to C's Instrument Sans at 82–86% width; text stays in the system face.</p>
+          <button type="button" class="btn sm" id="demo-roll-btn">Roll the digits</button>
+        </div>
+      </div>
+      <div class="tokens" id="tokens" aria-label="Core colour tokens"></div>
+    </div>
+  </header>
+
+  <section class="stage" aria-labelledby="s-stage">
+    <div class="stage-head">
+      <div>
+        <h2 class="sec" id="s-stage">Four screens, one shell</h2>
+        <p>Chat on the left, and the panel on the right shows whatever you are talking about. Press 1–4 to switch.</p>
+      </div>
+      <div class="hscroll">
+        <div class="seg" role="tablist" aria-label="Screens" data-group="scene">
+          <button type="button" role="tab" aria-selected="true" aria-controls="screen" data-v="0" data-key="1">1 · First run</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="screen" data-v="1" data-key="2">2 · Return home</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="screen" data-v="2" data-key="3">3 · Hospital DSCR</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="screen" data-v="3" data-key="4">4 · Statement</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grafts" role="group" aria-labelledby="gr-l">
+      <div class="gr-top">
+        <div class="gr-t"><b id="gr-l">Compare B with the borrowed ideas</b><span>Each idea is one switch. They work on all four screens and in both themes.</span></div>
+        <div class="gr-r">
+          <div class="seg" role="group" aria-label="Mode" data-group="mode">
+            <button type="button" aria-pressed="false" data-v="pure">Pure B</button>
+            <button type="button" aria-pressed="true" data-v="plus" id="mode-plus">B + borrowed</button>
+          </div>
+          <button type="button" class="btn" id="replay"><svg class="ic" style="width:14px;height:14px"><use href="#i-replay"/></svg>Replay screen</button>
+        </div>
+      </div>
+      <div class="gr-list">
+        <label class="gr"><input type="checkbox" data-graft="focus" checked><span class="gbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="gt"><b>1 · Focused numbers</b><small>Key figures in stronger ink and weight; labels stay soft.</small><span class="from">From A</span></span></label>
+        <label class="gr"><input type="checkbox" data-graft="hero" checked><span class="gbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="gt"><b>2 · Hero number</b><small>One large figure per screen, inside a card.</small><span class="from">From C</span></span></label>
+        <label class="gr"><input type="checkbox" data-graft="figfont" checked><span class="gbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="gt"><b>3 · Figure font</b><small>Instrument Sans, condensed, for numbers only.</small><span class="from">From C</span></span></label>
+        <label class="gr"><input type="checkbox" data-graft="motion" checked><span class="gbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="gt"><b>4 · Motion</b><small>Digits count up, charts draw in, bars grow.</small><span class="from">From C</span></span></label>
+        <label class="gr"><input type="checkbox" data-graft="keys" checked><span class="gbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="gt"><b>5 · ⌘K and key hints</b><small>Spotlight-style command bar; key chips on hover.</small><span class="from">From A</span></span></label>
+      </div>
+    </div>
+
+    <div class="stage-ctl">
+      <p class="scene-cap" id="scene-cap" aria-live="polite"></p>
+      <div class="ctl-label hscroll">
+        <span id="gl-l" style="white-space:nowrap">Glasses</span>
+        <div class="seg sm" role="group" aria-labelledby="gl-l" data-group="mascot">
+          <button type="button" aria-pressed="false" data-v="idle">Idle</button>
+          <button type="button" aria-pressed="false" data-v="glance">Glance</button>
+          <button type="button" aria-pressed="false" data-v="think">Thinking</button>
+          <button type="button" aria-pressed="false" data-v="listen">Listening</button>
+          <button type="button" aria-pressed="false" data-v="alert">Alert</button>
+          <button type="button" aria-pressed="false" data-v="happy">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <div class="sizer" id="sizer">
+        <div class="laptop" id="laptop">
+          <div class="lid">
+            <div class="screen" id="screen" role="tabpanel" aria-label="Finioo screen preview">
+
+<!-- ===================== SCENE 1 · FIRST RUN ===================== -->
+<section class="scene is-on" data-scene="0" data-mascot="glance" aria-label="Screen 1: first run">
+  <div class="chat">
+    <div class="wall"></div><div class="chat-mat glass"></div>
+    <div class="chat-h glass">
+      <svg class="mm" viewBox="20 26 200 108" aria-hidden="true"></svg>
+      <div class="who"><b>Finioo</b><span class="mm-status">Looking at your numbers</span></div>
+      <button type="button" class="ibtn left" data-tip="New chat · ⌘N" aria-label="New chat"><svg class="ic"><use href="#i-compose"/></svg></button>
+    </div>
+    <div class="msgs">
+      <p class="m fin">Tell me about your business.</p>
+      <p class="m you">B2B SaaS for clinics in Dhaka. ৳3,000 a month per clinic, 52 paying clinics, 6 people.</p>
+      <p class="m fin">How much cash do you have in the bank today?</p>
+      <p class="m you">৳38.5 lakh</p>
+      <p class="m fin">Got it. What's your monthly churn? If you're not sure, I can propose one.</p>
+      <p class="m you">Not sure</p>
+      <div class="ccard propose" id="propose">
+        <div class="ccard-top">
+          <span class="tag ai"><svg aria-hidden="true"><use href="#gl"/></svg>AI-proposed</span>
+          <span class="lbl">Monthly churn</span>
+        </div>
+        <div class="propose-v"><span class="big">2.5%</span><span class="u">/ month</span></div>
+        <div class="range" aria-label="Likely range 1.5% to 4.0%, proposed 2.5%">
+          <div class="tr"></div><div class="band"></div><div class="dot"></div>
+          <span class="rl0">1.5%</span><span class="rl1">4.0%</span>
+        </div>
+        <div class="src">Range 1.5–4.0%. Source: SMB SaaS benchmark (example source), checked 21/10/2026.</div>
+        <div class="btns">
+          <button type="button" class="btn primary lg" id="use-churn">Use 2.5%</button>
+          <button type="button" class="btn lg" id="change-churn">Change</button>
+        </div>
+        <div class="accepted">
+          <span class="ok"><svg class="ic" style="width:13px;height:13px"><use href="#i-check"/></svg></span>
+          <span>Using 2.5%. You can change it any time.</span>
+          <button type="button" class="btn sm ghost up" id="unuse-churn" data-tip="Undo · ⌘Z" data-key="⌘Z"><svg class="ic" style="width:13px;height:13px"><use href="#i-undo"/></svg>Undo</button>
+        </div>
+      </div>
+    </div>
+    <form class="composer glass" autocomplete="off">
+      <input type="text" aria-label="Message Finioo" placeholder="Ask Finioo… · hold ⌥ to speak" data-key="/">
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div>
+      <button type="button" class="ib mic up" data-tip="Hold to speak · ⌥" aria-label="Hold to speak" data-key="hold ⌥"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button type="submit" class="ib send" aria-label="Send"><svg class="ic"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="ptool glass">
+      <div class="proj"><b>Clinic SaaS</b><span class="tag ex">Example model</span></div>
+      <div class="seg sm tabs" role="tablist" aria-label="Model tabs" data-group="tabs">
+        <button type="button" role="tab" aria-selected="false" data-tip="⌘1">Home</button><button type="button" role="tab" aria-selected="true" data-tip="⌘2">Build</button><button type="button" role="tab" aria-selected="false" data-tip="⌘3">Results</button><button type="button" role="tab" aria-selected="false" data-tip="⌘4">Scenarios</button><button type="button" role="tab" aria-selected="false" data-tip="⌘5">Funding</button><button type="button" role="tab" aria-selected="false" data-tip="⌘6">Outputs</button><button type="button" role="tab" aria-selected="false" data-tip="⌘7">History</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ibtn" data-tip="Search or ask · ⌘K" aria-label="Search or ask" data-cmdk data-key="⌘K"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button type="button" class="btn ghost left" data-share data-tip="Share an investor or bank pack"><svg class="ic"><use href="#i-share"/></svg>Share</button>
+      </div>
+    </div>
+    <div class="pscroll">
+      <div class="p-head">
+        <div>
+          <h2>Your model is taking shape</h2>
+          <div class="sub"><span class="live">Updating as you answer</span> · B2B SaaS for clinics · Dhaka</div>
+        </div>
+        <div class="progress">
+          <span>Model <b><span class="roll" data-roll="40" data-in="200">40</span>%</b> complete</span>
+          <div class="pbar-t" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Model completeness"><i></i></div>
+        </div>
+      </div>
+      <div class="kpis k3h">
+        <div class="kpi hero-k hero-only" tabindex="0" aria-describedby="h1h">
+          <div class="kpi-l">Runway <span class="q" aria-hidden="true">?</span></div>
+          <div class="hfig f64"><span class="roll" data-roll="8.4" data-in="0">8.4</span><span class="hu">months</span></div>
+          <div class="kpi-s">At 2.5% churn <span class="tag ai" style="height:18px;margin-left:2px"><svg aria-hidden="true"><use href="#gl"/></svg>AI-proposed</span></div>
+          <div class="hint glass" role="tooltip" id="h1h"><b>Months until cash runs out</b><span class="f">৳38.5 L cash ÷ monthly net burn</span><span class="s">Burn uses 6 people and 2.5% churn. Hiring plan not added yet.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h1a">
+          <div class="kpi-l">MRR <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="cur">৳</span><span class="roll" data-roll="1.56" data-in="80">1.56</span><span class="u">L</span></div>
+          <div class="kpi-s">52 clinics × ৳3,000</div>
+          <div class="hint glass" role="tooltip" id="h1a"><b>Monthly recurring revenue</b><span class="f">52 clinics × ৳3,000 = ৳1,56,000</span><span class="s">From your answers just now.</span></div>
+        </div>
+        <div class="kpi nohero" tabindex="0" aria-describedby="h1b">
+          <div class="kpi-l">Runway <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="roll" data-roll="8.4" data-in="0">8.4</span><span class="u">mo</span></div>
+          <div class="kpi-s">At 2.5% churn <span class="tag ai" style="height:18px;margin-left:2px"><svg aria-hidden="true"><use href="#gl"/></svg>AI-proposed</span></div>
+          <div class="hint glass" role="tooltip" id="h1b"><b>Months until cash runs out</b><span class="f">৳38.5 L cash ÷ monthly net burn</span><span class="s">Burn uses 6 people and 2.5% churn. Hiring plan not added yet.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h1c">
+          <div class="kpi-l">Cash-zero <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v">Jun<span class="u yrn" style="color:var(--fg);font-size:inherit;font-weight:600;margin-left:8px">2027</span></div>
+          <div class="kpi-s">Starting from ৳38.5 L today</div>
+          <div class="hint glass" role="tooltip" id="h1c"><b>The month cash first hits zero</b><span class="f">first month where cash ≤ 0</span><span class="s">Moves later as you add pricing tiers or fundraising.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Cash in the bank</h3><div class="meta"><span class="tag ex">Example data</span><span>Monthly · ৳ lakh</span></div></div>
+        <div id="cash-chart"></div>
+      </div>
+      <div class="cols">
+        <div>
+          <div class="gl-h">Still to fill <small>3 left</small></div>
+          <ul class="glist">
+            <li class="tap" tabindex="0"><span class="ico"><svg class="ic"><use href="#i-tag"/></svg></span><span class="t"><b>Pricing tiers</b><span>One price today. Add plans?</span></span><svg class="ic chev"><use href="#i-chev"/></svg></li>
+            <li class="tap" tabindex="0"><span class="ico"><svg class="ic"><use href="#i-people"/></svg></span><span class="t"><b>Hiring plan</b><span>Who joins, and when</span></span><svg class="ic chev"><use href="#i-chev"/></svg></li>
+            <li class="tap" tabindex="0"><span class="ico"><svg class="ic"><use href="#i-bank"/></svg></span><span class="t"><b>Fundraising</b><span>Any round planned?</span></span><svg class="ic chev"><use href="#i-chev"/></svg></li>
+          </ul>
+        </div>
+        <div>
+          <div class="gl-h">What Finioo knows <small>from this chat</small></div>
+          <ul class="glist noico">
+            <li><span class="t">Price</span><span class="v strong">৳3,000 / clinic / mo</span></li>
+            <li><span class="t">Paying clinics</span><span class="v strong">52</span></li>
+            <li><span class="t">Team</span><span class="v strong">6 people</span></li>
+            <li><span class="t">Cash today</span><span class="v strong">৳38.5 L</span></li>
+            <li><span class="t">Churn</span><span class="v" id="churn-known">2.5% · waiting for you</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 2 · RETURN HOME ===================== -->
+<section class="scene" data-scene="1" data-mascot="happy" aria-label="Screen 2: return-visit home">
+  <div class="chat">
+    <div class="wall"></div><div class="chat-mat glass"></div>
+    <div class="chat-h glass">
+      <svg class="mm" viewBox="20 26 200 108" aria-hidden="true"></svg>
+      <div class="who"><b>Finioo</b><span class="mm-status">Done</span></div>
+      <button type="button" class="ibtn left" data-tip="New chat · ⌘N" aria-label="New chat"><svg class="ic"><use href="#i-compose"/></svg></button>
+    </div>
+    <div class="msgs">
+      <p class="m fin">Welcome back, Nadia. Since 20 Sep your runway fell from 9.0 to 7.2 months, mostly because churn rose to 3.5% (plan 2.0%).</p>
+      <p class="m you">Move the two February hires to April.</p>
+      <div class="ccard change" id="change">
+        <div class="change-h">
+          <span class="ok"><svg class="ic" style="width:13px;height:13px"><use href="#i-check"/></svg></span>
+          <b><span class="wroll" id="chg-title" data-word="2 changes applied">2 changes applied</span></b>
+          <time>just now</time>
+        </div>
+        <ul>
+          <li><span>Runway</span><b>7.2 → 8.4 mo</b></li>
+          <li><span>Cash-zero</span><b>Apr → Jun 2027</b></li>
+          <li><span>2 hires</span><b>Feb → Apr 2027</b></li>
+        </ul>
+        <div class="btns">
+          <span class="chg-note" id="chg-note">Nothing else was touched.</span>
+          <button type="button" class="btn up" id="undo" data-tip="⌘Z" data-key="⌘Z"><svg class="ic" style="width:14px;height:14px"><use href="#i-undo"/></svg><span class="wroll" id="undo-l" data-word="Undo">Undo</span></button>
+        </div>
+      </div>
+      <p class="m fin" lang="bn"><span class="m-meta" lang="en">Also in Bangla</span>আপনার রানওয়ে এখন <span class="roll" id="bn-run" data-roll="৮.৪">৮.৪</span> মাস। ক্যাশ শেষ হবে <span class="wroll" id="bn-month" data-word="জুন">জুন</span> ২০২৭-এ।</p>
+    </div>
+    <form class="composer glass" autocomplete="off">
+      <input type="text" aria-label="Message Finioo" placeholder="Ask Finioo… · hold ⌥ to speak" data-key="/">
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div>
+      <button type="button" class="ib mic up" data-tip="Hold to speak · ⌥" aria-label="Hold to speak" data-key="hold ⌥"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button type="submit" class="ib send" aria-label="Send"><svg class="ic"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="ptool glass">
+      <div class="proj"><b>Clinic SaaS</b><span class="tag ex">Example model</span></div>
+      <div class="seg sm tabs" role="tablist" aria-label="Model tabs" data-group="tabs">
+        <button type="button" role="tab" aria-selected="true" data-tip="⌘1">Home</button><button type="button" role="tab" aria-selected="false" data-tip="⌘2">Build</button><button type="button" role="tab" aria-selected="false" data-tip="⌘3">Results</button><button type="button" role="tab" aria-selected="false" data-tip="⌘4">Scenarios</button><button type="button" role="tab" aria-selected="false" data-tip="⌘5">Funding</button><button type="button" role="tab" aria-selected="false" data-tip="⌘6">Outputs</button><button type="button" role="tab" aria-selected="false" data-tip="⌘7">History</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ibtn" data-tip="Search or ask · ⌘K" aria-label="Search or ask" data-cmdk data-key="⌘K"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button type="button" class="btn ghost left" data-share data-tip="Share an investor or bank pack"><svg class="ic"><use href="#i-share"/></svg>Share</button>
+      </div>
+    </div>
+    <div class="pscroll">
+      <div class="p-head">
+        <div>
+          <h2>Good to see you, Nadia</h2>
+          <div class="sub">Last visit 20/09/2026 · October actuals in</div>
+        </div>
+      </div>
+      <div class="kpi hero-k hero-wide hero-only" tabindex="0" aria-describedby="h2h">
+        <div>
+          <div class="kpi-l">Runway <span class="q" aria-hidden="true">?</span></div>
+          <div class="hfig"><span class="roll" id="hk-run" data-roll="8.4" data-in="0">8.4</span><span class="hu">months</span></div>
+          <div class="kpi-s"><span class="wroll d good" id="hk-run-d1" data-word="▲1.2 vs before the change">▲1.2 vs before the change</span></div>
+          <div class="kpi-s"><span class="d bad">▼<span class="roll" id="hk-run-d2" data-roll="0.6">0.6</span></span> vs last visit (9.0)</div>
+        </div>
+        <div class="gauge">
+          <div class="gauge-top">
+            <span><b>Against your 9-month safe line</b> · cash-zero <b><span class="wroll" id="hk-zero" data-word="Jun">Jun</span> 2027</b></span>
+            <span class="short"><span class="roll" id="hg-short" data-roll="0.6" data-in="300">0.6</span> mo short</span>
+          </div>
+          <div class="gtrack" aria-hidden="true">
+            <div class="gfill" id="hg-fill"></div>
+            <div class="gsafe"></div>
+            <div class="gknob-w" id="hg-knob"><div class="gknob"></div></div>
+          </div>
+          <div class="gscale" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">3</span><span style="left:50%">6</span><span class="safe" style="left:75%">9 · safe</span><span style="left:100%">12 mo</span></div>
+        </div>
+        <div class="hint glass" role="tooltip" id="h2h"><b>Months until cash runs out</b><span class="f">cash today ÷ monthly net burn</span><span class="s">Cash-zero <span class="wroll" id="hk-zero-h" data-word="Jun">Jun</span> 2027. Safe line is 9 months.</span></div>
+      </div>
+      <div class="kpis k4 k4h">
+        <div class="kpi nohero" tabindex="0" aria-describedby="h2a">
+          <div class="kpi-l">Runway <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="roll" id="k-run" data-roll="8.4" data-in="0">8.4</span><span class="u">mo</span></div>
+          <div class="kpi-s"><span class="wroll d good" id="k-run-d1" data-word="▲1.2 vs before the change">▲1.2 vs before the change</span></div>
+          <div class="kpi-s"><span class="d bad">▼<span class="roll" id="k-run-d2" data-roll="0.6">0.6</span></span> vs last visit</div>
+          <div class="hint glass" role="tooltip" id="h2a"><b>Months until cash runs out</b><span class="f">cash today ÷ monthly net burn</span><span class="s">Cash-zero <span class="wroll" id="k-zero-h" data-word="Jun">Jun</span> 2027. Safe line is 9 months.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h2b">
+          <div class="kpi-l">MRR <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="cur">৳</span><span class="roll" data-roll="1.56" data-in="80">1.56</span><span class="u">L</span></div>
+          <div class="kpi-s"><span class="d good">▲8%</span> vs last visit</div>
+          <div class="hint glass" role="tooltip" id="h2b"><b>Monthly recurring revenue</b><span class="f">paying clinics × average price</span><span class="s">October actual, imported. Revenue ran 4% ahead of plan.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h2c">
+          <div class="kpi-l">Churn <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="roll" data-roll="3.5" data-in="140">3.5</span><span class="u">%</span></div>
+          <div class="kpi-s"><span class="d bad">▲1.5 pts</span> vs plan 2.0%</div>
+          <div class="hint glass" role="tooltip" id="h2c"><b>Clinics cancelling each month</b><span class="f">cancelled ÷ clinics at start of month</span><span class="s">October actual. Each 0.5 pt costs about 0.4 months of runway.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h2d">
+          <div class="kpi-l">CAC payback <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="roll" data-roll="7.7" data-in="200">7.7</span><span class="u">mo</span></div>
+          <div class="kpi-s"><span class="d flat">—</span> no change</div>
+          <div class="hint glass" role="tooltip" id="h2d"><b>Months to earn back a new clinic</b><span class="f">cost to win a clinic ÷ monthly gross profit per clinic</span><span class="s">Unchanged since your last visit.</span></div>
+        </div>
+      </div>
+      <div class="card gauge nohero">
+        <div class="gauge-top">
+          <span><b>Runway against your safe line</b> · cash-zero <b><span class="wroll" id="k-zero" data-word="Jun">Jun</span> 2027</b></span>
+          <span class="short"><span class="roll" id="g-short" data-roll="0.6" data-in="300">0.6</span> mo short of 9 months</span>
+        </div>
+        <div class="gtrack" aria-hidden="true">
+          <div class="gfill" id="g-fill"></div>
+          <div class="gsafe"></div>
+          <div class="gknob-w" id="g-knob"><div class="gknob"></div></div>
+        </div>
+        <div class="gscale" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">3</span><span style="left:50%">6</span><span class="safe" style="left:75%">9 · safe</span><span style="left:100%">12 mo</span></div>
+      </div>
+      <div class="cols wide-r">
+        <div>
+          <div class="gl-h">What changed since your last visit</div>
+          <ul class="glist">
+            <li class="new" id="row-moved"><span class="ico ok"><svg class="ic"><use href="#i-check"/></svg></span><span class="t"><b>You moved 2 hires to April</b><span>Just now, in this chat</span></span></li>
+            <li><span class="ico"><svg class="ic"><use href="#i-import"/></svg></span><span class="t"><b>October actuals imported</b><span>Revenue <span class="d good">+4%</span> vs plan</span></span></li>
+            <li><span class="ico warn"><svg class="ic"><use href="#i-warn"/></svg></span><span class="t"><b>Churn 3.5% vs 2.0% plan</b><span>The main reason runway fell</span></span></li>
+            <li><span class="ico"><svg class="ic"><use href="#i-plug"/></svg></span><span class="t"><b>You (via Claude · MCP) added 2 hires in Feb.</b><span>From your own Claude, 02/10/2026</span></span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="gl-h">Top recommendations <small>impact already worked out</small></div>
+          <div class="glist" role="list">
+            <div class="rec" role="listitem">
+              <span class="n">1</span>
+              <div><b>Start your raise by December.</b><p>Runway is below the 9-month safe line.</p></div>
+              <button type="button" class="btn" data-toast="Preview: opens your raise plan in Funding">See plan</button>
+            </div>
+            <div class="rec" role="listitem">
+              <span class="n">2</span>
+              <div><b>Offer annual plans at 15% off.</b><p>Brings ৳4.8 L of cash forward.</p></div>
+              <button type="button" class="btn primary" data-apply>Apply</button>
+            </div>
+            <div class="rec" role="listitem">
+              <span class="n">3</span>
+              <div><b>Fix churn first.</b><p>Each 0.5 pt of churn costs about 0.4 months of runway.</p></div>
+              <button type="button" class="btn" data-toast="Preview: opens a churn scenario">Explore</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 3 · HOSPITAL DSCR ===================== -->
+<section class="scene" data-scene="2" data-mascot="alert" aria-label="Screen 3: hospital DSCR view">
+  <div class="chat">
+    <div class="wall"></div><div class="chat-mat glass"></div>
+    <div class="chat-h glass">
+      <svg class="mm" viewBox="20 26 200 108" aria-hidden="true"></svg>
+      <div class="who"><b>Finioo</b><span class="mm-status">Needs your attention</span></div>
+      <button type="button" class="ibtn left" data-tip="New chat · ⌘N" aria-label="New chat"><svg class="ic"><use href="#i-compose"/></svg></button>
+    </div>
+    <div class="msgs">
+      <div class="ctx"><svg class="ic" style="width:15px;height:15px"><use href="#i-building"/></svg><div><b>Shanti General Hospital</b> · 250 beds · Mirpur, Dhaka<br><span class="tag ex">Example model</span></div></div>
+      <p class="m you">Will the bank accept this?</p>
+      <p class="m fin">Not yet. DSCR is below the bank's 1.25 minimum in years 1–4. Three ways to fix it:</p>
+      <div class="ccard flush">
+        <div class="rec-c">
+          <b>1 · Phase 100 beds to year 3.</b>
+          <p>Debt falls by ৳58 Cr and DSCR rises in Y1–Y2.</p>
+          <div class="btns"><button type="button" class="btn primary" data-sim>Simulate</button></div>
+        </div>
+        <div class="rec-c">
+          <b>2 · Ask the bank for a 4-year grace period.</b>
+          <p>Pushes the first principal payment out one more year.</p>
+          <div class="btns"><button type="button" class="btn" data-sim>Simulate</button></div>
+        </div>
+        <div class="rec-c">
+          <b>3 · Raise the equity share to 45%.</b>
+          <p>Less debt to service from day one.</p>
+          <div class="btns"><button type="button" class="btn" data-sim>Simulate</button></div>
+        </div>
+      </div>
+    </div>
+    <form class="composer glass" autocomplete="off">
+      <input type="text" aria-label="Message Finioo" placeholder="Ask Finioo… · hold ⌥ to speak" data-key="/">
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div>
+      <button type="button" class="ib mic up" data-tip="Hold to speak · ⌥" aria-label="Hold to speak" data-key="hold ⌥"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button type="submit" class="ib send" aria-label="Send"><svg class="ic"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="ptool glass">
+      <div class="proj"><b>Shanti General Hospital</b><span class="tag ex">Example model</span></div>
+      <div class="seg sm tabs" role="tablist" aria-label="Model tabs" data-group="tabs">
+        <button type="button" role="tab" aria-selected="false" data-tip="⌘1">Home</button><button type="button" role="tab" aria-selected="false" data-tip="⌘2">Build</button><button type="button" role="tab" aria-selected="false" data-tip="⌘3">Results</button><button type="button" role="tab" aria-selected="false" data-tip="⌘4">Scenarios</button><button type="button" role="tab" aria-selected="true" data-tip="⌘5">Funding</button><button type="button" role="tab" aria-selected="false" data-tip="⌘6">Outputs</button><button type="button" role="tab" aria-selected="false" data-tip="⌘7">History</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ibtn" data-tip="Search or ask · ⌘K" aria-label="Search or ask" data-cmdk data-key="⌘K"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button type="button" class="btn ghost left" data-share data-tip="Share an investor or bank pack"><svg class="ic"><use href="#i-share"/></svg>Share</button>
+      </div>
+    </div>
+    <div class="pscroll">
+      <div class="p-head">
+        <div>
+          <h2>Bank loan check</h2>
+          <div class="sub">250 beds · Mirpur, Dhaka · Operating years Y1–Y10</div>
+        </div>
+        <span class="status"><svg class="ic" style="width:14px;height:14px"><use href="#i-warn"/></svg>DSCR below 1.25 in Y1–Y4</span>
+      </div>
+      <div class="kpis k4">
+        <div class="kpi" tabindex="0" aria-describedby="h3a">
+          <div class="kpi-l">Total project cost <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="cur">৳</span><span class="roll" data-roll="420" data-in="80">420</span><span class="u">Cr</span></div>
+          <div class="kpi-s">6 cost lines, below</div>
+          <div class="hint glass" role="tooltip" id="h3a"><b>Everything needed to open</b><span class="f">95 + 170 + 110 + 15 + 18 + 12 = ৳420 Cr</span><span class="s">Land, building, equipment, pre-operating, interest during construction, working capital.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h3b">
+          <div class="kpi-l">Debt · Equity <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v md"><span class="cur">৳</span><span class="roll" data-roll="252" data-in="140">252</span><span class="u">Cr</span> <span style="color:var(--fg-3);font-weight:400">·</span> <span class="cur">৳</span><span class="roll" data-roll="168" data-in="180">168</span><span class="u">Cr</span></div>
+          <div class="kpi-s">60:40</div>
+          <div class="hint glass" role="tooltip" id="h3b"><b>How the ৳420 Cr is funded</b><span class="f">debt 60% · equity 40%</span><span class="s">Banks in Bangladesh usually cap debt near 60–70% for hospitals.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h3c">
+          <div class="kpi-l">Loan <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="roll" data-roll="10" data-in="220">10</span><span class="u">yr @ 11.5%</span></div>
+          <div class="kpi-s">3-yr grace</div>
+          <div class="hint glass" role="tooltip" id="h3c"><b>Term loan</b><span class="f">10 years · 11.5% · 3-year grace</span><span class="s">Interest only during the grace, then principal and interest.</span></div>
+        </div>
+        <div class="kpi" tabindex="0" aria-describedby="h3d">
+          <div class="kpi-l">Break-even occupancy <span class="q" aria-hidden="true">?</span></div>
+          <div class="kpi-v"><span class="roll" data-roll="58" data-in="260">58</span><span class="u">%</span></div>
+          <div class="kpi-s">Passed in Y3 (64%)</div>
+          <div class="hint glass" role="tooltip" id="h3d"><b>Beds filled to cover running costs</b><span class="f">fixed costs ÷ contribution per occupied bed</span><span class="s">The ramp below crosses it in year 3.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Debt service coverage ratio (DSCR)</h3><div class="meta"><span class="tag ex">Example data</span><span>Cash available ÷ debt due</span></div></div>
+        <div class="dscr-body">
+          <div class="dscr-hero hero-only kpi-like">
+            <div class="kpi-l">DSCR · operating year 1</div>
+            <div class="hfig f88 risk"><span class="roll" data-roll="0.62" data-in="0">0.62</span></div>
+            <div class="minl"><i aria-hidden="true"></i>Bank minimum <b>1.25</b></div>
+            <span class="tag risk fail">Fails in Y1–Y4 · passes from Y5</span>
+          </div>
+          <div id="dscr-chart" class="nohero"></div>
+          <div id="dscr-chart-n" class="hero-only"></div>
+        </div>
+      </div>
+      <div class="cols" style="grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr)">
+        <div class="card">
+          <div class="card-h"><h3>Occupancy ramp</h3><div class="meta">Y1–Y5</div></div>
+          <div id="occ-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Project cost</h3><div class="meta">৳ Cr</div></div>
+          <div id="cost"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCENE 4 · STATEMENT ===================== -->
+<section class="scene" data-scene="3" data-mascot="glance" aria-label="Screen 4: income statement">
+  <div class="chat">
+    <div class="wall"></div><div class="chat-mat glass"></div>
+    <div class="chat-h glass">
+      <svg class="mm" viewBox="20 26 200 108" aria-hidden="true"></svg>
+      <div class="who"><b>Finioo</b><span class="mm-status">Looking at your numbers</span></div>
+      <button type="button" class="ibtn left" data-tip="New chat · ⌘N" aria-label="New chat"><svg class="ic"><use href="#i-compose"/></svg></button>
+    </div>
+    <div class="msgs">
+      <p class="m you">Show me the income statement.</p>
+      <p class="m fin">Here it is, yearly. FY27 mixes actuals for Jul–Oct 2026 with forecast. Click any number to see where it comes from.</p>
+      <p class="m you">Why does R&amp;D jump in FY28?</p>
+      <p class="m fin">Your hiring plan adds 3 engineers in Q1 FY28 (Jul–Sep 2027). That takes R&amp;D from ৳31.5 L to ৳40.0 L. <button type="button" class="link" id="show-build">Show in Build</button></p>
+    </div>
+    <form class="composer glass" autocomplete="off">
+      <input type="text" aria-label="Message Finioo" placeholder="Ask Finioo… · hold ⌥ to speak" data-key="/">
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div>
+      <button type="button" class="ib mic up" data-tip="Hold to speak · ⌥" aria-label="Hold to speak" data-key="hold ⌥"><svg class="ic"><use href="#i-mic"/></svg></button>
+      <button type="submit" class="ib send" aria-label="Send"><svg class="ic"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="ptool glass">
+      <div class="proj"><b>Clinic SaaS</b><span class="tag ex">Example model</span></div>
+      <div class="seg sm tabs" role="tablist" aria-label="Model tabs" data-group="tabs" id="tabs-4">
+        <button type="button" role="tab" aria-selected="false" data-tip="⌘1">Home</button><button type="button" role="tab" aria-selected="false" data-tip="⌘2">Build</button><button type="button" role="tab" aria-selected="true" data-tip="⌘3">Results</button><button type="button" role="tab" aria-selected="false" data-tip="⌘4">Scenarios</button><button type="button" role="tab" aria-selected="false" data-tip="⌘5">Funding</button><button type="button" role="tab" aria-selected="false" data-tip="⌘6">Outputs</button><button type="button" role="tab" aria-selected="false" data-tip="⌘7">History</button>
+      </div>
+      <div class="right">
+        <button type="button" class="ibtn" data-tip="Search or ask · ⌘K" aria-label="Search or ask" data-cmdk data-key="⌘K"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button type="button" class="btn ghost left" data-share data-tip="Share an investor or bank pack"><svg class="ic"><use href="#i-share"/></svg>Share</button>
+      </div>
+    </div>
+    <div class="pscroll">
+      <div class="p-head">
+        <div>
+          <h2>Income statement <span class="u">· <span class="wroll" id="unit-h" data-word="৳ lakh">৳ lakh</span> · fiscal year Jul–Jun</span></h2>
+          <div class="sub">Clinic SaaS · Example model · Updated 21/10/2026</div>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <div class="seg sm" role="group" aria-label="Period" data-group="period">
+          <button type="button" aria-pressed="false" aria-disabled="true" data-tip="Example has yearly figures only">Monthly</button>
+          <button type="button" aria-pressed="false" aria-disabled="true" data-tip="Example has yearly figures only">Quarterly</button>
+          <button type="button" aria-pressed="true" data-v="y">Yearly</button>
+        </div>
+        <div class="seg sm" role="group" aria-label="Currency" data-group="cur">
+          <button type="button" aria-pressed="true" data-v="bdt">৳</button>
+          <button type="button" aria-pressed="false" data-v="usd">$</button>
+        </div>
+        <div class="seg sm" role="group" aria-label="Number format" data-group="fmt">
+          <button type="button" aria-pressed="true" data-v="lakh">lakh/crore</button>
+          <button type="button" aria-pressed="false" data-v="mn">million</button>
+        </div>
+        <span class="rate" id="rate">Example rate ৳122 = $1</span>
+      </div>
+      <div class="s4-grid">
+      <div class="card stmt">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="wroll" id="unit-t" data-word="৳ lakh">৳ lakh</span></th>
+              <th scope="col"><span class="yr">FY27</span><span class="tag act">Actual + forecast</span></th>
+              <th scope="col"><span class="yr">FY28</span><span class="tag fc">Forecast</span></th>
+              <th scope="col"><span class="yr">FY29</span><span class="tag fc">Forecast</span></th>
+            </tr>
+          </thead>
+          <tbody id="stmt-body"></tbody>
+        </table>
+      </div>
+      <div class="kpi hero-k s4-hero hero-only" tabindex="0" aria-describedby="h4h">
+        <div class="kpi-l"><span>FY29 revenue</span><span class="tag fc">Forecast</span></div>
+        <div class="hfig f72"><span class="roll" id="h4-rev" data-in="0"></span></div>
+        <div class="kpi-s"><span class="wroll" id="h4-unit" data-word="৳ lakh">৳ lakh</span> · 5.3× FY27</div>
+        <div class="kpi-l" style="margin-top:10px">Net profit · FY27–FY29</div>
+        <div id="spark"></div>
+        <div class="trend">Net loss narrows from <b id="h4-l0"></b> to <b id="h4-l2"></b> by FY29.</div>
+        <div class="hint glass" role="tooltip" id="h4h"><b>FY29 revenue, forecast</b><span class="f">Σ monthly MRR × 12 months</span><span class="s">Fully forecast, built from the same drivers as FY28: clinics, ARPA and churn.</span></div>
+      </div>
+      </div>
+      <div class="checks">
+        <span><svg class="ic"><use href="#i-check"/></svg>Balance sheet balances</span>
+        <span><svg class="ic"><use href="#i-check"/></svg>Cash flow ties both ways</span>
+        <span class="cnt">19 checks passed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+              <div class="toast glass" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-info"/></svg><span></span></div>
+              <div class="scrim" id="scrim"></div>
+              <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h">
+                <h3 id="sheet-h">Share <span id="sheet-proj">Clinic SaaS</span></h3>
+                <p>Every pack comes out clean and ready to send. Example models are watermarked.</p>
+                <div class="glist noico" role="radiogroup" aria-label="Pack">
+                  <div class="opt" role="radio" aria-checked="true" tabindex="0" style="display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative"><span class="t"><b>Investor update</b><span>PDF · KPIs, runway, what changed</span></span><svg class="ic chk"><use href="#i-check"/></svg></div>
+                  <div class="opt" role="radio" aria-checked="false" tabindex="-1" style="display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative;border-top:0.5px solid var(--sep)"><span class="t"><b>Bank pack</b><span>Excel + PDF · statements, DSCR, loan schedule</span></span><svg class="ic chk"><use href="#i-check"/></svg></div>
+                  <div class="opt" role="radio" aria-checked="false" tabindex="-1" style="display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative;border-top:0.5px solid var(--sep)"><span class="t"><b>Deck numbers</b><span>Keynote or PowerPoint slides</span></span><svg class="ic chk"><use href="#i-check"/></svg></div>
+                  <div class="opt" role="radio" aria-checked="false" tabindex="-1" style="display:flex;align-items:center;gap:12px;padding:10px 14px;position:relative;border-top:0.5px solid var(--sep)"><span class="t"><b>View-only link</b><span>Anyone with the link can read</span></span><svg class="ic chk"><use href="#i-check"/></svg></div>
+                </div>
+                <div class="btns">
+                  <button type="button" class="btn lg" id="sheet-cancel" data-key="esc">Cancel</button>
+                  <button type="button" class="btn primary lg" id="sheet-ok">Export</button>
+                </div>
+              </div>
+              <div class="cmd-layer" id="cmd-layer">
+                <div class="cmd-catch" id="cmd-catch"></div>
+                <div class="cmd glass" id="cmd" role="dialog" aria-modal="true" aria-label="Command bar">
+                  <div class="cmd-in">
+                    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                    <input type="text" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="Search or run a command" placeholder="Search, run a command, or ask Finioo" autocomplete="off" spellcheck="false">
+                    <span class="kc">esc</span>
+                  </div>
+                  <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></div>
+                  <div class="cmd-f"><span class="grow">Same commands as typing in chat, saying them, or asking your Claude over MCP.</span><span><span class="kc">↑</span><span class="kc">↓</span> move</span><span><span class="kc">↵</span> run</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="base"></div>
+        </div>
+      </div>
+    </div>
+    <p class="scroll-note">The screen is wider than your window. Scroll sideways inside the frame.</p>
+  </section>
+
+  <section class="ideas" aria-labelledby="s-ideas">
+    <h2 class="sec" id="s-ideas">The five borrowed ideas</h2>
+    <p>What each switch changes, and what to watch for before it goes into the design system.</p>
+    <div class="ideas-g">
+      <div class="idea">
+        <span class="k">1 · From A</span>
+        <h3>Focused numbers</h3>
+        <p>Key figures get a stronger ink (<b>--fig</b>) and one step more weight. Statement row labels drop to secondary ink, so the columns of figures read first.</p>
+        <p class="watch"><b>Watch:</b> keep it to figures. If headings get heavier too, B stops feeling calm.</p>
+      </div>
+      <div class="idea">
+        <span class="k">2 · From C</span>
+        <h3>Hero number</h3>
+        <p>One figure per screen at 70–84&nbsp;px, inside a normal B card: runway on 1 and 2 (with the safe-line gauge on 2), DSCR year 1 on 3, FY29 revenue with the net-loss trend on 4.</p>
+        <p class="watch"><b>Watch:</b> only one per screen. Two heroes compete and the cards lose their order.</p>
+      </div>
+      <div class="idea">
+        <span class="k">3 · From C</span>
+        <h3>Figure font</h3>
+        <p>Numbers use <b>Instrument Sans</b> at 78–86% width with tabular lining figures, as in C. Labels, units and chat stay in the system face. Turned off, numbers fall back to B's face.</p>
+        <p class="watch"><b>Watch:</b> it has no Bangla digits or ৳, so those fall back to the next font in the stack.</p>
+      </div>
+      <div class="idea">
+        <span class="k">4 · From C</span>
+        <h3>Motion</h3>
+        <p>When a screen opens, digits count up from zero (1&nbsp;s, right-most digit first, 70&nbsp;ms apart), lines draw along their path, the minimum and break-even lines sweep in, DSCR bars grow and the gauge fills. Undo keeps B's spring.</p>
+        <p class="watch"><b>Watch:</b> play it on open only, never on every data refresh. Reduced motion turns it off.</p>
+      </div>
+      <div class="idea">
+        <span class="k">5 · From A</span>
+        <h3>⌘K and key hints</h3>
+        <p>⌘K (Ctrl+K) or the search button opens a Spotlight-style command bar in B's glass. Shortcut chips appear only when you hover or tab to a control. <b>/</b> jumps to the chat box.</p>
+        <p class="watch"><b>Watch:</b> every command must also work by typing it in chat or asking Claude over MCP.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="Notes on this direction">
+    <div class="note">
+      <h3>Why this direction</h3>
+      <ul>
+        <li><b>Founders already trust this grammar.</b> Numbers, Notes and Keynote taught them what a grouped list, a sheet and a popover mean, so Finioo needs no learning on day one.</li>
+        <li><b>The numbers carry the screen.</b> Neutral surfaces and hairlines instead of boxes and colour leave the big tabular figures as the loudest thing.</li>
+        <li><b>One Ember per screen.</b> The brand colour and the next action are the same thing, so the eye always lands on what to do.</li>
+        <li><b>Motion explains cause and effect.</b> Undo a change and you watch runway roll back from 8.4 to 7.2, with the gauge springing to match.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Trade-offs</h3>
+      <ul>
+        <li><b>Close to Apple's look.</b> It can read as "a nice Mac app" rather than Finioo. Most of the identity rests on the glasses and Ember.</li>
+        <li><b>Glass costs GPU.</b> Blur is heavy on low-end Windows laptops and Android phones common in Dhaka. The solid fallback must be tested there, not just enabled.</li>
+        <li><b>The system font varies.</b> SF Pro on a Mac, Figtree elsewhere, and Hind Siliguri for Bangla, so numbers look slightly different across devices.</li>
+        <li><b>Airy means less dense.</b> The statement shows fewer rows than a spreadsheet. Power users will want a compact density.</li>
+        <li><b>No blue accent.</b> Selection and focus use ink, which is calmer but easier to miss.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h3>Try this</h3>
+      <ul>
+        <li>Flip <b>Pure B | B + borrowed</b> on each screen, then switch the ideas on one at a time.</li>
+        <li>Press <kbd>⌘K</kbd> and try “Undo last change”, “Explain FY28 revenue” or “Simulate: churn 2.0%”.</li>
+        <li>On screen 2, press <b>Undo</b> (or <kbd>⌘Z</kbd>) and watch runway, the gauge and the Bangla reply roll.</li>
+        <li>Hold <kbd>⌥</kbd> (Alt), or press and hold the mic, to see the glasses listen.</li>
+        <li>Hover or tab to any KPI for its explain hint.</li>
+        <li>On screen 4, click <b>58.0</b> for the explain popover, and switch ৳/$ or lakh/million.</li>
+        <li>On screen 1, press <b>Use 2.5%</b>. Try <b>Share</b> on any screen for a sheet.</li>
+      </ul>
+    </div>
+  </section>
+  <footer class="fine">Direction B Plus · B with five ideas from A and C · 21/10/2026 · All figures are example data for design review, not real founder numbers.</footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Rolling digits ---------- */
+  const LAT = "0123456789", BN = "০১২৩৪৫৬৭৮৯";
+  const dv = (c) => { let i = LAT.indexOf(c); if (i > -1) return [i, LAT]; i = BN.indexOf(c); return i > -1 ? [i, BN] : null; };
+  const toNum = (s) => {
+    const t = [...s].map((c) => { const d = dv(c); return d ? String(d[0]) : (c === "." ? "." : ""); }).join("");
+    const n = parseFloat(t) || 0;
+    return s.includes("(") || s.includes("-") ? -n : n;
+  };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function setStrip(slot, i, anim) {
+    const st = slot.lastChild;
+    if (!anim) { st.style.transition = "none"; st.style.transform = `translateY(calc(${-i} * var(--rh)))`; void st.offsetHeight; st.style.transition = ""; }
+    else st.style.transform = `translateY(calc(${-i} * var(--rh)))`;
+  }
+  // opt (B Plus): { zero } parks the digits at 0 without changing the true value;
+  // { cu, up, delay } runs C's count-up timing. Any other call drops back to B's spring.
+  function roll(el, str, animate = true, opt) {
+    if (!el) return;
+    if (!(opt && opt.zero)) el._t = str;
+    if (!(opt && opt.cu) && el.classList.contains("cu")) { el.classList.remove("cu"); $$(".strip", el).forEach((st) => { st.style.transitionDelay = ""; }); clearTimeout(el._cuT); }
+    const prev = el._v; el._v = str;
+    const chars = [...str];
+    const sig = chars.map((c) => { const d = dv(c); return d ? (d[1] === BN ? "b" : "d") : c; }).join("");
+    const nd = chars.filter(dv).map((c) => dv(c)[0]);
+    if (el._sig !== sig) {
+      el._sig = sig;
+      el.innerHTML = `<span class="sr">${esc(str)}</span><span class="rl" aria-hidden="true">` + chars.map((c) => {
+        const d = dv(c);
+        if (!d) return `<span class="ch">${esc(c)}</span>`;
+        return `<span class="slot"><span class="ph">${c}</span><span class="strip">${[...(d[1] + d[1])].map((x) => `<span>${x}</span>`).join("")}</span></span>`;
+      }).join("") + "</span>";
+      const pd = prev ? [...prev].filter(dv).map((c) => dv(c)[0]) : [];
+      $$(".slot", el).forEach((sl, i) => {
+        const from = pd[pd.length - nd.length + i];
+        sl._i = from === undefined ? nd[i] : from;
+        setStrip(sl, sl._i, false);
+      });
+    } else {
+      $(".sr", el).textContent = str;
+    }
+    const slots = $$(".slot", el);
+    if (!animate || prev === undefined || reduced()) { slots.forEach((sl, i) => { sl._i = nd[i]; setStrip(sl, nd[i], false); }); return; }
+    const up = opt && opt.up ? true : toNum(str) >= toNum(prev);
+    slots.forEach((sl, i) => {
+      let cur = sl._i; const t = nd[i]; let target;
+      if (up) { if (cur > 9) { cur -= 10; setStrip(sl, cur, false); } target = t >= cur ? t : t + 10; }
+      else { if (cur < 10) { cur += 10; setStrip(sl, cur, false); } target = t + 10 <= cur ? t + 10 : t; }
+      sl._i = target;
+      requestAnimationFrame(() => setStrip(sl, target, true));
+    });
+  }
+  function word(el, txt, dir = 1) {
+    if (!el || el._w === txt) return;
+    el._w = txt;
+    const old = $(".w.cur", el);
+    const n = document.createElement("span");
+    n.className = "w"; n.textContent = txt;
+    if (!old) { el.textContent = ""; n.classList.add("cur"); el.appendChild(n); return; }
+    el.appendChild(n);
+    if (reduced()) { old.remove(); n.classList.add("cur"); return; }
+    n.style.transition = "none"; n.style.transform = `translateY(${dir * 90}%)`; n.style.opacity = "0";
+    void n.offsetHeight;
+    n.style.transition = ""; n.classList.add("cur"); n.style.transform = ""; n.style.opacity = "";
+    old.classList.remove("cur"); old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), 700);
+  }
+  $$("[data-roll]").forEach((el) => roll(el, el.dataset.roll, false));
+
+  /* ---------- B Plus · graft 4: count up from zero (Direction C's timing) ---------- */
+  const zeroOf = (s) => [...s].map((c) => { const d = dv(c); return d ? d[1][0] : c; }).join("");
+  function parkZero(el) { if (el._t == null) return; roll(el, zeroOf(el._t), false, { zero: true }); }
+  function countUp(el, base = 0) {
+    if (el._t == null) return;
+    const target = el._t;
+    el.classList.add("cu");
+    const strips = $$(".strip", el), n = strips.length;
+    strips.forEach((st, i) => { st.style.transitionDelay = base + (n - 1 - i) * 70 + "ms"; });
+    roll(el, target, true, { cu: true, up: true });
+    clearTimeout(el._cuT);
+    el._cuT = setTimeout(() => { el.classList.remove("cu"); strips.forEach((st) => { st.style.transitionDelay = ""; }); }, base + n * 70 + 1150);
+  }
+  $$("[data-word]").forEach((el) => word(el, el.dataset.word));
+
+  /* ---------- Segmented controls ---------- */
+  const isOn = (b) => b.getAttribute("aria-selected") === "true" || b.getAttribute("aria-pressed") === "true";
+  function segMove(seg, anim = true) {
+    const th = $(".thumb", seg); const on = $$("button", seg).find(isOn);
+    if (!th) return;
+    if (!on) { th.style.opacity = "0"; return; }
+    th.style.opacity = "";
+    if (!anim) th.classList.add("nt");
+    th.style.width = on.offsetWidth + "px";
+    th.style.transform = `translateX(${on.offsetLeft}px)`;
+    if (!anim) { void th.offsetWidth; th.classList.remove("nt"); }
+  }
+  function segSet(seg, btn) {
+    $$("button", seg).forEach((b) => {
+      const attr = b.hasAttribute("aria-selected") ? "aria-selected" : "aria-pressed";
+      b.setAttribute(attr, b === btn ? "true" : "false");
+      if (attr === "aria-selected") b.tabIndex = b === btn ? 0 : -1;
+    });
+    segMove(seg);
+  }
+  const handlers = {};
+  $$(".seg").forEach((seg) => {
+    const th = document.createElement("span"); th.className = "thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+    segMove(seg, false);
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b || !seg.contains(b)) return;
+      if (b.getAttribute("aria-disabled") === "true") return;
+      const g = seg.dataset.group;
+      if (g === "tabs") { toast("This preview shows one tab per screen"); return; }
+      segSet(seg, b);
+      handlers[g] && handlers[g](b.dataset.v, b);
+    });
+    if (seg.getAttribute("role") === "tablist" && seg.dataset.group === "scene") {
+      seg.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const bs = $$("button", seg); const i = bs.findIndex(isOn);
+        const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length];
+        n.focus(); n.click(); e.preventDefault();
+      });
+    }
+  });
+  const reflowSegs = () => $$(".seg").forEach((s) => segMove(s, false));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflowSegs);
+  window.addEventListener("load", reflowSegs);
+
+  /* ---------- Theme ---------- */
+  function applyTheme(v, animate = true) {
+    if (animate && !reduced()) { root.classList.add("theming"); setTimeout(() => root.classList.remove("theming"), 420); }
+    if (v === "light" || v === "dark") root.setAttribute("data-theme", v); else root.removeAttribute("data-theme");
+    try { localStorage.setItem("finioo-dir-b-plus-theme", v); } catch (e) {}
+    requestAnimationFrame(paintTokens);
+  }
+  handlers.theme = (v) => applyTheme(v);
+  try {
+    const saved = localStorage.getItem("finioo-dir-b-plus-theme");
+    if (saved && saved !== "auto") {
+      const b = $(`.seg[data-group="theme"] button[data-v="${saved}"]`);
+      if (b) { segSet(b.parentElement, b); applyTheme(saved, false); }
+    }
+  } catch (e) {}
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(paintTokens));
+
+  /* ---------- Token swatches ---------- */
+  const TOKENS = [["--page", "Page"], ["--canvas", "Canvas"], ["--surface", "Surface"], ["--material", "Material (glass)"], ["--fg", "Ink"], ["--fg-2", "Secondary ink"], ["--sep", "Hairline"], ["--ember", "Ember · action + bridge"], ["--risk", "Risk · real danger only"], ["--caution", "Caution · red-amber"], ["--pos", "Positive"], ["--forest", "Forest · brand ink"], ["--fig", "Figure ink · idea 1"]];
+  const tokWrap = $("#tokens");
+  tokWrap.innerHTML = TOKENS.map(([v, n]) => `<div class="tok"><i style="background: var(${v})"></i><span><b>${n}</b><code data-t="${v}"></code></span></div>`).join("");
+  function paintTokens() {
+    const cs = getComputedStyle(root);
+    $$("code[data-t]", tokWrap).forEach((c) => { c.textContent = cs.getPropertyValue(c.dataset.t).trim().replace(/\s+/g, " "); });
+  }
+  paintTokens();
+
+  /* ---------- Demo roller in the type card ---------- */
+  const demoVals = ["1,56,000", "1,68,480", "1,44,300", "1,56,000"]; let demoI = 0;
+  $("#demo-roll-btn").addEventListener("click", () => { demoI = (demoI + 1) % demoVals.length; roll($("#demo-roll"), demoVals[demoI]); });
+
+  /* ---------- Mascot ---------- */
+  const MM = `<g class="frame">
+    <circle class="pulse" cx="74" cy="80" r="40"/><circle class="pulse" cx="166" cy="80" r="40"/>
+    <circle class="pulse p2" cx="74" cy="80" r="40"/><circle class="pulse p2" cx="166" cy="80" r="40"/>
+    <circle class="ring" cx="74" cy="80" r="40"/><circle class="ring" cx="166" cy="80" r="40"/>
+    <g class="pupils"><circle class="pupil" cx="83" cy="81" r="13"/><circle class="pupil" cx="157" cy="81" r="13"/></g>
+    <path class="smile" d="M60 86 Q74 66 88 86"/><path class="smile" d="M152 86 Q166 66 180 86"/>
+    <rect class="bridge" x="103" y="73" width="34" height="13" rx="5"/>
+  </g>`;
+  const STATUS = { idle: "Ready", glance: "Looking at your numbers", think: "Thinking…", listen: "Listening · release ⌥ to send", alert: "Needs your attention", happy: "Done" };
+  $$("svg.mm").forEach((s) => { s.innerHTML = MM; });
+  const scenes = $$(".scene");
+  let cur = 0;
+  const sceneEl = () => scenes[cur];
+  function mascot(state, scene = sceneEl()) {
+    const m = $("svg.mm", scene); if (!m) return;
+    m.dataset.state = "idle";
+    requestAnimationFrame(() => requestAnimationFrame(() => { m.dataset.state = state; }));
+    const st = $(".mm-status", scene); if (st) st.textContent = STATUS[state];
+    scene._state = state;
+    if (scene === sceneEl()) {
+      const seg = $('.seg[data-group="mascot"]');
+      const b = $(`button[data-v="${state}"]`, seg); if (b) segSet(seg, b);
+    }
+  }
+  handlers.mascot = (v) => { mascot(v); sceneEl()._base = v; };
+  scenes.forEach((s) => { s._base = s.dataset.mascot; const m = $("svg.mm", s); m.dataset.state = s._base; $(".mm-status", s).textContent = STATUS[s._base]; });
+  let timer;
+  function pulseThink(then, ms = 900) { clearTimeout(timer); mascot("think"); timer = setTimeout(() => { mascot(then); }, ms); }
+
+  /* ---------- Toast ---------- */
+  const toastEl = $("#toast"); let tt;
+  function toast(msg) { $("span", toastEl).textContent = msg; toastEl.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("on"), 2400); }
+
+  /* ---------- Scenes ---------- */
+  const CAPS = [
+    "<b>First run.</b> Nadia, founder of a clinic-software startup, answers a few questions; the model builds itself on the right.",
+    "<b>Return visit, a month later.</b> Finioo leads with what changed. Undo the change and watch the numbers roll back.",
+    "<b>Hospital founder.</b> A ৳420 Cr project that fails the bank's DSCR test in years 1–4.",
+    "<b>Results tab.</b> The income statement, with every number able to explain itself.",
+  ];
+  /* ---------- B Plus · grafts ---------- */
+  const GRAFTS = ["focus", "hero", "figfont", "motion", "keys"];
+  const graftOn = (g) => root.classList.contains("graft-" + g);
+  // Graft 4: park the figures at zero and the gauges empty, then let them run once the scene is on
+  function prepOpen(sc) {
+    $$(".roll[data-in]", sc).forEach(parkZero);
+    if (sc === scenes[1]) GAUGES.forEach(([f, k]) => { [$(f), $(k)].forEach((e) => { e.style.transition = "none"; }); $(f).style.transform = "scaleX(0)"; $(k).style.transform = "translateX(0%)"; });
+  }
+  function runOpen(sc) {
+    $$(".roll[data-in]", sc).forEach((el) => countUp(el, +el.dataset.in || 0));
+    if (sc === scenes[1]) {
+      GAUGES.forEach(([f, k]) => [$(f), $(k)].forEach((e) => { void e.offsetWidth; e.style.transition = "transform 1000ms var(--ease-c) 250ms"; }));
+      gauge(gaugeM);
+      clearTimeout(sc._gT);
+      sc._gT = setTimeout(() => GAUGES.forEach(([f, k]) => [$(f), $(k)].forEach((e) => { e.style.transition = ""; })), 1400);
+    }
+  }
+  function showScene(i, focusCap) {
+    const prev = sceneEl();
+    cur = i;
+    scenes.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle("is-on", false);
+      if (on) { s.removeAttribute("inert"); s.removeAttribute("aria-hidden"); }
+      else { s.setAttribute("inert", ""); s.setAttribute("aria-hidden", "true"); }
+    });
+    if (prev && prev !== scenes[i]) prev.classList.remove("is-on");
+    const motion = graftOn("motion") && !reduced();
+    if (motion) prepOpen(scenes[i]);
+    requestAnimationFrame(() => requestAnimationFrame(() => { scenes[i].classList.add("is-on"); if (motion) runOpen(scenes[i]); }));
+    $("#scene-cap").innerHTML = CAPS[i];
+    const m = $(".msgs", scenes[i]); m.scrollTop = m.scrollHeight;
+    mascot(scenes[i]._state || scenes[i]._base, scenes[i]);
+    $("#sheet-proj").textContent = $(".proj b", scenes[i]).textContent;
+    const seg = $('.seg[data-group="scene"]'); const b = $$("button", seg)[i]; if (!isOn(b)) segSet(seg, b);
+    requestAnimationFrame(() => $$(".seg", scenes[i]).forEach((s) => segMove(s, false)));
+  }
+  handlers.scene = (v) => showScene(+v);
+
+  /* ---------- Fit the laptop frame ---------- */
+  const vp = $("#viewport"), sizer = $("#sizer"), lap = $("#laptop");
+  function fit() {
+    const W = lap.offsetWidth, H = lap.offsetHeight, w = vp.clientWidth;
+    let s = Math.min(1, w / W); s = Math.max(s, 0.45);
+    lap.style.transform = `scale(${s})`;
+    sizer.style.width = W * s + "px"; sizer.style.height = H * s + "px";
+    vp.classList.toggle("scrolls", W * s > w + 1);
+  }
+  new ResizeObserver(fit).observe(vp); fit();
+
+  /* ---------- Charts ---------- */
+  const NS = (tag, attrs, txt) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(" ")}>${txt == null ? "" : txt}</${tag}>`;
+  function topBar(x, y, w, h, r) { r = Math.min(r, w / 2, h); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+
+  // Cash curve: ৳38.5 L today to zero in Jun 2027 (example data)
+  (function cash() {
+    const W = 816, H = 176, L = 46, R = 14, T = 14, B = 24, xmax = 10, ymax = 40;
+    const pw = W - L - R, ph = H - T - B;
+    const x = (i) => L + pw * i / xmax, y = (v) => T + ph * (1 - v / ymax);
+    const c = (i) => 38.5 - 5.003 * i + 0.05 * i * i;
+    const pts = []; for (let i = 0; i <= 8.4001; i += 0.2) pts.push([x(i), y(Math.max(0, c(i)))]);
+    pts[pts.length - 1] = [x(8.4), y(0)];
+    const d = "M" + pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
+    const months = ["Oct 2026", "Nov", "Dec", "Jan 2027", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cash in the bank, example data: ৳38.5 lakh in October 2026, falling to zero in June 2027.">`;
+    s += `<defs><linearGradient id="cashg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--chart-area);stop-opacity:.10"/><stop offset="1" style="stop-color:var(--chart-area);stop-opacity:0"/></linearGradient></defs>`;
+    [0, 10, 20, 30, 40].forEach((v) => { s += NS("line", { class: "grid", x1: L, x2: W - R, y1: y(v), y2: y(v) }); s += NS("text", { class: "ax", x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v === 0 ? "0" : "৳" + v + " L"); });
+    months.forEach((m, i) => { s += NS("text", { class: "ax", x: x(i), y: H - 6, "text-anchor": i === 0 ? "start" : "middle" }, m); });
+    s += NS("path", { class: "area", d: d + `L${x(8.4)},${y(0)}L${x(0)},${y(0)}Z`, fill: "url(#cashg)" });
+    s += NS("path", { class: "line", d, pathLength: 1 });
+    s += `<g class="fade-in">` + NS("circle", { class: "pt", cx: x(0), cy: y(38.5), r: 4.5 }) + NS("text", { class: "lbl", x: x(0) + 10, y: y(38.5) - 9 }, "৳38.5 L today");
+    s += NS("circle", { class: "zero", cx: x(8.4), cy: y(0), r: 5.5 }) + NS("text", { class: "lbl r", x: x(8.4) + 12, y: y(0) - 8 }, "Cash-zero · Jun 2027") + `</g>`;
+    $("#cash-chart").innerHTML = s + "</svg>";
+  })();
+
+  // DSCR, Y1–Y10, minimum 1.25
+  // B Plus: the same chart at two widths; the narrow one sits beside the DSCR hero (graft 2) at 1:1 scale.
+  function dscr(target, W, bwr, bandText) {
+    const v = [0.62, 0.88, 1.04, 1.18, 1.31, 1.42, 1.51, 1.58, 1.63, 1.69];
+    const H = 214, L = 34, R = 100, T = 30, B = 26, ymax = 2;
+    const pw = W - L - R, ph = H - T - B, band = pw / 10, bw = band * bwr;
+    const y = (n) => T + ph * (1 - n / ymax);
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="DSCR by operating year: ${v.map((n, i) => "Y" + (i + 1) + " " + n.toFixed(2)).join(", ")}. Bank minimum 1.25. Years 1 to 4 are below it.">`;
+    s += NS("rect", { class: "band", x: L, y: 2, width: band * 4, height: H - B - 2, rx: 8 });
+    s += NS("text", { class: "bandl", x: L + 10, y: 18 }, bandText);
+    [0, 0.5, 1, 1.5, 2].forEach((n) => { s += NS("line", { class: "grid", x1: L, x2: W - R, y1: y(n), y2: y(n) }); s += NS("text", { class: "ax", x: L - 8, y: y(n) + 4, "text-anchor": "end" }, n.toFixed(1)); });
+    v.forEach((n, i) => {
+      const bx = L + band * i + (band - bw) / 2, by = y(n), r = n < 1.25;
+      s += `<path class="bar${r ? " r" : ""}" style="--i:${i}" d="${topBar(bx, by, bw, y(0) - by, 5)}"/>`;
+      s += NS("text", { class: "ax", x: bx + bw / 2, y: H - 7, "text-anchor": "middle" }, "Y" + (i + 1));
+    });
+    s += NS("line", { class: "min", x1: L, x2: W - R + 4, y1: y(1.25), y2: y(1.25) });
+    v.forEach((n, i) => {
+      const bx = L + band * i + (band - bw) / 2;
+      const low = n < 1.25;
+      s += NS("text", { class: "lbl nv fade-in" + (low ? " in" : ""), x: bx + bw / 2, y: low ? y(n) + 17 : y(n) - 8, "text-anchor": "middle" }, n.toFixed(2));
+    });
+    s += NS("text", { class: "lbl", x: W - R + 12, y: y(1.25) - 3 }, "Bank minimum");
+    s += NS("text", { class: "lbl m nv", x: W - R + 12, y: y(1.25) + 12 }, "1.25");
+    $(target).innerHTML = s + "</svg>";
+  }
+  dscr("#dscr-chart", 816, 0.5, "Below the bank's minimum · Y1–Y4");
+  dscr("#dscr-chart-n", 576, 0.62, "Below the minimum · Y1–Y4");
+
+  // Occupancy ramp Y1–Y5 with break-even 58%
+  (function occ() {
+    const v = [35, 52, 64, 72, 76];
+    const W = 300, H = 150, L = 34, R = 22, T = 22, B = 24;
+    const pw = W - L - R, ph = H - T - B, x = (i) => L + 16 + (pw - 16) * i / 4, y = (n) => T + ph * (1 - n / 100);
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Occupancy ramp: ${v.map((n, i) => "Y" + (i + 1) + " " + n + "%").join(", ")}. Break-even 58%.">`;
+    [0, 50, 100].forEach((n) => { s += NS("line", { class: "grid", x1: L, x2: W - R, y1: y(n), y2: y(n) }); s += NS("text", { class: "ax", x: L - 8, y: y(n) + 4, "text-anchor": "end" }, n + "%"); });
+    s += NS("line", { class: "be", x1: L, x2: W - R, y1: y(58), y2: y(58) });
+    s += NS("text", { class: "lbl m", x: W - R, y: y(58) + 15, "text-anchor": "end" }, "Break-even 58%");
+    s += NS("path", { class: "line", d: "M" + v.map((n, i) => x(i) + "," + y(n)).join("L"), pathLength: 1 });
+    v.forEach((n, i) => {
+      s += `<g class="fade-in">` + NS("circle", { class: "pt" + (n < 58 ? " hollow" : ""), cx: x(i), cy: y(n), r: 4.5 });
+      s += NS("text", { class: "lbl nv", x: x(i), y: y(n) - 10, "text-anchor": "middle" }, n + "%") + `</g>`;
+      s += NS("text", { class: "ax", x: x(i), y: H - 6, "text-anchor": "middle" }, "Y" + (i + 1));
+    });
+    $("#occ-chart").innerHTML = s + "</svg>";
+  })();
+
+  // Project cost breakdown (৳ Cr)
+  (function cost() {
+    const items = [["Land", 95], ["Building", 170], ["Medical equipment", 110], ["Pre-operating", 15], ["Interest during construction", 18], ["Working capital", 12]];
+    const tot = items.reduce((a, b) => a + b[1], 0);
+    let s = `<div class="stack" role="img" aria-label="Project cost ৳${tot} Cr split into six lines">` + items.map((it, i) => `<i style="flex:${it[1]} 1 0;background:var(--c${i + 1});--i:${i}"></i>`).join("") + "</div>";
+    s += `<div class="legend">` + items.map((it, i) => `<div><i style="background:var(--c${i + 1})"></i><span title="${it[0]}">${it[0]}</span><b>${it[1]}</b><em>${Math.round(it[1] / tot * 100)}%</em></div>`).join("") + "</div>";
+    s += `<div class="total"><span>Total project cost</span><b>৳${tot} Cr</b></div>`;
+    $("#cost").innerHTML = s;
+  })();
+
+  /* ---------- Statement ---------- */
+  const ROWS = [
+    ["Revenue", [24.6, 58.0, 131.0], ""],
+    ["Cost of revenue", [-5.4, -12.2, -26.2], ""],
+    ["Gross profit", [19.2, 45.8, 104.8], "tot"],
+    ["Gross margin", ["78.0%", "79.0%", "80.0%"], "pct pre"],
+    ["Sales & marketing", [-22.0, -32.0, -42.0], ""],
+    ["Research & development", [-31.5, -40.0, -50.0], ""],
+    ["General & admin", [-9.8, -14.0, -20.0], "pre"],
+    ["EBITDA", [-44.1, -40.2, -7.2], "tot pre"],
+    ["Depreciation & amortisation", [-1.2, -1.8, -2.4], "pre"],
+    ["Profit before tax", [-45.3, -42.0, -9.6], "tot pre"],
+    ["Tax (minimum tax)", [-0.2, -0.4, -0.8], "pre tax"],
+    ["Net profit", [-45.5, -42.4, -10.4], "tot net"],
+  ];
+  const RATE = 122;
+  const fmtState = { cur: "bdt", fmt: "lakh" };
+  function conv(v) {
+    if (typeof v === "string") return v;
+    const bdt = v * 1e5;
+    let n, dp;
+    if (fmtState.cur === "bdt") { if (fmtState.fmt === "lakh") { n = bdt / 1e5; dp = 1; } else { n = bdt / 1e6; dp = 2; } }
+    else { n = bdt / RATE / 1e3; dp = 1; }
+    const s = Math.abs(n).toFixed(dp);
+    return n < 0 ? `(${s})` : s;
+  }
+  const unitLabel = () => fmtState.cur === "bdt" ? (fmtState.fmt === "lakh" ? "৳ lakh" : "৳ million") : "$ thousand";
+  const unitShort = () => fmtState.cur === "bdt" ? (fmtState.fmt === "lakh" ? ["৳", " L"] : ["৳", " M"]) : ["$", "K"];
+  const body = $("#stmt-body");
+  body.innerHTML = ROWS.map((r, ri) => {
+    const cls = r[2];
+    const label = cls.includes("tax") ? `${r[0]} <span class="tag fc" style="margin-left:6px">Estimate</span>` : esc(r[0]);
+    const cells = r[1].map((v, ci) => {
+      if (ri === 0 && ci === 1) {
+        return `<td class="sel"><button type="button" class="cellbtn" id="rev-btn" aria-expanded="true" aria-controls="explain" aria-label="FY28 revenue, explain" data-key="↵"><span class="roll" data-k="${ri}-${ci}" data-in="${ri * 28 + 120}"></span></button>` +
+          `<div class="pop glass" id="explain" role="dialog" aria-label="Explain FY28 revenue">
+            <div class="pop-h"><div><div class="eyebrow">Explain this number</div><b>FY28 revenue · <span id="pop-v" class="pv"></span></b></div><button type="button" class="ibtn" id="pop-x" aria-label="Close" data-key="esc"><svg class="ic"><use href="#i-x"/></svg></button></div>
+            <div class="pop-sec"><div class="lbl">Formula</div><code>Σ monthly MRR × 12 months</code></div>
+            <div class="pop-sec"><div class="lbl">Drivers</div><ul class="drv">
+              <li><span>Clinics</span><b>52 → 140</b></li>
+              <li><span>ARPA</span><b>৳3,000 → ৳3,450</b></li>
+              <li><span>Churn</span><b>2.5% <span class="tag ai"><svg aria-hidden="true"><use href="#gl"/></svg>AI-proposed</span></b></li>
+            </ul></div>
+            <div class="pop-sec"><div class="lbl">Sources</div><div class="tagrow"><span class="tag act">Actual · Jul–Oct 2026</span><span class="tag fc">Forecast</span><span class="tag ai"><svg aria-hidden="true"><use href="#gl"/></svg>AI-proposed: churn</span></div></div>
+            <div class="pop-f"><button type="button" class="btn sm" id="pop-ask">Ask about this</button><span>Esc to close</span></div>
+          </div></td>`;
+      }
+      return `<td><span class="roll" data-k="${ri}-${ci}"${typeof v === "string" ? "" : ` data-in="${ri * 28 + 120}"`}></span></td>`;
+    }).join("");
+    return `<tr class="${cls}"><td>${label}</td>${cells}</tr>`;
+  }).join("");
+  function paintStmt(anim) {
+    ROWS.forEach((r, ri) => r[1].forEach((v, ci) => roll($(`[data-k="${ri}-${ci}"]`, body), conv(v), anim)));
+    const [a, b] = unitShort();
+    const pv = $("#pop-v"); pv.innerHTML = `${a}<span class="roll" id="pop-roll"></span>${b}`;
+    roll($("#pop-roll"), conv(58.0), false);
+    word($("#unit-h"), unitLabel()); word($("#unit-t"), unitLabel());
+    $("#rate").classList.toggle("on", fmtState.cur === "usd");
+    // B Plus · graft 2: FY29 revenue hero and the net-profit trend beside the table
+    roll($("#h4-rev"), conv(131.0), anim);
+    word($("#h4-unit"), unitLabel());
+    $("#h4-l0").textContent = conv(-45.5); $("#h4-l2").textContent = conv(-10.4);
+    spark();
+  }
+  function spark() {
+    const np = [-45.5, -42.4, -10.4], W = 208, H = 96, T = 6, base = T, maxh = 58, bw = 40, gap = (W - bw * 3) / 2;
+    let s = `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Net profit: FY27 ${conv(np[0])}, FY28 ${conv(np[1])}, FY29 ${conv(np[2])} (${unitLabel()})">`;
+    s += NS("line", { class: "zl", x1: 0, x2: W, y1: base, y2: base });
+    np.forEach((v, i) => {
+      const h = Math.max(3, Math.abs(v) / 45.5 * maxh), x = i * (bw + gap);
+      s += `<path class="sb${i === 2 ? " last" : ""}" style="--i:${i}" d="M${x},${base}H${x + bw}V${base + h - 4}Q${x + bw},${base + h} ${x + bw - 4},${base + h}H${x + 4}Q${x},${base + h} ${x},${base + h - 4}Z"/>`;
+      s += NS("text", { class: "sv", x: x + bw / 2, y: base + h + 14, "text-anchor": "middle" }, conv(v));
+      s += NS("text", { class: "sx", x: x + bw / 2, y: H - 2, "text-anchor": "middle" }, "FY" + (27 + i));
+    });
+    $("#spark").innerHTML = s + "</svg>";
+  }
+  paintStmt(false);
+  handlers.cur = (v) => {
+    fmtState.cur = v;
+    const fs = $('.seg[data-group="fmt"]');
+    fs.classList.toggle("off", v === "usd");
+    $$("button", fs).forEach((b) => b.setAttribute("aria-disabled", String(v === "usd")));
+    fs.dataset.tip = v === "usd" ? "Dollars show in thousands" : "";
+    if (v !== "usd") fs.removeAttribute("data-tip");
+    paintStmt(true);
+  };
+  handlers.fmt = (v) => { fmtState.fmt = v; paintStmt(true); };
+
+  const pop = $("#explain"), revBtn = $("#rev-btn");
+  function setPop(open) { if (open) pop.removeAttribute("hidden"); else pop.setAttribute("hidden", ""); revBtn.setAttribute("aria-expanded", String(open)); }
+  revBtn.addEventListener("click", (e) => { e.stopPropagation(); setPop(pop.hasAttribute("hidden")); });
+  $("#pop-x").addEventListener("click", () => { setPop(false); revBtn.focus(); });
+  $("#pop-ask").addEventListener("click", () => { setPop(false); const inp = $("input", scenes[3]); inp.value = "Why is FY28 revenue ৳58.0 L?"; inp.dispatchEvent(new Event("input")); inp.focus(); });
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  scenes[3].addEventListener("click", (e) => { if (!pop.hasAttribute("hidden") && !e.target.closest(".pop")) setPop(false); });
+  $("#show-build").addEventListener("click", () => toast("Preview: opens the hiring plan in Build"));
+
+  /* ---------- Screen 1: proposed churn ---------- */
+  const propose = $("#propose");
+  function useChurn(on) {
+    propose.classList.toggle("is-used", on);
+    word($("#churn-known"), on ? "2.5% · AI-proposed, in use" : "2.5% · waiting for you", on ? 1 : -1);
+    if (on) pulseThink("happy", 700); else mascot("glance");
+    scenes[0]._base = on ? "happy" : "glance";
+    (on ? $("#unuse-churn") : $("#use-churn")).focus({ preventScroll: true });
+  }
+  $("#use-churn").addEventListener("click", () => useChurn(true));
+  $("#unuse-churn").addEventListener("click", () => useChurn(false));
+  $("#change-churn").addEventListener("click", () => { const inp = $("input", scenes[0]); inp.value = "My churn is about "; inp.dispatchEvent(new Event("input")); inp.focus(); });
+
+  /* ---------- Screen 2: Undo / Redo ---------- */
+  let applied = true;
+  function setApplied(v) {
+    applied = v;
+    const dir = v ? 1 : -1;
+    ["#k-run", "#hk-run"].forEach((id) => roll($(id), v ? "8.4" : "7.2"));
+    ["#k-run-d1", "#hk-run-d1"].forEach((id) => {
+      word($(id), v ? "▲1.2 vs before the change" : "Change undone", dir);
+      $(id).classList.toggle("good", v); $(id).classList.toggle("flat", !v);
+    });
+    ["#k-run-d2", "#hk-run-d2"].forEach((id) => roll($(id), v ? "0.6" : "1.8"));
+    ["#k-zero", "#k-zero-h", "#hk-zero", "#hk-zero-h"].forEach((id) => word($(id), v ? "Jun" : "Apr", dir));
+    ["#g-short", "#hg-short"].forEach((id) => roll($(id), v ? "0.6" : "1.8"));
+    roll($("#bn-run"), v ? "৮.৪" : "৭.২");
+    word($("#bn-month"), v ? "জুন" : "এপ্রিল", dir);
+    word($("#chg-title"), v ? "2 changes applied" : "2 changes undone", dir);
+    word($("#undo-l"), v ? "Undo" : "Redo", dir);
+    $("#chg-note").textContent = v ? "Nothing else was touched." : "Hires are back in February.";
+    $("#change").classList.toggle("is-undone", !v);
+    $("#row-moved").classList.toggle("gone", !v);
+    gauge(v ? 8.4 : 7.2);
+    scenes[1]._base = v ? "happy" : "alert";
+    mascot(v ? "happy" : "alert", scenes[1]);
+  }
+  let gaugeM = 8.4;
+  const GAUGES = [["#g-fill", "#g-knob"], ["#hg-fill", "#hg-knob"]];
+  function gauge(m) {
+    gaugeM = m;
+    GAUGES.forEach(([f, k]) => { $(f).style.transform = `scaleX(${m / 12})`; $(k).style.transform = `translateX(${m / 12 * 100}%)`; });
+  }
+  gauge(8.4);
+  $("#undo").addEventListener("click", () => setApplied(!applied));
+
+  /* ---------- Recommendations, simulate, apply ---------- */
+  $$("[data-toast]").forEach((b) => b.addEventListener("click", () => toast(b.dataset.toast)));
+  $$("[data-apply]").forEach((b) => b.addEventListener("click", () => { pulseThink(sceneEl()._base, 800); toast("Preview: Apply adds a change card here, with Undo"); }));
+  $$("[data-sim]").forEach((b) => b.addEventListener("click", () => { pulseThink("alert", 1000); toast("Preview: opens a side-by-side scenario"); }));
+  $$(".glist li.tap").forEach((li) => {
+    const go = () => { const inp = $("input", sceneEl()); inp.value = "Let's do " + $("b", li).textContent.toLowerCase(); inp.dispatchEvent(new Event("input")); inp.focus(); };
+    li.addEventListener("click", go);
+    li.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
+  /* ---------- Composer: send, hold to speak ---------- */
+  $$(".composer").forEach((f) => {
+    const inp = $("input", f), send = $(".send", f), msgs = $(".msgs", f.parentElement);
+    inp.addEventListener("input", () => send.classList.toggle("on", inp.value.trim().length > 0));
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const t = inp.value.trim(); if (!t) return;
+      const p = document.createElement("p"); p.className = "m you"; p.textContent = t; msgs.appendChild(p);
+      inp.value = ""; send.classList.remove("on");
+      msgs.scrollTo({ top: msgs.scrollHeight, behavior: reduced() ? "auto" : "smooth" });
+      const sc = f.closest(".scene"); const base = sc._base;
+      clearTimeout(timer); mascot("think", sc);
+      timer = setTimeout(() => {
+        const r = document.createElement("p"); r.className = "m fin";
+        r.textContent = "This is a design preview, so nothing ran. In the product I'd do it now and show a change card with Undo.";
+        msgs.appendChild(r); msgs.scrollTo({ top: msgs.scrollHeight, behavior: reduced() ? "auto" : "smooth" });
+        mascot(base, sc);
+      }, 1100);
+    });
+    const mic = $(".mic", f);
+    mic.addEventListener("pointerdown", (e) => { mic.setPointerCapture(e.pointerId); listen(true); });
+    mic.addEventListener("pointerup", () => listen(false));
+    mic.addEventListener("pointercancel", () => listen(false));
+    mic.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); listen(true); } });
+    mic.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") listen(false); });
+  });
+  let listening = false;
+  function listen(on) {
+    if (on === listening) return;
+    listening = on;
+    const sc = sceneEl();
+    $(".composer", sc).classList.toggle("listening", on);
+    if (on) { clearTimeout(timer); mascot("listen", sc); } else mascot(sc._base, sc);
+  }
+
+  /* ---------- Share sheet ---------- */
+  const sheet = $("#sheet"), scrim = $("#scrim"); let sheetFrom = null;
+  function openSheet(btn) { sheetFrom = btn; scrim.classList.add("on"); sheet.classList.add("on"); setTimeout(() => $('.opt[aria-checked="true"]', sheet).focus({ preventScroll: true }), 50); }
+  function closeSheet() { scrim.classList.remove("on"); sheet.classList.remove("on"); if (sheetFrom) sheetFrom.focus({ preventScroll: true }); }
+  $$("[data-share]").forEach((b) => b.addEventListener("click", () => openSheet(b)));
+  scrim.addEventListener("click", closeSheet);
+  $("#sheet-cancel").addEventListener("click", closeSheet);
+  $("#sheet-ok").addEventListener("click", () => { closeSheet(); toast("Preview: nothing was exported"); });
+  const opts = $$(".opt", sheet);
+  function pick(o) { opts.forEach((x) => { const on = x === o; x.setAttribute("aria-checked", String(on)); x.tabIndex = on ? 0 : -1; }); o.focus({ preventScroll: true }); }
+  opts.forEach((o, i) => {
+    o.addEventListener("click", () => pick(o));
+    o.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); pick(opts[(i + 1) % opts.length]); }
+      if (e.key === "ArrowUp") { e.preventDefault(); pick(opts[(i + opts.length - 1) % opts.length]); }
+      if (e.key === " ") { e.preventDefault(); pick(o); }
+    });
+  });
+
+  /* =====================================================================
+     B PLUS · comparison panel: master "Pure B | B + borrowed" + five switches
+     ===================================================================== */
+  const boxes = $$("input[data-graft]");
+  const modeSeg = $('.seg[data-group="mode"]');
+  function saveGrafts() { try { localStorage.setItem("finioo-dir-b-plus-grafts", JSON.stringify(GRAFTS.filter(graftOn))); } catch (e) {} }
+  function syncPanel() {
+    const n = GRAFTS.filter(graftOn).length;
+    boxes.forEach((b) => { b.checked = graftOn(b.dataset.graft); });
+    $("#mode-plus").textContent = n === 5 || n === 0 ? "B + borrowed" : `B + ${n} of 5`;
+    const b = $(`button[data-v="${n === 0 ? "pure" : "plus"}"]`, modeSeg);
+    segSet(modeSeg, b);
+    requestAnimationFrame(() => segMove(modeSeg, false));
+  }
+  function setGraft(g, on, opts = {}) {
+    root.classList.toggle("graft-" + g, on);
+    if (g === "keys" && !on) { closeCmd(false); hideChip(); }
+    if (!opts.quiet) afterGraftChange([g]);
+  }
+  function afterGraftChange(changed) {
+    syncPanel(); saveGrafts();
+    // Layout and font changes move the segmented thumbs
+    requestAnimationFrame(reflowSegs);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflowSegs);
+    // Let the founder see the motion and the hero arrive
+    if (graftOn("motion") && (changed.includes("motion") || changed.includes("hero"))) showScene(cur);
+  }
+  boxes.forEach((b) => b.addEventListener("change", () => setGraft(b.dataset.graft, b.checked)));
+  handlers.mode = (v) => {
+    GRAFTS.forEach((g) => setGraft(g, v === "plus", { quiet: true }));
+    afterGraftChange(GRAFTS);
+  };
+  $("#replay").addEventListener("click", () => showScene(cur));
+  syncPanel();
+
+  /* =====================================================================
+     B PLUS · graft 5: key hints, only on hover or keyboard focus
+     One floating chip, outside the scaled frame, so it never shifts layout
+     or gets clipped, and stays 11 px at any frame scale.
+     ===================================================================== */
+  const chip = document.createElement("div");
+  chip.className = "kchip"; chip.setAttribute("aria-hidden", "true");
+  document.body.appendChild(chip);
+  let chipFor = null, chipT;
+  function showChip(el) {
+    if (!graftOn("keys") || !el.dataset.key) return;
+    chipFor = el;
+    chip.textContent = el.dataset.key;
+    const r = el.getBoundingClientRect();
+    chip.style.left = r.right + "px"; chip.style.top = r.top + "px";
+    clearTimeout(chipT);
+    chipT = setTimeout(() => chip.classList.add("on"), 90);
+  }
+  function hideChip(el) { if (el && el !== chipFor) return; clearTimeout(chipT); chipFor = null; chip.classList.remove("on"); }
+  document.addEventListener("pointerover", (e) => { if (e.pointerType === "touch") return; const t = e.target.closest && e.target.closest("[data-key]"); if (t && t !== chipFor) showChip(t); });
+  document.addEventListener("pointerout", (e) => { const t = e.target.closest && e.target.closest("[data-key]"); if (t && !t.contains(e.relatedTarget)) hideChip(t); });
+  document.addEventListener("focusin", (e) => { const t = e.target.closest && e.target.closest("[data-key]"); if (t && t.matches(":focus-visible")) showChip(t); else if (!t) hideChip(); });
+  document.addEventListener("focusout", (e) => { const t = e.target.closest && e.target.closest("[data-key]"); if (t) hideChip(t); });
+  document.addEventListener("scroll", () => hideChip(), true);
+  window.addEventListener("resize", () => hideChip());
+
+  /* =====================================================================
+     B PLUS · graft 5: ⌘K command bar (Spotlight-style, B's glass)
+     ===================================================================== */
+  const cmdLayer = $("#cmd-layer"), cmdQ = $("#cmd-q"), cmdList = $("#cmd-list");
+  const askIn = (sc, text) => { const inp = $("input", sc); inp.value = text; inp.dispatchEvent(new Event("input")); return inp; };
+  const later = (fn, ms) => setTimeout(fn, reduced() ? 0 : ms);
+  const COMMANDS = [
+    { g: "Simulate", ic: "i-flask", t: () => "Simulate: churn 2.0%", s: () => "New scenario from Base case. The base model stays as it is.", k: [], words: "simulate scenario churn 2.0 what if",
+      run: () => { if (cur > 1 && cur !== 3) showScene(0); pulseThink(sceneEl()._base, 900); later(() => toast("Preview: scenario “Churn 2.0%” created. Base model unchanged."), 500); } },
+    { g: "Simulate", ic: "i-flask", t: () => "Simulate: 4-year grace period", s: () => "Shanti General Hospital · DSCR side by side", k: [], words: "simulate grace bank loan dscr hospital",
+      run: () => { showScene(2); later(() => { pulseThink("alert", 1000); toast("Preview: opens a side-by-side scenario"); }, 350); } },
+    { g: "Do", ic: "i-undo", t: () => (applied ? "Undo last change" : "Redo last change"), s: () => (applied ? "Moves the 2 hires back to February" : "Moves the 2 hires to April again"), k: ["⌘", "Z"], words: "undo redo revert last change hires",
+      run: () => { if (cur !== 1) { showScene(1); later(() => setApplied(!applied), 500); } else setApplied(!applied); } },
+    { g: "Do", ic: "i-share", t: () => "Share a bank pack", s: () => "Excel + PDF · statements, DSCR, loan schedule", k: [], words: "share export bank pack pdf excel investor",
+      run: () => { openSheet($("[data-share]", sceneEl())); setTimeout(() => pick(opts[1]), 60); } },
+    { g: "Explain", ic: "i-info", t: () => "Explain FY28 revenue", s: () => "Formula, drivers and sources", k: [], words: "explain fy28 revenue why number formula",
+      run: () => { if (cur !== 3) showScene(3); later(() => { setPop(true); revBtn.focus({ preventScroll: true }); }, cur === 3 ? 0 : 450); } },
+    { g: "Explain", ic: "i-info", t: () => "Explain runway", s: () => "Cash today ÷ monthly net burn", k: [], words: "explain runway months cash burn",
+      run: () => { if (cur !== 1) showScene(1); later(() => { const k = graftOn("hero") ? $(".hero-wide", scenes[1]) : $('[aria-describedby="h2a"]', scenes[1]); k.focus({ preventScroll: true }); }, cur === 1 ? 0 : 450); } },
+    { g: "Go to", ic: "i-arrow", t: () => "Go to Funding", s: () => "Raise plan and loan terms", k: [], words: "go to funding raise loan open",
+      run: () => toast("Preview: opens Funding with your raise plan") },
+    { g: "Go to", ic: "i-arrow", t: () => "Go to Results · income statement", s: () => "Screen 4", k: ["4"], words: "go to results income statement table p&l",
+      run: () => showScene(3) },
+    { g: "Go to", ic: "i-arrow", t: () => "Go to Home", s: () => "Screen 2 · what changed and the top 3 recommendations", k: ["2"], words: "go to home what changed recommendations",
+      run: () => showScene(1) },
+    { g: "View", ic: "i-moon", t: () => (root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches) ? "Switch to light appearance" : "Switch to dark appearance"), s: () => "Same as the theme control at the top", k: [], words: "theme dark light appearance mode",
+      run: () => { const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches); const v = dark ? "light" : "dark"; const tb = $(`.seg[data-group="theme"] button[data-v="${v}"]`); segSet(tb.parentElement, tb); applyTheme(v); } },
+  ];
+  let cmdOpen = false, cmdSel = 0, cmdShown = [], cmdPrev = null;
+  function renderCmd() {
+    const q = cmdQ.value.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    cmdShown = COMMANDS.filter((c) => !terms.length || terms.every((w) => (c.t() + " " + c.words).toLowerCase().includes(w)));
+    let h = "", idx = 0, lastG = "";
+    if (q) {
+      cmdShown = [{ g: "Ask", ask: true, ic: "i-chat", t: () => `Ask Finioo: “${cmdQ.value.trim()}”`, s: () => "Sends it to the chat on this screen", k: ["⌘", "↵"], run: () => { const inp = askIn(sceneEl(), cmdQ.value.trim()); inp.form.requestSubmit(); } }].concat(cmdShown);
+      if (cmdShown.length > 1) { const a = cmdShown.shift(); cmdShown.push(a); }
+    }
+    cmdShown.forEach((c) => {
+      if (c.g !== lastG) { h += `<div class="cmd-g" role="presentation">${esc(c.g)}</div>`; lastG = c.g; }
+      h += `<div class="cmd-o${c.ask ? " ask" : ""}" role="option" id="cmd-o-${idx}" aria-selected="false" data-i="${idx}"><span class="oi"><svg class="ic" aria-hidden="true"><use href="#${c.ic}"/></svg></span><span><b>${esc(c.t())}</b><small>${esc(c.s())}</small></span><span class="ok" aria-hidden="true">${(c.k.length ? c.k : ["↵"]).map((k) => `<span class="kc">${esc(k)}</span>`).join("")}</span></div>`;
+      idx++;
+    });
+    cmdList.innerHTML = h;
+    cmdSel = Math.min(cmdSel, Math.max(0, cmdShown.length - 1));
+    selCmd(cmdSel);
+  }
+  function selCmd(i) {
+    cmdSel = i;
+    $$(".cmd-o", cmdList).forEach((o, k) => o.setAttribute("aria-selected", String(k === i)));
+    const o = $(`#cmd-o-${i}`);
+    if (o) { cmdQ.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); } else cmdQ.removeAttribute("aria-activedescendant");
+  }
+  function openCmd() {
+    if (!graftOn("keys") || cmdOpen) return;
+    if (sheet.classList.contains("on")) closeSheet();
+    cmdOpen = true; cmdPrev = document.activeElement; hideChip();
+    cmdQ.value = ""; cmdSel = 0; renderCmd();
+    cmdLayer.classList.add("on");
+    cmdQ.focus({ preventScroll: true });
+  }
+  function closeCmd(restore = true) {
+    if (!cmdOpen) return;
+    cmdOpen = false; cmdLayer.classList.remove("on");
+    if (restore && cmdPrev && cmdPrev.focus && document.contains(cmdPrev) && !cmdPrev.closest("[inert]")) cmdPrev.focus({ preventScroll: true });
+  }
+  function runCmd(i) {
+    const c = cmdShown[i]; if (!c) return;
+    closeCmd(!(c.t().startsWith("Explain")));
+    c.run();
+  }
+  cmdQ.addEventListener("input", () => { cmdSel = 0; renderCmd(); });
+  cmdQ.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); if (cmdShown.length) selCmd((cmdSel + 1) % cmdShown.length); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (cmdShown.length) selCmd((cmdSel + cmdShown.length - 1) % cmdShown.length); }
+    else if (e.key === "Enter") { e.preventDefault(); if ((e.metaKey || e.ctrlKey) && cmdQ.value.trim()) runCmd(cmdShown.findIndex((c) => c.ask)); else runCmd(cmdSel); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeCmd(); }
+    else if (e.key === "Tab") { e.preventDefault(); }
+  });
+  cmdList.addEventListener("pointermove", (e) => { const o = e.target.closest(".cmd-o"); if (o && +o.dataset.i !== cmdSel) selCmd(+o.dataset.i); });
+  cmdList.addEventListener("click", (e) => { const o = e.target.closest(".cmd-o"); if (o) runCmd(+o.dataset.i); });
+  $("#cmd-catch").addEventListener("click", () => closeCmd());
+  $$("[data-cmdk]").forEach((b) => b.addEventListener("click", () => { if (graftOn("keys")) openCmd(); }));
+
+  /* ---------- Keyboard ---------- */
+  const typing = (t) => t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+  document.addEventListener("keydown", (e) => {
+    // B Plus · graft 5: ⌘K / Ctrl+K toggles the command bar, from anywhere
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+      if (graftOn("keys")) { e.preventDefault(); cmdOpen ? closeCmd() : openCmd(); }
+      return;
+    }
+    if (cmdOpen) return;
+    if (e.key === "Alt" && !e.repeat) { listen(true); return; }
+    if (e.key === "Escape") {
+      if (sheet.classList.contains("on")) { closeSheet(); return; }
+      if (cur === 3 && !pop.hasAttribute("hidden")) { setPop(false); revBtn.focus(); return; }
+    }
+    if (typing(e.target)) return;
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === "z") {
+      if (cur === 1) { e.preventDefault(); setApplied(!applied); }
+      else if (cur === 0 && propose.classList.contains("is-used")) { e.preventDefault(); useChurn(false); }
+      return;
+    }
+    if (!e.metaKey && !e.ctrlKey && !e.altKey && /^[1-4]$/.test(e.key)) showScene(+e.key - 1);
+    if (e.key === "/" && graftOn("keys") && !e.metaKey && !e.ctrlKey) { e.preventDefault(); $("input", sceneEl()).focus(); }
+  });
+  document.addEventListener("keyup", (e) => { if (e.key === "Alt") listen(false); });
+  window.addEventListener("blur", () => listen(false));
+
+  showScene(0);
+})();
+</script>

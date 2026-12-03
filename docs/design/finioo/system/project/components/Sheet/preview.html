@@ -1,0 +1,134 @@
+<!-- @dsCard group="Navigation" height=720 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 16px 20px 20px; }
+  .pv-stage { position: relative; height: 684px; overflow: hidden; border-radius: var(--radius-10); background: var(--canvas); box-shadow: 0 0 0 0.5px var(--sep); }
+  .pv-toolbar { position: absolute; top: 0; left: 0; right: 0; }
+  .pv-scroll { position: absolute; inset: 0; padding: 76px 28px 0; display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 12px; align-content: start; }
+  .pv-kpi { height: 104px; background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); }
+  .pv-big { grid-column: 1 / -1; height: 260px; background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12.5h6M9 16h6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9.5h16M4 14.5h16M10 4.5v15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-stage">
+    <div class="pv-scroll" aria-hidden="true"><div class="pv-kpi"></div><div class="pv-kpi"></div><div class="pv-kpi"></div><div class="pv-big"></div></div>
+    <header class="fn-toolbar fn-glass pv-toolbar">
+      <div class="fn-toolbar-title"><span class="fn-toolbar-name">Clinic SaaS</span><span class="fn-tag fn-tag--neutral">Example model</span></div>
+      <div class="fn-toolbar-actions">
+        <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="Search or ask"><svg class="fn-ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button type="button" class="fn-button fn-button--ghost" id="pv-share" aria-haspopup="dialog" aria-expanded="true" aria-controls="pv-sheet"><svg class="fn-ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+      </div>
+    </header>
+
+    <div class="fn-sheet-scrim fn-sheet-scrim--open" id="pv-scrim"></div>
+    <div class="fn-sheet fn-sheet--open" id="pv-sheet" role="dialog" aria-modal="true" aria-labelledby="pv-sheet-h" aria-describedby="pv-sheet-p">
+      <h3 class="fn-sheet-title" id="pv-sheet-h">Share Clinic SaaS</h3>
+      <p class="fn-sheet-lead" id="pv-sheet-p">A read-only link to snapshot v12 of 21/10/2026. Example models are watermarked.</p>
+
+      <section class="fn-sheet-section" aria-labelledby="pv-l1">
+        <div class="fn-sheet-label"><span id="pv-l1">Link</span><small>Expires 21/11/2026</small></div>
+        <ul class="fn-sheet-list">
+          <li class="fn-sheet-row">
+            <span class="fn-sheet-row-icon"><svg class="fn-ic" aria-hidden="true"><use href="#i-link"/></svg></span>
+            <span class="fn-sheet-row-main"><span class="fn-sheet-link">finioo.app/s/clinic-saas-7kq2</span><span class="fn-sheet-row-sub">Anyone with the link can read it</span></span>
+            <button type="button" class="fn-button fn-button--sm fn-button--ghost">Revoke</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="fn-sheet-section" aria-labelledby="pv-l2">
+        <div class="fn-sheet-label"><span id="pv-l2">Open log</span><small>3 opens</small></div>
+        <ul class="fn-sheet-list">
+          <li class="fn-sheet-row">
+            <span class="fn-sheet-row-icon"><svg class="fn-ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <span class="fn-sheet-row-main"><span class="fn-sheet-row-title">Tahmid Hasan · Padma Angels</span><span class="fn-sheet-row-sub">Opened twice · read Results and Funding</span></span>
+            <span class="fn-sheet-row-meta">20/10/2026 18:42</span>
+          </li>
+          <li class="fn-sheet-row">
+            <span class="fn-sheet-row-icon"><svg class="fn-ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <span class="fn-sheet-row-main"><span class="fn-sheet-row-title">Nusrat Jahan · SME credit desk</span><span class="fn-sheet-row-sub">Opened once · took the bank pack</span></span>
+            <span class="fn-sheet-row-meta">19/10/2026 11:05</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="fn-sheet-section" aria-labelledby="pv-l3">
+        <div class="fn-sheet-label"><span id="pv-l3">Export</span></div>
+        <ul class="fn-sheet-list">
+          <li class="fn-sheet-row">
+            <span class="fn-sheet-row-icon"><svg class="fn-ic" aria-hidden="true"><use href="#i-doc"/></svg></span>
+            <span class="fn-sheet-row-main"><span class="fn-sheet-row-title">Investor update</span><span class="fn-sheet-row-sub">PDF · KPIs, runway, what changed</span></span>
+            <button type="button" class="fn-button fn-button--sm" data-export="PDF">Export PDF</button>
+          </li>
+          <li class="fn-sheet-row">
+            <span class="fn-sheet-row-icon"><svg class="fn-ic" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <span class="fn-sheet-row-main"><span class="fn-sheet-row-title">Bank pack</span><span class="fn-sheet-row-sub">Excel · statements, DSCR, loan schedule</span></span>
+            <button type="button" class="fn-button fn-button--sm" data-export="Excel">Export Excel</button>
+          </li>
+        </ul>
+      </section>
+
+      <p class="fn-sheet-note">Prepared by Nadia Rahman. Finioo checks internal consistency, not the reasonableness of assumptions. Not audited.</p>
+
+      <div class="fn-sheet-actions">
+        <button type="button" class="fn-button fn-button--lg" id="pv-done">Done<span class="fn-keyhint" aria-hidden="true">esc</span></button>
+        <button type="button" class="fn-button fn-button--primary fn-button--lg" id="pv-copy">Copy link</button>
+      </div>
+    </div>
+
+    <div class="fn-toast-region">
+      <div class="fn-toast fn-glass" id="pv-toast" role="status" aria-live="polite"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg><span class="fn-toast-text"></span></div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const sheet = document.getElementById("pv-sheet"), scrim = document.getElementById("pv-scrim"), shareBtn = document.getElementById("pv-share");
+  const toastEl = document.getElementById("pv-toast"); let tt;
+  const toast = (msg) => { toastEl.querySelector(".fn-toast-text").textContent = msg; toastEl.classList.add("fn-toast--shown"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("fn-toast--shown"), 2400); };
+  const isOpen = () => sheet.classList.contains("fn-sheet--open");
+  const open = () => { sheet.classList.add("fn-sheet--open"); scrim.classList.add("fn-sheet-scrim--open"); shareBtn.setAttribute("aria-expanded", "true"); setTimeout(() => document.getElementById("pv-copy").focus({ preventScroll: true }), 60); };
+  const close = (restore = true) => { sheet.classList.remove("fn-sheet--open"); scrim.classList.remove("fn-sheet-scrim--open"); shareBtn.setAttribute("aria-expanded", "false"); if (restore) shareBtn.focus({ preventScroll: true }); };
+  shareBtn.addEventListener("click", () => (isOpen() ? close() : open()));
+  scrim.addEventListener("click", () => close());
+  document.getElementById("pv-done").addEventListener("click", () => close());
+  document.getElementById("pv-copy").addEventListener("click", () => { close(); toast("Shared · link copied"); });
+  sheet.querySelectorAll("[data-export]").forEach((b) => b.addEventListener("click", () => {
+    if (b.getAttribute("aria-busy") === "true") return;
+    const label = b.textContent;
+    b.setAttribute("aria-busy", "true"); b.innerHTML = '<span class="fn-button-spinner" aria-hidden="true"></span>Exporting…';
+    setTimeout(() => { b.removeAttribute("aria-busy"); b.textContent = label; toast(`Preview: nothing was exported (${b.dataset.export})`); }, 1300);
+  }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) { e.preventDefault(); close(); return; }
+    if (e.key === "Tab" && isOpen()) {
+      const f = [...sheet.querySelectorAll("button")]; const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

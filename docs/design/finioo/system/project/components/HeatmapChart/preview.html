@@ -1,0 +1,118 @@
+<!-- @dsCard group="Charts" height=472 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatmapChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Cohort retention, 6 cohorts × 6 months · more contrast keeps more; every cell carries its value; arrow keys move by row and column · example values</p>
+      <button type="button" class="fn-button" data-replay="hm-1"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-heatmapchart" id="hm-1" data-chart>
+      <div class="fn-heatmapchart-head"><h3><span id="hm-1-t">Revenue retained by monthly cohort</span></h3><div class="fn-heatmapchart-meta"><span class="fn-tag fn-tag--actual">Actual</span><span>Gross, % of first-month MRR</span></div></div>
+      <svg class="fn-heatmapchart-svg" viewBox="0 0 816 230" role="group" aria-labelledby="hm-1-t hm-1-sum"><text class="fn-heatmapchart-ax" x="0" y="13">Cohort · clinics</text><text class="fn-heatmapchart-ax" x="204.7" y="13" text-anchor="middle">Month 1</text><text class="fn-heatmapchart-ax" x="316" y="13" text-anchor="middle">Month 2</text><text class="fn-heatmapchart-ax" x="427.3" y="13" text-anchor="middle">Month 3</text><text class="fn-heatmapchart-ax" x="538.7" y="13" text-anchor="middle">Month 4</text><text class="fn-heatmapchart-ax" x="650" y="13" text-anchor="middle">Month 5</text><text class="fn-heatmapchart-ax" x="761.3" y="13" text-anchor="middle">Month 6</text><text class="fn-heatmapchart-name" x="0" y="46.5">Apr 2026</text><text class="fn-heatmapchart-count" x="138" y="46" text-anchor="end">5</text><text class="fn-heatmapchart-name" x="0" y="80.5">May 2026</text><text class="fn-heatmapchart-count" x="138" y="80" text-anchor="end">6</text><text class="fn-heatmapchart-name" x="0" y="114.5">Jun 2026</text><text class="fn-heatmapchart-count" x="138" y="114" text-anchor="end">7</text><text class="fn-heatmapchart-name" x="0" y="148.5">Jul 2026</text><text class="fn-heatmapchart-count" x="138" y="148" text-anchor="end">8</text><text class="fn-heatmapchart-name" x="0" y="182.5">Aug 2026</text><text class="fn-heatmapchart-count" x="138" y="182" text-anchor="end">9</text><text class="fn-heatmapchart-name" x="0" y="216.5">Sep 2026</text><text class="fn-heatmapchart-count" x="138" y="216" text-anchor="end">10</text><rect class="fn-heatmapchart-cell" data-c="2" data-k="0" style="--i:0" x="150" y="26" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="0" style="--i:0" x="204.7" y="46.5" text-anchor="middle">94%</text><rect class="fn-heatmapchart-cell" data-c="4" data-k="1" style="--i:1" x="261.3" y="26" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="1" style="--i:1" x="316" y="46.5" text-anchor="middle">90%</text><rect class="fn-heatmapchart-cell" data-c="5" data-k="2" style="--i:2" x="372.7" y="26" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="2" style="--i:2" x="427.3" y="46.5" text-anchor="middle">88%</text><rect class="fn-heatmapchart-cell" data-c="6" data-k="3" style="--i:3" x="484" y="26" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="3" style="--i:3" x="538.7" y="46.5" text-anchor="middle">85%</text><rect class="fn-heatmapchart-cell" data-c="6" data-k="4" style="--i:4" x="595.3" y="26" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="4" style="--i:4" x="650" y="46.5" text-anchor="middle">84%</text><rect class="fn-heatmapchart-cell" data-c="6" data-k="5" style="--i:5" x="706.7" y="26" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="5" style="--i:5" x="761.3" y="46.5" text-anchor="middle">82%</text><rect class="fn-heatmapchart-cell" data-c="2" data-k="6" style="--i:1" x="150" y="60" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="6" style="--i:1" x="204.7" y="80.5" text-anchor="middle">95%</text><rect class="fn-heatmapchart-cell" data-c="4" data-k="7" style="--i:2" x="261.3" y="60" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="7" style="--i:2" x="316" y="80.5" text-anchor="middle">92%</text><rect class="fn-heatmapchart-cell" data-c="5" data-k="8" style="--i:3" x="372.7" y="60" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="8" style="--i:3" x="427.3" y="80.5" text-anchor="middle">89%</text><rect class="fn-heatmapchart-cell" data-c="5" data-k="9" style="--i:4" x="484" y="60" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="9" style="--i:4" x="538.7" y="80.5" text-anchor="middle">87%</text><rect class="fn-heatmapchart-cell" data-c="6" data-k="10" style="--i:5" x="595.3" y="60" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="10" style="--i:5" x="650" y="80.5" text-anchor="middle">86%</text><rect class="fn-heatmapchart-cell" data-c="1" data-k="11" style="--i:2" x="150" y="94" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="11" style="--i:2" x="204.7" y="114.5" text-anchor="middle">96%</text><rect class="fn-heatmapchart-cell" data-c="2" data-k="12" style="--i:3" x="261.3" y="94" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="12" style="--i:3" x="316" y="114.5" text-anchor="middle">93%</text><rect class="fn-heatmapchart-cell" data-c="4" data-k="13" style="--i:4" x="372.7" y="94" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="13" style="--i:4" x="427.3" y="114.5" text-anchor="middle">91%</text><rect class="fn-heatmapchart-cell" data-c="5" data-k="14" style="--i:5" x="484" y="94" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="fg" data-k="14" style="--i:5" x="538.7" y="114.5" text-anchor="middle">89%</text><rect class="fn-heatmapchart-cell" data-c="1" data-k="15" style="--i:3" x="150" y="128" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="15" style="--i:3" x="204.7" y="148.5" text-anchor="middle">97%</text><rect class="fn-heatmapchart-cell" data-c="2" data-k="16" style="--i:4" x="261.3" y="128" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="16" style="--i:4" x="316" y="148.5" text-anchor="middle">95%</text><rect class="fn-heatmapchart-cell" data-c="2" data-k="17" style="--i:5" x="372.7" y="128" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="17" style="--i:5" x="427.3" y="148.5" text-anchor="middle">93%</text><rect class="fn-heatmapchart-cell" data-c="1" data-k="18" style="--i:4" x="150" y="162" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="18" style="--i:4" x="204.7" y="182.5" text-anchor="middle">98%</text><rect class="fn-heatmapchart-cell" data-c="1" data-k="19" style="--i:5" x="261.3" y="162" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="19" style="--i:5" x="316" y="182.5" text-anchor="middle">96%</text><rect class="fn-heatmapchart-cell" data-c="1" data-k="20" style="--i:5" x="150" y="196" width="109.3" height="32" rx="4"></rect><text class="fn-heatmapchart-v" data-in="surface" data-k="20" style="--i:5" x="204.7" y="216.5" text-anchor="middle">98%</text><rect class="fn-heatmapchart-hit" data-hit data-k="0" data-row="0" data-col="0" data-tip-title="Apr 2026 cohort · month 1" data-tip="[[&quot;2&quot;, &quot;94%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;6%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;5&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Apr 2026 cohort, month 1: 94% kept" x="149" y="25" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="1" data-row="0" data-col="1" data-tip-title="Apr 2026 cohort · month 2" data-tip="[[&quot;4&quot;, &quot;90%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;10%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;5&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Apr 2026 cohort, month 2: 90% kept" x="260.3" y="25" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="2" data-row="0" data-col="2" data-tip-title="Apr 2026 cohort · month 3" data-tip="[[&quot;5&quot;, &quot;88%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;12%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;5&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Apr 2026 cohort, month 3: 88% kept" x="371.7" y="25" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="3" data-row="0" data-col="3" data-tip-title="Apr 2026 cohort · month 4" data-tip="[[&quot;6&quot;, &quot;85%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;15%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;5&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Apr 2026 cohort, month 4: 85% kept" x="483" y="25" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="4" data-row="0" data-col="4" data-tip-title="Apr 2026 cohort · month 5" data-tip="[[&quot;6&quot;, &quot;84%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;16%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;5&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Apr 2026 cohort, month 5: 84% kept" x="594.3" y="25" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="5" data-row="0" data-col="5" data-tip-title="Apr 2026 cohort · month 6" data-tip="[[&quot;6&quot;, &quot;82%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;18%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;5&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Apr 2026 cohort, month 6: 82% kept" x="705.7" y="25" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="6" data-row="1" data-col="0" data-tip-title="May 2026 cohort · month 1" data-tip="[[&quot;2&quot;, &quot;95%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;5%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;6&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="May 2026 cohort, month 1: 95% kept" x="149" y="59" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="7" data-row="1" data-col="1" data-tip-title="May 2026 cohort · month 2" data-tip="[[&quot;4&quot;, &quot;92%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;8%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;6&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="May 2026 cohort, month 2: 92% kept" x="260.3" y="59" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="8" data-row="1" data-col="2" data-tip-title="May 2026 cohort · month 3" data-tip="[[&quot;5&quot;, &quot;89%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;11%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;6&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="May 2026 cohort, month 3: 89% kept" x="371.7" y="59" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="9" data-row="1" data-col="3" data-tip-title="May 2026 cohort · month 4" data-tip="[[&quot;5&quot;, &quot;87%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;13%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;6&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="May 2026 cohort, month 4: 87% kept" x="483" y="59" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="10" data-row="1" data-col="4" data-tip-title="May 2026 cohort · month 5" data-tip="[[&quot;6&quot;, &quot;86%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;14%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;6&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="May 2026 cohort, month 5: 86% kept" x="594.3" y="59" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="11" data-row="2" data-col="0" data-tip-title="Jun 2026 cohort · month 1" data-tip="[[&quot;1&quot;, &quot;96%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;4%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;7&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jun 2026 cohort, month 1: 96% kept" x="149" y="93" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="12" data-row="2" data-col="1" data-tip-title="Jun 2026 cohort · month 2" data-tip="[[&quot;2&quot;, &quot;93%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;7%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;7&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jun 2026 cohort, month 2: 93% kept" x="260.3" y="93" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="13" data-row="2" data-col="2" data-tip-title="Jun 2026 cohort · month 3" data-tip="[[&quot;4&quot;, &quot;91%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;9%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;7&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jun 2026 cohort, month 3: 91% kept" x="371.7" y="93" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="14" data-row="2" data-col="3" data-tip-title="Jun 2026 cohort · month 4" data-tip="[[&quot;5&quot;, &quot;89%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;11%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;7&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jun 2026 cohort, month 4: 89% kept" x="483" y="93" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="15" data-row="3" data-col="0" data-tip-title="Jul 2026 cohort · month 1" data-tip="[[&quot;1&quot;, &quot;97%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;3%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;8&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jul 2026 cohort, month 1: 97% kept" x="149" y="127" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="16" data-row="3" data-col="1" data-tip-title="Jul 2026 cohort · month 2" data-tip="[[&quot;2&quot;, &quot;95%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;5%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;8&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jul 2026 cohort, month 2: 95% kept" x="260.3" y="127" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="17" data-row="3" data-col="2" data-tip-title="Jul 2026 cohort · month 3" data-tip="[[&quot;2&quot;, &quot;93%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;7%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;8&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Jul 2026 cohort, month 3: 93% kept" x="371.7" y="127" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="18" data-row="4" data-col="0" data-tip-title="Aug 2026 cohort · month 1" data-tip="[[&quot;1&quot;, &quot;98%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;2%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;9&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Aug 2026 cohort, month 1: 98% kept" x="149" y="161" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="19" data-row="4" data-col="1" data-tip-title="Aug 2026 cohort · month 2" data-tip="[[&quot;1&quot;, &quot;96%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;4%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;9&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Aug 2026 cohort, month 2: 96% kept" x="260.3" y="161" width="111.3" height="34" rx="5"></rect><rect class="fn-heatmapchart-hit" data-hit data-k="20" data-row="5" data-col="0" data-tip-title="Sep 2026 cohort · month 1" data-tip="[[&quot;1&quot;, &quot;98%&quot;, &quot;of first-month MRR kept&quot;], [&quot;&quot;, &quot;2%&quot;, &quot;lost to churn and downgrades&quot;], [&quot;&quot;, &quot;10&quot;, &quot;clinics in the cohort&quot;]]" role="img" aria-label="Sep 2026 cohort, month 1: 98% kept" x="149" y="195" width="111.3" height="34" rx="5"></rect></svg>
+      <ul class="fn-heatmapchart-scale" aria-label="Colour scale"><li>Revenue kept</li><li><i class="fn-heatmapchart-key" data-c="6" aria-hidden="true"></i>under 87%</li><li><i class="fn-heatmapchart-key" data-c="5" aria-hidden="true"></i>87–90%</li><li><i class="fn-heatmapchart-key" data-c="4" aria-hidden="true"></i>90–93%</li><li><i class="fn-heatmapchart-key" data-c="2" aria-hidden="true"></i>93–96%</li><li><i class="fn-heatmapchart-key" data-c="1" aria-hidden="true"></i>96% and over</li></ul>
+      <p class="fn-heatmapchart-summary" id="hm-1-sum">Newer cohorts keep more revenue: by month 2 the Apr 2026 cohort kept 90% and the Aug 2026 cohort 96%. The Apr cohort is down to 82% after six months.</p>
+      <div class="fn-heatmapchart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+<script>
+/* Chart hover and focus layer (preview copy of the contract in 50-charts.css).
+   card[data-chart] > [data-tip-box]; marks [data-hit][data-k] with data-tip-title, data-tip (JSON rows: tone, value, label)
+   and an aria-label. The tooltip follows the pointer, or sits over the focused mark. One tab stop per chart; arrows move (by row and column on grids), Home/End jump, Escape hides.
+   Tooltip text is set with textContent only. */
+const fnChart = (() => {
+  "use strict";
+  const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+  function setup(card) {
+    const box = card.querySelector("[data-tip-box]");
+    const hits = [...card.querySelectorAll("[data-hit]")];
+    if (!box || !hits.length) return;
+    let cur = null;
+    const linked = (k) => card.querySelectorAll(`[data-k="${k}"], [data-x="${k}"]`);
+    const hide = () => {
+      if (!cur) return;
+      linked(cur.dataset.k).forEach((m) => m.removeAttribute("data-on"));
+      card.removeAttribute("data-active"); box.removeAttribute("data-show"); cur = null;
+    };
+    const place = (pt) => {
+      const cb = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x, top;
+      if (pt) { x = pt.clientX - cb.left; top = pt.clientY - cb.top - h - 14; if (top < 4) top = pt.clientY - cb.top + 20; }
+      else {
+        const hb = (cur.querySelector("[data-anchor]") || cur).getBoundingClientRect();
+        x = hb.left + hb.width / 2 - cb.left; top = hb.top - cb.top - h - 8;
+        if (top < 4) top = hb.bottom - cb.top + 8;
+      }
+      box.style.left = Math.max(6, Math.min(cb.width - w - 6, x - w / 2)) + "px";
+      box.style.top = top + "px";
+    };
+    const show = (hit, pt) => {
+      if (cur === hit) { if (pt) place(pt); return; }
+      hide(); cur = hit;
+      card.setAttribute("data-active", "");
+      linked(hit.dataset.k).forEach((m) => m.setAttribute("data-on", ""));
+      box.textContent = "";
+      box.append(el("b", hit.dataset.tipTitle || ""));
+      let rows = []; try { rows = JSON.parse(hit.dataset.tip || "[]"); } catch (e) { rows = []; }
+      rows.forEach(([tone, value, label]) => {
+        const row = el("span"), key = el("i");
+        if (tone) key.dataset.c = tone;
+        row.append(key, el("strong", value), el("em", label)); box.append(row);
+      });
+      place(pt);
+      box.setAttribute("data-show", "");
+    };
+    const go = (from, to) => { if (!to || to === from) return; from.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+    hits.forEach((hit, i) => {
+      hit.tabIndex = i ? -1 : 0;
+      hit.addEventListener("pointermove", (e) => show(hit, e));
+      hit.addEventListener("pointerdown", (e) => show(hit, e));
+      hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+      hit.addEventListener("focus", () => show(hit));
+      hit.addEventListener("blur", hide);
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); return; }
+        const row = hit.dataset.row, col = Number(hit.dataset.col);
+        let to = null;
+        if (row !== undefined && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          const r2 = Number(row) + (e.key === "ArrowDown" ? 1 : -1);
+          const inRow = hits.filter((h) => Number(h.dataset.row) === r2);
+          to = inRow.find((h) => Number(h.dataset.col) === col) || inRow[inRow.length - 1];
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = hits[i + 1];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = hits[i - 1];
+        else if (e.key === "Home") to = hits[0];
+        else if (e.key === "End") to = hits[hits.length - 1];
+        else return;
+        e.preventDefault(); go(hit, to);
+      });
+    });
+    card.addEventListener("pointerleave", hide);
+  }
+  const replay = (root) => { if (!root || !root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+  document.querySelectorAll("[data-chart]").forEach(setup);
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => replay(document.getElementById(b.dataset.replay))));
+  return { setup, replay };
+})();
+
+</script>
+</body>
+</html>

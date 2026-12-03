@@ -1,0 +1,42 @@
+<!-- @dsCard group="Figures" height=230 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChecksStrip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv { max-width: 760px; }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <p class="pv-label">All checks pass</p>
+    <div class="fn-checksstrip" role="status">
+      <span class="fn-checksstrip-item"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Balance sheet balances</span></span>
+      <span class="fn-checksstrip-item"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Cash flow ties both ways</span></span>
+      <span class="fn-checksstrip-count"><span><b>19</b> checks passed</span></span>
+    </div>
+  </section>
+  <section>
+    <p class="pv-label">A check fails · named, with the way to fix it</p>
+    <div class="fn-checksstrip" role="status">
+      <span class="fn-checksstrip-item" data-state="fail"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4M12 16.8v.2"/></svg><span>Fails: balance sheet is off by <span lang="bn">৳</span>0.4 L in FY28</span></span>
+      <span class="fn-checksstrip-item"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Cash flow ties both ways</span></span>
+      <span class="fn-checksstrip-count"><span><b>18</b> of 19 checks passed</span><button type="button" class="fn-checksstrip-action">Show where</button></span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

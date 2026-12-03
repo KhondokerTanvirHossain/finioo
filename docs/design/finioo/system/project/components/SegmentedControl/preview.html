@@ -1,0 +1,111 @@
+<!-- @dsCard group="Actions" height=218 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px 20px; align-items: center; }
+  .pv-label { font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+  .pv-cap { font: 400 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-fig { display: flex; align-items: baseline; gap: 6px; padding-top: 2px; }
+  .pv-fig .pv-k { font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); margin-right: 6px; }
+  .pv-fig .pv-v { font-size: 27px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--fig); font-stretch: 82%; }
+  .pv-fig .pv-cur { font-family: var(--font-bn); font-weight: 500; font-size: 24px; color: var(--fig); }
+  .pv-fig .pv-u { font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <div class="pv-card">
+    <span class="pv-label">Default · 28</span>
+    <div class="pv-row">
+      <div class="fn-segmented" role="radiogroup" aria-label="Period">
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1">Monthly</button>
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0">Quarterly</button>
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1">Yearly</button>
+      </div>
+      <span class="pv-cap">Click or use ← → : the thumb springs.</span>
+    </div>
+
+    <span class="pv-label">Small · 24</span>
+    <div class="pv-row">
+      <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Currency" id="pv-cur">
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="bdt" aria-label="Taka"><span lang="bn">৳</span></button>
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="usd" aria-label="US dollar">$</button>
+      </div>
+      <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Number format" id="pv-fmt">
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="lakh">lakh/crore</button>
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="mn">million</button>
+      </div>
+      <div class="pv-fig" aria-live="polite"><span class="pv-k">MRR</span><span class="pv-cur" id="pv-sym" lang="bn">৳</span><span class="pv-v fn-num" id="pv-v">1.56</span><span class="pv-u" id="pv-u">L</span></div>
+      <span class="pv-cap" id="pv-rate" hidden>Example rate <span lang="bn">৳</span>122.5 = $1 (21/10/2026)</span>
+    </div>
+
+    <span class="pv-label">Disabled items</span>
+    <div class="pv-row">
+      <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Period">
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1" title="Example has yearly figures only">Monthly</button>
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1" title="Example has yearly figures only">Quarterly</button>
+        <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0">Yearly</button>
+      </div>
+      <span class="pv-cap">Example has yearly figures only.</span>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const isOn = (b) => b.getAttribute("aria-checked") === "true";
+  const off = (b) => b.getAttribute("aria-disabled") === "true" || b.disabled;
+  document.querySelectorAll(".fn-segmented").forEach((seg) => {
+    const items = [...seg.querySelectorAll(".fn-segmented-item")];
+    const th = document.createElement("span"); th.className = "fn-segmented-thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+    const move = (anim) => {
+      const on = items.find(isOn); if (!on) { th.style.opacity = "0"; return; }
+      th.style.opacity = "";
+      if (!anim) th.classList.add("fn-segmented-thumb--instant");
+      th.style.width = on.offsetWidth + "px"; th.style.transform = `translateX(${on.offsetLeft}px)`;
+      if (!anim) { void th.offsetWidth; th.classList.remove("fn-segmented-thumb--instant"); }
+    };
+    const pick = (b) => {
+      if (off(b)) return;
+      items.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+      move(true); seg.dispatchEvent(new CustomEvent("pick", { detail: b.dataset.v }));
+    };
+    seg.addEventListener("click", (e) => { const b = e.target.closest(".fn-segmented-item"); if (b) pick(b); });
+    seg.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+      e.preventDefault();
+      const live = items.filter((b) => !off(b)); const i = live.indexOf(items.find(isOn));
+      const n = live[(i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : live.length - 1)) % live.length];
+      n.focus(); pick(n);
+    });
+    move(false);
+    seg._move = move;
+  });
+  const reflow = () => document.querySelectorAll(".fn-segmented").forEach((s) => s._move(false));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  window.addEventListener("load", reflow);
+
+  // MRR ৳1,56,000 · rate ৳122.5 = $1 (21/10/2026)
+  let cur = "bdt", fmt = "lakh";
+  const sym = document.getElementById("pv-sym"), v = document.getElementById("pv-v"), u = document.getElementById("pv-u");
+  const TABLE = { "bdt|lakh": ["1.56", "L"], "bdt|mn": ["156", "K"], "usd|lakh": ["1,273", ""], "usd|mn": ["1.27", "K"] };
+  const show = () => {
+    sym.textContent = cur === "bdt" ? "৳" : "$";
+    if (cur === "bdt") sym.setAttribute("lang", "bn"); else sym.removeAttribute("lang");
+    const [num, unit] = TABLE[cur + "|" + fmt]; v.textContent = num; u.textContent = unit;
+    document.getElementById("pv-rate").hidden = cur !== "usd";
+  };
+  document.getElementById("pv-cur").addEventListener("pick", (e) => { cur = e.detail; show(); });
+  document.getElementById("pv-fmt").addEventListener("pick", (e) => { fmt = e.detail; show(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!-- @dsCard group="Actions" height=372 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px 20px; align-items: center; }
+  .pv-label { font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .pv-cell { display: grid; gap: 6px; justify-items: start; }
+  .pv-cap { font: 400 12px/1.25 var(--font-sans); color: var(--fg-2); }
+  .pv-note { margin: 12px 4px 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9.5v-6"/><path d="M7.5 14.5h9"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12.5h6M9 16h6"/></symbol>
+    <symbol id="i-range" viewBox="0 0 24 24"><path d="M4 12h16M7 8.5v7M17 8.5v7"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-card">
+    <span class="pv-label">Variants</span>
+    <div class="pv-row">
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--primary fn-button--lg">Use 2.5%</button><span class="pv-cap">Primary · one per screen</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--lg">Change</button><span class="pv-cap">Secondary</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--ghost fn-button--lg"><svg class="fn-ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button><span class="pv-cap">Ghost</span></div>
+    </div>
+
+    <span class="pv-label">Sizes</span>
+    <div class="pv-row">
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--sm">Simulate</button><span class="pv-cap">sm · 24</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button">Simulate</button><span class="pv-cap">md · 28</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--lg">Simulate</button><span class="pv-cap">lg · 32</span></div>
+    </div>
+
+    <span class="pv-label">Icon and key</span>
+    <div class="pv-row">
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--sm fn-button--ghost"><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo<span class="fn-keyhint" aria-hidden="true">⌘Z</span></button><span class="pv-cap">Ghost sm · ⌘Z on hover</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button"><svg class="fn-ic" aria-hidden="true"><use href="#i-flask"/></svg>Simulate<span class="fn-keyhint" aria-hidden="true">S</span></button><span class="pv-cap">Secondary · S on hover</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--lg"><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo<span class="fn-keyhint" aria-hidden="true">⌘Z</span></button><span class="pv-cap">Secondary lg</span></div>
+    </div>
+
+    <span class="pv-label">States</span>
+    <div class="pv-row">
+      <div class="pv-cell"><button type="button" class="fn-button" id="pv-busy"><svg class="fn-ic" aria-hidden="true"><use href="#i-doc"/></svg><span>Export PDF</span></button><span class="pv-cap">Press: busy</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button" aria-busy="true"><span class="fn-button-spinner" aria-hidden="true"></span>Exporting…</button><span class="pv-cap">Busy</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button" id="pv-toggle" aria-pressed="true"><svg class="fn-ic" aria-hidden="true"><use href="#i-range"/></svg>Show ranges</button><span class="pv-cap">Pressed (toggle)</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button fn-button--primary" disabled>Apply</button><span class="pv-cap">Disabled primary</span></div>
+      <div class="pv-cell"><button type="button" class="fn-button" aria-disabled="true">Export</button><span class="pv-cap">Disabled</span></div>
+    </div>
+  </div>
+  <p class="pv-note">Hover or Tab onto a button with a shortcut to see its key. Press any button to feel the 0.96 scale.</p>
+</div>
+<script>
+(() => {
+  const busy = document.getElementById("pv-busy");
+  busy.addEventListener("click", () => {
+    if (busy.getAttribute("aria-busy") === "true") return;
+    const icon = busy.querySelector(".fn-ic"), label = busy.querySelector("span");
+    const spin = document.createElement("span"); spin.className = "fn-button-spinner"; spin.setAttribute("aria-hidden", "true");
+    busy.setAttribute("aria-busy", "true"); icon.replaceWith(spin); label.textContent = "Exporting…";
+    setTimeout(() => { busy.removeAttribute("aria-busy"); spin.replaceWith(icon); label.textContent = "Export PDF"; }, 1600);
+  });
+  const t = document.getElementById("pv-toggle");
+  t.addEventListener("click", () => t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")));
+})();
+</script>
+</body>
+</html>

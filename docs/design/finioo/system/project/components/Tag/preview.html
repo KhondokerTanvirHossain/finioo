@@ -1,0 +1,56 @@
+<!-- @dsCard group="Actions" height=314 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; display: grid; gap: 14px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px 20px; align-items: center; }
+  .pv-label { font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  .pv-ctx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .pv-kpi { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 13px 16px 14px; }
+  .pv-kpi .pv-l { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-kpi .pv-v { font-size: 35px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--fig); font-stretch: 82%; margin-top: 4px; }
+  .pv-kpi .pv-u { font: 500 16px/1 var(--font-sans); color: var(--fg-2); margin-left: 4px; }
+  .pv-kpi .pv-cur { font-family: var(--font-bn); font-size: 30px; }
+  .pv-kpi .pv-s { font: 400 12.5px/1.4 var(--font-sans); color: var(--fg-2); margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <div class="pv-card">
+    <span class="pv-label">Certainty</span>
+    <div class="pv-row">
+      <span class="fn-tag fn-tag--actual">Actual</span>
+      <span class="fn-tag fn-tag--forecast">Forecast</span>
+      <span class="fn-tag fn-tag--estimate">Estimate</span>
+      <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span>
+    </div>
+    <span class="pv-label">Small · 18</span>
+    <div class="pv-row">
+      <span class="fn-tag fn-tag--sm fn-tag--actual">Actual</span>
+      <span class="fn-tag fn-tag--sm fn-tag--forecast">Forecast</span>
+      <span class="fn-tag fn-tag--sm fn-tag--estimate">Estimate</span>
+      <span class="fn-tag fn-tag--sm fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span>
+    </div>
+    <span class="pv-label">Model label</span>
+    <div class="pv-row">
+      <span class="fn-tag fn-tag--neutral">Example model</span>
+      <span class="fn-tag fn-tag--neutral">Draft</span>
+      <span class="fn-tag fn-tag--neutral">Example data</span>
+    </div>
+  </div>
+  <div class="pv-ctx">
+    <div class="pv-kpi"><div class="pv-l"><span>Churn</span><span class="fn-tag fn-tag--sm fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></div><div class="pv-v fn-num">2.5<span class="pv-u">%</span></div><div class="pv-s">Range 1.5–4.0% · SMB SaaS benchmark · 21/10/2026</div></div>
+    <div class="pv-kpi"><div class="pv-l"><span>FY28 revenue</span><span class="fn-tag fn-tag--sm fn-tag--forecast">Forecast</span></div><div class="pv-v fn-num"><span class="pv-cur" lang="bn">৳</span>58.0<span class="pv-u">L</span></div><div class="pv-s">Σ monthly MRR × 12</div></div>
+    <div class="pv-kpi"><div class="pv-l"><span>FY28 minimum tax</span><span class="fn-tag fn-tag--sm fn-tag--estimate">Estimate</span></div><div class="pv-v fn-num"><span class="pv-cur" lang="bn">৳</span>0.4<span class="pv-u">L</span></div><div class="pv-s">On turnover, in a loss year · until a CA reviews it</div></div>
+  </div>
+</div>
+</body>
+</html>

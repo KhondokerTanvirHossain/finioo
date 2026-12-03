@@ -1,0 +1,32 @@
+/* Finioo components · base. Loaded after tokens.css. Every class is prefixed fn- . */
+.fn, .fn * { box-sizing: border-box; }
+.fn { font: 400 14px/1.5 var(--font-sans); color: var(--fg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.fn :lang(bn), .fn:lang(bn) { font-family: var(--font-bn); }
+.fn :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.fn-num { font-family: var(--font-fig); font-variant-numeric: tabular-nums lining-nums; font-stretch: 84%; }
+.fn-num-bn { font-family: var(--font-bn); font-variant-numeric: tabular-nums; }
+.fn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fn-ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fn-glass { background: var(--g, var(--material)); -webkit-backdrop-filter: blur(var(--gb, 24px)) saturate(1.8); backdrop-filter: blur(var(--gb, 24px)) saturate(1.8); }
+@media (prefers-reduced-transparency: reduce) { .fn-glass { background: var(--gs, var(--material-solid)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+/* Rolling digits (src/js/roll.js). The figure is plain text until fnRoll splits it into slots:
+   .fn-roll > .fn-sr (spoken value) + [aria-hidden] > .fn-roll-slot > .fn-roll-ph + .fn-roll-strip (0-9 twice).
+   Set --fn-roll-h on a parent to match a figure's line box (default 1.25em; Bangla 1.5em). */
+.fn-roll { white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.fn-roll:lang(bn) { --fn-roll-h: 1.5em; }
+.fn-roll-slot { position: relative; display: inline-block; line-height: var(--fn-roll-h, 1.25em); clip-path: inset(0 -0.1em); contain: paint; }
+.fn-roll-ph { visibility: hidden; }
+.fn-roll-strip { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; -webkit-user-select: none; user-select: none; transition: transform var(--duration-spring) var(--spring); will-change: transform; }
+.fn-roll-strip > span { display: block; height: var(--fn-roll-h, 1.25em); line-height: var(--fn-roll-h, 1.25em); }
+.fn-roll[data-counting] .fn-roll-strip { transition: transform var(--duration-count) var(--ease-count); }
+/* Word cross-fade (fnRoll.word): the old word slides out as the new one slides in (Apr ↔ Jun, Undo ↔ Redo). */
+.fn-word { display: inline-grid; vertical-align: baseline; clip-path: inset(-0.15em -0.2em); contain: paint; }
+.fn-word > span { grid-area: 1 / 1; white-space: nowrap; transition: transform var(--duration-spring) var(--spring), opacity var(--duration-fade) ease; }
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, 0.0417, 0.1428, 0.2738, 0.4138, 0.5487, 0.6699, 0.7729, 0.8562, 0.9206, 0.9679, 1.0006, 1.0214, 1.033, 1.0379, 1.038, 1.0352, 1.0306, 1.0253, 1.02, 1.015, 1.0107, 1.0071, 1.0043, 1.0021, 1.0006, 0.9995, 0.9989, 0.9986, 0.9985, 0.9986, 0.9987, 0.9989, 0.9991, 0.9993, 0.9995, 1);
+    --spring-soft: linear(0, 0.051, 0.1661, 0.3048, 0.4435, 0.5692, 0.6765, 0.7639, 0.8325, 0.8848, 0.9235, 0.9513, 0.9707, 0.9838, 0.9923, 0.9976, 1.0007, 1.0022, 1.0029, 1.0029, 1.0027, 1.0023, 1.0019, 1.0015, 1.0012, 1.0009, 1.0006, 1.0004, 1);
+  }
+}
+@supports not (transition-timing-function: linear(0, 1)) { :root { --spring: var(--ease-spring); --spring-soft: var(--ease-spring-soft); } }
+@media (prefers-reduced-motion: reduce) { .fn *, .fn { animation: none !important; transition-duration: 0.01ms !important; } }

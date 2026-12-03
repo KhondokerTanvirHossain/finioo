@@ -1,0 +1,79 @@
+<!-- @dsCard group="Conversation" height=340 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .pv-stack { display: grid; gap: 10px; min-width: 0; }
+  .pv-label { margin: 0 0 -4px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-frame { border-radius: var(--radius-14); overflow: hidden; background: var(--page); box-shadow: inset 0 0 0 0.5px var(--sep); }
+  .pv-ctx { position: relative; height: 268px; border-radius: var(--radius-14); overflow: hidden; background: var(--page); box-shadow: inset 0 0 0 0.5px var(--sep); }
+  .pv-ctx > .fn-chatheader { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
+  .pv-msgs { position: absolute; inset: 0; overflow-y: auto; padding: 36px 18px 18px; }
+  @media (max-width: 720px) { .pv { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5"/><path d="M17.5 3.5l3 3-8 8H9.5v-3z"/></symbol>
+    <g id="gl-art"><g class="fn-glasses-frame"><circle class="fn-glasses-pulse" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse" cx="166" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="166" cy="80" r="40"/><circle class="fn-glasses-ring" cx="74" cy="80" r="40"/><circle class="fn-glasses-ring" cx="166" cy="80" r="40"/><g class="fn-glasses-pupils"><circle class="fn-glasses-pupil" cx="83" cy="81" r="13"/><circle class="fn-glasses-pupil" cx="157" cy="81" r="13"/></g><path class="fn-glasses-smile" d="M60 86 Q74 66 88 86"/><path class="fn-glasses-smile" d="M152 86 Q166 66 180 86"/><rect class="fn-glasses-bridge" x="103" y="73" width="34" height="13" rx="5"/></g></g>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-stack">
+    <p class="pv-label">Glance · Finioo is talking about a number</p>
+    <div class="pv-frame">
+      <header class="fn-chatheader fn-glass" data-state="glance">
+        <svg class="fn-glasses" viewBox="20 26 200 108" data-state="glance" aria-hidden="true"></svg>
+        <div class="fn-chatheader-who"><b class="fn-chatheader-name">Finioo</b><span class="fn-chatheader-status" aria-live="polite">Looking at your numbers</span></div>
+        <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="New chat" aria-keyshortcuts="Meta+N"><svg class="fn-ic" aria-hidden="true"><use href="#i-compose"/></svg></button>
+      </header>
+    </div>
+    <p class="pv-label">Thinking · calculating or researching</p>
+    <div class="pv-frame">
+      <header class="fn-chatheader fn-glass" data-state="thinking">
+        <svg class="fn-glasses" viewBox="20 26 200 108" data-state="thinking" aria-hidden="true"></svg>
+        <div class="fn-chatheader-who"><b class="fn-chatheader-name">Finioo</b><span class="fn-chatheader-status" aria-live="polite">Thinking…</span></div>
+        <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="New chat" aria-keyshortcuts="Meta+N"><svg class="fn-ic" aria-hidden="true"><use href="#i-compose"/></svg></button>
+      </header>
+    </div>
+    <p class="pv-label">Listening · ⌥ held or mic pressed</p>
+    <div class="pv-frame">
+      <header class="fn-chatheader fn-glass" data-state="listening">
+        <svg class="fn-glasses" viewBox="20 26 200 108" data-state="listening" aria-hidden="true"></svg>
+        <div class="fn-chatheader-who"><b class="fn-chatheader-name">Finioo</b><span class="fn-chatheader-status" aria-live="polite">Listening…</span></div>
+        <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="New chat" aria-keyshortcuts="Meta+N"><svg class="fn-ic" aria-hidden="true"><use href="#i-compose"/></svg></button>
+      </header>
+    </div>
+  </div>
+
+  <div class="pv-stack">
+    <p class="pv-label">In context · messages scroll under the toolbar material</p>
+    <div class="pv-ctx">
+      <header class="fn-chatheader fn-glass" data-state="done">
+        <svg class="fn-glasses" viewBox="20 26 200 108" data-state="done" aria-hidden="true" id="ctx-gl"></svg>
+        <div class="fn-chatheader-who"><b class="fn-chatheader-name">Finioo</b><span class="fn-chatheader-status" aria-live="polite">Done</span></div>
+        <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="New chat" aria-keyshortcuts="Meta+N"><svg class="fn-ic" aria-hidden="true"><use href="#i-compose"/></svg></button>
+      </header>
+      <div class="pv-msgs">
+        <div class="fn-chatmessage fn-chatmessage--finioo"><p class="fn-chatmessage-text">Welcome back, Nadia. Since 20 Sep your runway fell from 9.0 to 7.2 months, mostly because churn rose to 3.5% (plan 2.0%).</p></div>
+        <div class="fn-chatmessage fn-chatmessage--founder"><p class="fn-chatmessage-text">Move the two February hires to April.</p></div>
+        <div class="fn-chatmessage fn-chatmessage--finioo"><p class="fn-chatmessage-text">Done. 2 changes. Runway 7.2 → 8.4 mo, cash-zero moves from April to June 2027.</p></div>
+        <div class="fn-chatmessage fn-chatmessage--founder"><p class="fn-chatmessage-text">And if churn drops to 2%?</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  /* Each header gets its own copy of the glasses (state selectors cannot reach into <use>). */
+  const art = document.getElementById("gl-art").innerHTML;
+  document.querySelectorAll("svg.fn-glasses").forEach((s) => { s.innerHTML = art; });
+</script>
+</body>
+</html>

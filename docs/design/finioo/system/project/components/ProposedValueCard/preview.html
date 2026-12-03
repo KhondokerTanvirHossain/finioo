@@ -1,0 +1,110 @@
+<!-- @dsCard group="AI" height=342 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 20px; align-items: start; }
+  .pv-cell { display: grid; gap: 10px; min-width: 0; }
+  .pv-label { margin: 0; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-note { margin: 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); min-height: 1.45em; }
+  @media (max-width: 720px) { .pv { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-cell">
+    <p class="pv-label">Proposed · try Use, then Undo</p>
+    <div class="fn-proposedvaluecard" id="pvc" data-state="proposed" role="group" aria-labelledby="pvc-l">
+      <div class="fn-proposedvaluecard-top">
+        <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span>
+        <span class="fn-proposedvaluecard-label" id="pvc-l">Monthly churn</span>
+      </div>
+      <div class="fn-proposedvaluecard-value"><span class="fn-proposedvaluecard-fig">2.5</span><span class="fn-proposedvaluecard-unit">% / month</span></div>
+      <div class="fn-proposedvaluecard-range" style="--fn-proposedvaluecard-lo: 14.29%; --fn-proposedvaluecard-hi: 85.71%; --fn-proposedvaluecard-at: 42.86%" role="img" aria-label="Likely range 1.5% to 4.0% a month; proposed 2.5%">
+        <div class="fn-proposedvaluecard-track"></div><div class="fn-proposedvaluecard-band"></div><div class="fn-proposedvaluecard-dot"></div>
+        <span class="fn-proposedvaluecard-lo">1.5%</span><span class="fn-proposedvaluecard-hi">4.0%</span>
+      </div>
+      <p class="fn-proposedvaluecard-src">Range 1.5–4.0%. Source: SMB SaaS benchmark (example source), checked 21/10/2026.</p>
+      <div class="fn-proposedvaluecard-actions">
+        <button type="button" class="fn-button fn-button--primary fn-button--lg" id="pvc-use">Use 2.5%</button>
+        <button type="button" class="fn-button fn-button--lg" id="pvc-change">Change</button>
+      </div>
+      <div class="fn-proposedvaluecard-accepted">
+        <span class="fn-proposedvaluecard-ok"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span>Using 2.5%. You can change it any time.</span>
+        <button type="button" class="fn-button fn-button--sm fn-button--ghost" id="pvc-undo" aria-keyshortcuts="Meta+Z"><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo</button>
+      </div>
+    </div>
+    <p class="pv-note" id="pvc-note" aria-live="polite"></p>
+  </div>
+
+  <div class="pv-cell">
+    <p class="pv-label">Accepted · the tag and source stay</p>
+    <div class="fn-proposedvaluecard" data-state="accepted" role="group" aria-labelledby="pvc2-l">
+      <div class="fn-proposedvaluecard-top">
+        <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span>
+        <span class="fn-proposedvaluecard-label" id="pvc2-l">Monthly churn</span>
+      </div>
+      <div class="fn-proposedvaluecard-value"><span class="fn-proposedvaluecard-fig">2.5</span><span class="fn-proposedvaluecard-unit">% / month</span></div>
+      <div class="fn-proposedvaluecard-range" style="--fn-proposedvaluecard-lo: 14.29%; --fn-proposedvaluecard-hi: 85.71%; --fn-proposedvaluecard-at: 42.86%" role="img" aria-label="Likely range 1.5% to 4.0% a month; using 2.5%">
+        <div class="fn-proposedvaluecard-track"></div><div class="fn-proposedvaluecard-band"></div><div class="fn-proposedvaluecard-dot"></div>
+        <span class="fn-proposedvaluecard-lo">1.5%</span><span class="fn-proposedvaluecard-hi">4.0%</span>
+      </div>
+      <p class="fn-proposedvaluecard-src">Range 1.5–4.0%. Source: SMB SaaS benchmark (example source), checked 21/10/2026.</p>
+      <div class="fn-proposedvaluecard-actions">
+        <button type="button" class="fn-button fn-button--primary fn-button--lg">Use 2.5%</button>
+        <button type="button" class="fn-button fn-button--lg">Change</button>
+      </div>
+      <div class="fn-proposedvaluecard-accepted">
+        <span class="fn-proposedvaluecard-ok"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <span>Using 2.5%. You can change it any time.</span>
+        <button type="button" class="fn-button fn-button--sm fn-button--ghost"><svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo</button>
+      </div>
+    </div>
+  </div>
+  <div class="pv-cell">
+    <p class="pv-label">Hospital model · any range</p>
+    <div class="fn-proposedvaluecard" data-state="proposed" role="group" aria-labelledby="pvc3-l">
+      <div class="fn-proposedvaluecard-top">
+        <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span>
+        <span class="fn-proposedvaluecard-label" id="pvc3-l">Bed occupancy · year 1</span>
+      </div>
+      <div class="fn-proposedvaluecard-value"><span class="fn-proposedvaluecard-fig">62</span><span class="fn-proposedvaluecard-unit">% of 250 beds</span></div>
+      <div class="fn-proposedvaluecard-range" style="--fn-proposedvaluecard-lo: 20%; --fn-proposedvaluecard-hi: 60%; --fn-proposedvaluecard-at: 44%" role="img" aria-label="Likely range 50% to 70%; proposed 62%">
+        <div class="fn-proposedvaluecard-track"></div><div class="fn-proposedvaluecard-band"></div><div class="fn-proposedvaluecard-dot"></div>
+        <span class="fn-proposedvaluecard-lo">50%</span><span class="fn-proposedvaluecard-hi">70%</span>
+      </div>
+      <p class="fn-proposedvaluecard-src">Range 50–70%. Source: private hospitals in Dhaka (example source), checked 21/10/2026.</p>
+      <div class="fn-proposedvaluecard-actions">
+        <button type="button" class="fn-button fn-button--primary fn-button--lg">Use 62%</button>
+        <button type="button" class="fn-button fn-button--lg">Change</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const card = document.getElementById("pvc"), note = document.getElementById("pvc-note");
+  const use = (on) => {
+    card.dataset.state = on ? "accepted" : "proposed";
+    note.textContent = on ? "Applied. In the product a change card follows, and the glasses go to done." : "Back to proposed. Nothing uses 2.5% now.";
+    document.getElementById(on ? "pvc-undo" : "pvc-use").focus({ preventScroll: true });
+  };
+  document.getElementById("pvc-use").addEventListener("click", () => use(true));
+  document.getElementById("pvc-undo").addEventListener("click", () => use(false));
+  document.getElementById("pvc-change").addEventListener("click", () => { note.textContent = "Change puts “My churn is about …” in the composer, ready to finish."; });
+})();
+</script>
+</body>
+</html>

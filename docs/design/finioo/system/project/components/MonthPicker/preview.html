@@ -1,0 +1,329 @@
+<!-- @dsCard group="Inputs" height=620 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px 32px; align-items: start; }
+  .pv-open { min-height: 372px; }
+  .pv-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px 24px; border-top: 0.5px solid var(--sep); padding-top: 16px; align-items: start; }
+  .pv-label { margin: 0 0 2px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .fn-monthpicker { width: 100%; max-width: 276px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-card">
+    <div class="fn-formfield pv-open">
+      <p class="pv-label">MonthPicker · ← → ↑ ↓ move, PageUp/Down a year</p>
+      <span class="fn-formfield-label" id="mp-l">Start your raise</span>
+      <div class="fn-monthpicker" id="mp" data-open data-y="2026" data-m="12" data-min="2026-10">
+        <button type="button" class="fn-monthpicker-button" aria-haspopup="dialog" aria-expanded="true" aria-labelledby="mp-l mp-v"><svg class="fn-ic" aria-hidden="true"><use href="#i-cal"/></svg><span class="fn-monthpicker-value" id="mp-v">Dec 2026</span><span class="fn-tag fn-tag--sm fn-tag--neutral" data-fy>FY27</span><svg class="fn-ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <div class="fn-monthpicker-pop fn-glass" role="dialog" aria-label="Choose a month"></div>
+      </div>
+    </div>
+
+    <div class="fn-formfield pv-open">
+      <p class="pv-label">DatePicker · type DD/MM/YYYY or pick; Fri–Sat weekend</p>
+      <label class="fn-formfield-label" for="dp-in">Hospital commissioning date</label>
+      <div class="fn-monthpicker fn-monthpicker--date" id="dp" data-open data-y="2029" data-m="10" data-d="21">
+        <div class="fn-monthpicker-field"><input class="fn-monthpicker-input" id="dp-in" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" value="21/10/2029" aria-describedby="dp-h"><button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-haspopup="dialog" aria-expanded="true" aria-label="Choose a date"><svg class="fn-ic" aria-hidden="true"><use href="#i-cal"/></svg></button></div>
+        <div class="fn-monthpicker-pop fn-glass" role="dialog" aria-label="Choose a date"></div>
+      </div>
+      <p class="fn-formfield-help" id="dp-h">36 months after ground-breaking.</p>
+    </div>
+
+    <div class="pv-row">
+      <div class="fn-formfield">
+        <p class="pv-label">Bangla months · lang="bn"</p>
+        <span class="fn-formfield-label" id="mpb-l" lang="bn">প্রথম বিক্রি</span>
+        <div class="fn-monthpicker" lang="bn" data-y="2027" data-m="6" data-bn>
+          <button type="button" class="fn-monthpicker-button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="mpb-l mpb-v"><svg class="fn-ic" aria-hidden="true"><use href="#i-cal"/></svg><span class="fn-monthpicker-value" id="mpb-v">জুন ২০২৭</span><span class="fn-tag fn-tag--sm fn-tag--neutral" data-fy>অর্থবছর ২৭</span><svg class="fn-ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="fn-monthpicker-pop fn-glass" role="dialog" aria-label="মাস বেছে নিন"></div>
+        </div>
+      </div>
+      <div class="fn-formfield">
+        <p class="pv-label">Error · names the fix</p>
+        <label class="fn-formfield-label" for="dpe-in">Loan first repayment</label>
+        <div class="fn-monthpicker fn-monthpicker--date" data-y="2027" data-m="2" data-d="1">
+          <div class="fn-monthpicker-field"><input class="fn-monthpicker-input" id="dpe-in" type="text" inputmode="numeric" autocomplete="off" placeholder="DD/MM/YYYY" value="31/02/2027" aria-invalid="true" aria-describedby="dpe-e"><button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose a date"><svg class="fn-ic" aria-hidden="true"><use href="#i-cal"/></svg></button></div>
+          <div class="fn-monthpicker-pop fn-glass" role="dialog" aria-label="Choose a date"></div>
+        </div>
+        <p class="fn-monthpicker-error" id="dpe-e"><svg class="fn-ic" aria-hidden="true"><use href="#i-alert"/></svg><span>February 2027 has 28 days. Try 28/02/2027.</span></p>
+      </div>
+      <div class="fn-formfield" data-disabled="true">
+        <p class="pv-label">Disabled</p>
+        <span class="fn-formfield-label" id="mpd-l">Model starts</span>
+        <div class="fn-monthpicker">
+          <button type="button" class="fn-monthpicker-button" aria-disabled="true" aria-labelledby="mpd-l mpd-v" aria-describedby="mpd-h"><svg class="fn-ic" aria-hidden="true"><use href="#i-cal"/></svg><span class="fn-monthpicker-value" id="mpd-v">Jul 2026</span><span class="fn-tag fn-tag--sm fn-tag--neutral">FY27</span><svg class="fn-ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+        </div>
+        <p class="fn-formfield-help" id="mpd-h">Fixed by your first actuals.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script data-fn-roll>
+/* fnRoll · Finioo rolling digits and word cross-fade. Canonical source: system/src/js/roll.js.
+   Previews cannot import, so each preview that rolls inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts. Styles: .fn-roll and .fn-word in 00-base.css.
+
+   Markup: the figure is plain text, so it reads correctly before (or without) the script.
+     <span class="fn-roll" data-roll-count="140" data-roll-label="minus 5.4">(5.4)</span>
+     <span class="fn-word">Jun</span>
+   data-roll-count  count up from zeros on mount, after this many ms (right-most digit first, 70ms stagger).
+   data-roll-label  what screen readers hear instead of the shown text (signs, brackets).
+
+   API (no framework, no dependencies):
+     fnRoll.mount(root?)          render every .fn-roll and .fn-word under root; count up the [data-roll-count]
+                                  ones. Call it again to replay the count-up.
+     fnRoll.roll(el, "7.2")       change a figure: digits roll up for an increase, down for a decrease
+                                  (spring, duration-spring). An interrupted roll continues from where it is.
+     fnRoll.countUp(el, delayMs)  count one figure up from zeros (duration-count, ease-count).
+     fnRoll.word(el, "Apr", dir)  cross-fade a word; dir 1 moves up (default), -1 moves down.
+     fnRoll.reduced()             true under prefers-reduced-motion.
+   Latin (0-9) and Bangla (০-৯) digits both roll; each digit keeps its own script.
+   Under prefers-reduced-motion every value and word is shown at once: nothing counts, rolls or slides. */
+const fnRoll = (() => {
+  "use strict";
+  const LATIN = "0123456789", BANGLA = "০১২৩৪৫৬৭৮৯", STAGGER = 70;
+  const digit = (c) => { let i = LATIN.indexOf(c); if (i > -1) return [i, LATIN]; i = BANGLA.indexOf(c); return i > -1 ? [i, BANGLA] : null; };
+  const digitsOf = (s) => [...s].map(digit).filter(Boolean).map((d) => d[0]);
+  const valueOf = (s) => { const n = parseFloat([...s].map((c) => { const d = digit(c); return d ? d[0] : c === "." ? "." : ""; }).join("")) || 0; return /[(−-]/.test(s) ? -n : n; };
+  const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const span = (cls, text) => { const s = document.createElement("span"); if (cls) s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+  const msOf = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : v.endsWith("ms") ? n : n * 1000; };
+  const place = (slot, i, animate) => {
+    const strip = slot.lastChild, y = `translateY(calc(${-i} * var(--fn-roll-h, 1.25em)))`;
+    if (animate) { strip.style.transform = y; return; }
+    strip.style.transition = "none"; strip.style.transform = y; void strip.offsetHeight; strip.style.transition = "";
+  };
+
+  function roll(el, text, opt = {}) {
+    text = String(text);
+    const prev = el._fnRoll; el._fnRoll = text;
+    const chars = [...text], goal = digitsOf(text);
+    const shape = chars.map((c) => (digit(c) ? "d" : c)).join("");
+    if (el._fnShape !== shape) {
+      el._fnShape = shape; el.textContent = "";
+      const shown = span(); shown.setAttribute("aria-hidden", "true");
+      chars.forEach((c) => {
+        const d = digit(c);
+        if (!d) { shown.append(span("", c)); return; }
+        const slot = span("fn-roll-slot"), strip = span("fn-roll-strip");
+        [...(d[1] + d[1])].forEach((x) => strip.append(span("", x)));
+        slot.append(span("fn-roll-ph", c), strip); shown.append(slot);
+      });
+      el.append(span("fn-sr"), shown);
+      const from = prev === undefined ? [] : digitsOf(prev);
+      el.querySelectorAll(".fn-roll-slot").forEach((slot, i) => { const f = from[from.length - goal.length + i]; slot._fnAt = f === undefined ? goal[i] : f; place(slot, slot._fnAt, false); });
+    }
+    el.firstChild.textContent = opt.label || el.dataset.rollLabel || text;
+    const slots = [...el.querySelectorAll(".fn-roll-slot")];
+    if (opt.instant || prev === undefined || reduced()) { slots.forEach((slot, i) => { slot._fnAt = goal[i]; place(slot, goal[i], false); }); return; }
+    const up = opt.up ?? valueOf(text) >= valueOf(prev);
+    slots.forEach((slot, i) => {
+      let at = slot._fnAt, to; const t = goal[i];
+      if (up) { if (at > 9) { at -= 10; place(slot, at, false); } to = t >= at ? t : t + 10; }
+      else { if (at < 10) { at += 10; place(slot, at, false); } to = t + 10 <= at ? t + 10 : t; }
+      slot._fnAt = to; requestAnimationFrame(() => place(slot, to, true));
+    });
+  }
+
+  function countUp(el, delay = 0) {
+    const goal = el._fnRoll ?? el.textContent.trim();
+    if (reduced()) { roll(el, goal, { instant: true }); return; }
+    roll(el, [...goal].map((c) => { const d = digit(c); return d ? d[1][0] : c; }).join(""), { instant: true, label: el.dataset.rollLabel || goal });
+    el.setAttribute("data-counting", "");
+    const strips = [...el.querySelectorAll(".fn-roll-strip")], n = strips.length;
+    strips.forEach((s, i) => { s.style.transitionDelay = delay + (n - 1 - i) * STAGGER + "ms"; });
+    requestAnimationFrame(() => roll(el, goal, { up: true }));
+    clearTimeout(el._fnTimer);
+    el._fnTimer = setTimeout(() => { el.removeAttribute("data-counting"); strips.forEach((s) => { s.style.transitionDelay = ""; }); }, delay + n * STAGGER + msOf("--duration-count", 1000) + 150);
+  }
+
+  function word(el, text, dir = 1) {
+    text = String(text);
+    if (el._fnWord === text) return;
+    const first = el._fnWord === undefined; el._fnWord = text;
+    const old = el.querySelector("[data-current]"), next = span("", text);
+    if (first || !old) { el.textContent = ""; next.setAttribute("data-current", ""); el.append(next); return; }
+    el.append(next);
+    if (reduced()) { old.remove(); next.setAttribute("data-current", ""); return; }
+    next.style.transition = "none"; next.style.transform = `translateY(${dir * 90}%)`; next.style.opacity = "0"; void next.offsetHeight;
+    next.style.transition = ""; next.setAttribute("data-current", ""); next.style.transform = ""; next.style.opacity = "";
+    old.removeAttribute("data-current"); old.setAttribute("aria-hidden", "true");
+    old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), msOf("--duration-spring", 600) + 100);
+  }
+
+  function mount(root = document) {
+    root.querySelectorAll(".fn-word").forEach((el) => { if (el._fnWord === undefined) word(el, el.textContent.trim()); });
+    root.querySelectorAll(".fn-roll").forEach((el) => {
+      if (el._fnRoll === undefined) roll(el, el.textContent.trim());
+      if (el.hasAttribute("data-roll-count")) countUp(el, Number(el.dataset.rollCount) || 0);
+    });
+  }
+
+  return { mount, roll, countUp, word, reduced };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnRoll;
+</script>
+<script>
+(() => {
+  "use strict";
+  const EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const EN_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const TODAY = { y: 2026, m: 10, d: 21 };
+  const bnDigits = (s) => String(s).replace(/[0-9]/g, (c) => "০১২৩৪৫৬৭৮৯"[c]);
+  const pad = (n) => String(n).padStart(2, "0");
+  // Jul–Jun fiscal year: Jul 2026 – Jun 2027 is FY27.
+  const fyOf = (y, m) => (m >= 7 ? y + 1 : y) % 100;
+  const daysIn = (y, m) => new Date(y, m, 0).getDate();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  document.querySelectorAll(".fn-monthpicker[data-y]").forEach((mp) => {
+    const date = mp.classList.contains("fn-monthpicker--date"), bn = mp.hasAttribute("data-bn");
+    const pop = mp.querySelector(".fn-monthpicker-pop"), opener = mp.querySelector(".fn-monthpicker-button, .fn-iconbutton");
+    const input = mp.querySelector(".fn-monthpicker-input"), value = mp.querySelector(".fn-monthpicker-value"), fyTag = mp.querySelector("[data-fy]");
+    let sel = { y: +mp.dataset.y, m: +mp.dataset.m, d: +(mp.dataset.d || 1) };
+    let view = { y: sel.y, m: sel.m }, focus = { ...sel };
+    const min = mp.dataset.min ? mp.dataset.min.split("-").map(Number) : null;
+    const before = (y, m) => min && (y < min[0] || (y === min[0] && m < min[1]));
+    const T = (s) => (bn ? bnDigits(s) : s);
+    const monthName = (m) => (bn ? BN[m - 1] : EN[m - 1]);
+
+    function head(title) {
+      return `<div class="fn-monthpicker-head"><span class="fn-monthpicker-title"${bn ? ' lang="bn"' : ""}><span class="fn-word">${esc(title)}</span></span>`
+        + `<button type="button" class="fn-iconbutton fn-iconbutton--plain" data-step="-1" aria-label="${date ? "Previous month" : "Previous year"}"><svg class="fn-ic" aria-hidden="true"><use href="#i-left"/></svg></button>`
+        + `<button type="button" class="fn-iconbutton fn-iconbutton--plain" data-step="1" aria-label="${date ? "Next month" : "Next year"}"><svg class="fn-ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>`;
+    }
+    function render() {
+      let h = "", grid = "";
+      if (!date) {
+        const y = view.y;
+        h += head(T(String(y)));
+        grid += `<div class="fn-monthpicker-fy"${bn ? ' lang="bn"' : ""}>${bn ? T(`অর্থবছর ${y - 1}-${String(y).slice(2)} · জুন পর্যন্ত`) : `FY${pad(y % 100)} · to Jun ${y}`}</div>`;
+        for (let m = 1; m <= 12; m++) {
+          if (m === 7) grid += `<div class="fn-monthpicker-fy"${bn ? ' lang="bn"' : ""}>${bn ? T(`অর্থবছর ${y}-${String(y + 1).slice(2)} · জুলাই থেকে`) : `FY${pad((y + 1) % 100)} · Jul ${y} – Jun ${y + 1}`}</div>`;
+          const on = sel.y === y && sel.m === m, dis = before(y, m), today = TODAY.y === y && TODAY.m === m;
+          grid += `<button type="button" class="fn-monthpicker-month" data-m="${m}"${bn ? ' lang="bn"' : ""} aria-pressed="${on}" tabindex="${focus.y === y && focus.m === m ? 0 : -1}"${dis ? ' aria-disabled="true"' : ""}${today ? " data-today" : ""} aria-label="${bn ? BN[m - 1] : EN_LONG[m - 1]} ${y}${today ? ", this month" : ""}">${esc(monthName(m))}</button>`;
+        }
+        h += `<div class="fn-monthpicker-grid">${grid}</div>`;
+        h += `<div class="fn-monthpicker-foot"><span${bn ? ' lang="bn"' : ""}>${bn ? "অর্থবছর জুলাই–জুন" : "FY Jul–Jun · Bangladesh"}</span><button type="button" class="fn-button fn-button--sm fn-button--ghost" data-now${bn ? ' lang="bn"' : ""}>${bn ? "এই মাস" : "This month"}</button></div>`;
+      } else {
+        const { y, m } = view;
+        h += head(`${EN_LONG[m - 1]} ${y}`);
+        DOW.forEach((d, i) => { grid += `<span class="fn-monthpicker-dow"${i >= 5 ? " data-weekend" : ""} aria-hidden="true">${d.slice(0, 2)}</span>`; });
+        const lead = new Date(y, m - 1, 1).getDay();
+        for (let i = 0; i < lead; i++) grid += '<span class="fn-monthpicker-blank" aria-hidden="true"></span>';
+        for (let d = 1; d <= daysIn(y, m); d++) {
+          const wd = (lead + d - 1) % 7, on = sel.y === y && sel.m === m && sel.d === d, today = TODAY.y === y && TODAY.m === m && TODAY.d === d;
+          grid += `<button type="button" class="fn-monthpicker-day" data-d="${d}" aria-pressed="${on}" tabindex="${focus.y === y && focus.m === m && focus.d === d ? 0 : -1}"${wd >= 5 ? " data-weekend" : ""}${today ? " data-today" : ""} aria-label="${DOW[wd]} ${d} ${EN_LONG[m - 1]} ${y}${today ? ", today" : ""}">${d}</button>`;
+        }
+        h += `<div class="fn-monthpicker-grid">${grid}</div>`;
+        h += `<div class="fn-monthpicker-foot"><span>${pad(sel.d)}/${pad(sel.m)}/${sel.y} · FY${pad(fyOf(sel.y, sel.m))}</span><button type="button" class="fn-button fn-button--sm fn-button--ghost" data-now>Today</button></div>`;
+      }
+      pop.innerHTML = h;
+      fnRoll.mount(pop);
+    }
+    function show() {
+      if (value) value.textContent = bn ? `${BN[sel.m - 1]} ${T(sel.y)}` : `${EN[sel.m - 1]} ${sel.y}`;
+      if (fyTag) fyTag.textContent = bn ? `অর্থবছর ${T(pad(fyOf(sel.y, sel.m)))}` : `FY${pad(fyOf(sel.y, sel.m))}`;
+      if (input) { input.value = `${pad(sel.d)}/${pad(sel.m)}/${sel.y}`; input.removeAttribute("aria-invalid"); const e = mp.parentElement.querySelector(".fn-monthpicker-error"); if (e) e.remove(); }
+    }
+    const isOpen = () => mp.hasAttribute("data-open");
+    const open = () => { clearTimeout(clearTimer); if (opener.getAttribute("aria-disabled") === "true") return; view = { y: sel.y, m: sel.m }; focus = { ...sel }; render(); mp.setAttribute("data-open", ""); opener.setAttribute("aria-expanded", "true"); const f = pop.querySelector('[tabindex="0"]'); if (f) f.focus(); };
+    // The popover's content exists only while it is open (a closed, hidden popover must not stretch its container).
+    let clearTimer;
+    const close = (refocus) => {
+      mp.removeAttribute("data-open"); opener.setAttribute("aria-expanded", "false"); if (refocus) (input || opener).focus();
+      clearTimeout(clearTimer); clearTimer = setTimeout(() => { if (!isOpen()) pop.innerHTML = ""; }, 320);
+    };
+    function move(next, anim) {
+      const old = view.y * 12 + view.m;
+      focus = next; view = { y: next.y, m: next.m };
+      const changed = date ? old !== view.y * 12 + view.m : Math.floor((old - 1) / 12) !== view.y;
+      if (changed) {
+        const w = pop.querySelector(".fn-word"), dir = view.y * 12 + view.m > old ? 1 : -1;
+        render();
+        if (anim && w) { const nw = pop.querySelector(".fn-word"); nw.replaceWith(w); fnRoll.word(w, date ? `${EN_LONG[view.m - 1]} ${view.y}` : T(String(view.y)), dir); }
+      } else render();
+      const f = pop.querySelector('[tabindex="0"]'); if (f) f.focus({ preventScroll: true });
+    }
+    function shift(dm, dd) {
+      if (!date) { let n = focus.y * 12 + (focus.m - 1) + dm; move({ y: Math.floor(n / 12), m: (n % 12) + 1, d: 1 }, true); return; }
+      const t = new Date(focus.y, focus.m - 1 + dm, 1);
+      const d = dm ? Math.min(focus.d, daysIn(t.getFullYear(), t.getMonth() + 1)) : focus.d;
+      const n = new Date(t.getFullYear(), t.getMonth(), d + dd);
+      move({ y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() }, true);
+    }
+    opener.addEventListener("click", () => (isOpen() ? close(true) : open()));
+    pop.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.step) { shift(date ? +b.dataset.step : +b.dataset.step * 12, 0); return; }
+      if (b.hasAttribute("data-now")) { sel = { ...TODAY, d: date ? TODAY.d : 1 }; show(); close(true); return; }
+      if (b.getAttribute("aria-disabled") === "true") return;
+      if (b.dataset.m) sel = { y: view.y, m: +b.dataset.m, d: 1 };
+      if (b.dataset.d) sel = { y: view.y, m: view.m, d: +b.dataset.d };
+      show(); close(true);
+    });
+    pop.addEventListener("keydown", (e) => {
+      const cell = e.target.closest(".fn-monthpicker-month, .fn-monthpicker-day");
+      if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+      if (!cell) return;
+      const k = e.key, row = date ? 7 : 3;
+      if (k === "ArrowLeft") date ? shift(0, -1) : shift(-1, 0);
+      if (k === "ArrowRight") date ? shift(0, 1) : shift(1, 0);
+      if (k === "ArrowUp") date ? shift(0, -row) : shift(-row, 0);
+      if (k === "ArrowDown") date ? shift(0, row) : shift(row, 0);
+      if (k === "PageUp") shift(date ? -1 : -12, 0);
+      if (k === "PageDown") shift(date ? 1 : 12, 0);
+      if (k.startsWith("Arrow") || k.startsWith("Page")) e.preventDefault();
+    });
+    if (input) {
+      // Typing: digits only, slashes added as you go; Enter or blur checks it is a real date.
+      input.addEventListener("input", () => {
+        const dg = input.value.replace(/[০-৯]/g, (c) => "০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/\D/g, "").slice(0, 8);
+        input.value = dg.length > 4 ? `${dg.slice(0, 2)}/${dg.slice(2, 4)}/${dg.slice(4)}` : dg.length > 2 ? `${dg.slice(0, 2)}/${dg.slice(2)}` : dg;
+      });
+      const check = () => {
+        const m = input.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        let msg = "";
+        if (!m) msg = "Use DD/MM/YYYY, like 21/10/2026.";
+        else if (+m[2] < 1 || +m[2] > 12) msg = "The month is 01 to 12.";
+        else if (+m[1] < 1 || +m[1] > daysIn(+m[3], +m[2])) msg = `${EN_LONG[+m[2] - 1]} ${m[3]} has ${daysIn(+m[3], +m[2])} days. Try ${daysIn(+m[3], +m[2])}/${m[2]}/${m[3]}.`;
+        let err = mp.parentElement.querySelector(".fn-monthpicker-error");
+        if (msg) {
+          input.setAttribute("aria-invalid", "true");
+          if (!err) { err = document.createElement("p"); err.className = "fn-monthpicker-error"; err.id = input.id + "-e"; err.innerHTML = '<svg class="fn-ic" aria-hidden="true"><use href="#i-alert"/></svg><span></span>'; mp.after(err); input.setAttribute("aria-describedby", err.id); }
+          err.lastElementChild.textContent = msg; return;
+        }
+        sel = { y: +m[3], m: +m[2], d: +m[1] }; show(); if (isOpen()) { view = { y: sel.y, m: sel.m }; focus = { ...sel }; render(); }
+      };
+      input.addEventListener("change", check);
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); if (e.key === "ArrowDown" && e.altKey) open(); });
+    }
+    document.addEventListener("pointerdown", (e) => { if (isOpen() && !mp.contains(e.target)) close(false); });
+    if (isOpen()) render();
+  });
+})();
+</script>
+</body>
+</html>

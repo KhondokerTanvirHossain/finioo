@@ -1,0 +1,52 @@
+<!-- @dsCard group="Charts" height=332 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CostBreakdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv { max-width: 560px; }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Project cost · six lines, parts grow on mount</p>
+      <button type="button" class="fn-button" id="cb-replay"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-costbreakdown" id="cb-1">
+      <div class="fn-costbreakdown-head"><h3>Project cost</h3><div class="fn-costbreakdown-meta"><span lang="bn">৳</span> Cr</div></div>
+      <div class="fn-costbreakdown-stack" role="img" aria-label="Project cost ৳420 crore split into six lines, listed below.">
+        <i data-c="1" style="flex:95 1 0;--i:0"></i><i data-c="2" style="flex:170 1 0;--i:1"></i><i data-c="3" style="flex:110 1 0;--i:2"></i><i data-c="4" style="flex:15 1 0;--i:3"></i><i data-c="5" style="flex:18 1 0;--i:4"></i><i data-c="6" style="flex:12 1 0;--i:5"></i>
+      </div>
+      <ul class="fn-costbreakdown-legend">
+        <li><i data-c="1" aria-hidden="true"></i><span>Land</span><b>95</b><em>23%</em></li>
+        <li><i data-c="2" aria-hidden="true"></i><span>Building</span><b>170</b><em>40%</em></li>
+        <li><i data-c="3" aria-hidden="true"></i><span>Medical equipment</span><b>110</b><em>26%</em></li>
+        <li><i data-c="4" aria-hidden="true"></i><span>Pre-operating</span><b>15</b><em>4%</em></li>
+        <li><i data-c="5" aria-hidden="true"></i><span><abbr title="Interest during construction">IDC</abbr></span><b>18</b><em>4%</em></li>
+        <li><i data-c="6" aria-hidden="true"></i><span>Working capital</span><b>12</b><em>3%</em></li>
+      </ul>
+      <div class="fn-costbreakdown-total"><span>Total project cost</span><b><span lang="bn">৳</span>420 Cr</b></div>
+      <p class="fn-costbreakdown-summary">Building and medical equipment are two-thirds of the cost; land is under a quarter.</p>
+    </div>
+  </section>
+</div>
+<script>
+const fnReplay = (root) => { if (!root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+document.getElementById("cb-replay").addEventListener("click", () => fnReplay(document.getElementById("cb-1")));
+</script>
+</body>
+</html>

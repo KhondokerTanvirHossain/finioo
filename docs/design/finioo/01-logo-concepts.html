@@ -1,0 +1,119 @@
+<title>Finioo Wordmark Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one quiet column; each concept is a row of three specimens (light, dark, app icon) with a short rationale. */
+:root {
+  --bg: #fbfbfc;
+  --surface: #ffffff;
+  --fg: #0b0c0e;
+  --fg-2: #50545c;
+  --line: #e4e5e8;
+  --chip: #f1f2f4;
+  --spec-light-bg: #fafafa;
+  --spec-light-ink: #0a0a0b;
+  --spec-dark-bg: #0a0a0b;
+  --spec-dark-ink: #f5f5f7;
+  --spec-line: #e5e5e5;
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c0d0f; --surface: #141518; --fg: #ececee; --fg-2: #a3a6ad; --line: #26282d; --chip: #1c1e22; --spec-line: #2a2c31; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c0d0f; --surface: #141518; --fg: #ececee; --fg-2: #a3a6ad; --line: #26282d; --chip: #1c1e22; --spec-line: #2a2c31; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+header { display: grid; gap: 10px; max-width: 66ch; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+h1 { font: 600 34px/1.15 var(--sans); letter-spacing: -0.025em; margin: 0; text-wrap: balance; }
+.lede { color: var(--fg-2); margin: 0; }
+.concepts { display: grid; gap: 20px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 16px; }
+.c-head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.c-letter { font: 500 13px/1 var(--mono); color: var(--fg-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+.c-head h2 { font: 600 20px/1.3 var(--sans); letter-spacing: -0.015em; margin: 0; }
+.c-body { color: var(--fg); margin: 0; max-width: 72ch; }
+.specimens { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 112px; gap: 12px; align-items: stretch; }
+.tile { border-radius: 12px; min-height: 128px; display: grid; place-items: center; padding: 16px; }
+.tile svg { width: min(240px, 90%); height: auto; }
+.t-light { background: var(--spec-light-bg); color: var(--spec-light-ink); box-shadow: inset 0 0 0 1px var(--spec-line); }
+.t-dark { background: var(--spec-dark-bg); color: var(--spec-dark-ink); }
+.icon-cell { display: grid; place-items: center; }
+.app-icon { width: 92px; height: 92px; border-radius: 22px; background: var(--spec-dark-bg); color: var(--spec-dark-ink); display: grid; place-items: center; box-shadow: 0 8px 22px rgba(0,0,0,.22); }
+.app-icon svg { width: 60px; height: 60px; }
+.tradeoff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.tradeoff div { background: var(--chip); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.tradeoff b { font: 500 11px/1.8 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); display: block; }
+.mark-text { font-family: var(--sans); font-weight: 600; letter-spacing: -2.5px; }
+.lean { border-color: var(--fg); }
+.lean-tag { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--fg); color: var(--bg); border-radius: 999px; padding: 5px 9px; }
+footer { color: var(--fg-2); font-size: 14px; max-width: 72ch; border-top: 1px solid var(--line); padding-top: 20px; }
+@media (max-width: 640px) {
+  h1 { font-size: 27px; }
+  .specimens { grid-template-columns: minmax(0, 1fr); }
+  .icon-cell { justify-content: start; }
+  .tradeoff { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Finioo · Brand · Round 1</span>
+    <h1>Four ideas for the "oo"</h1>
+    <p class="lede">Rough concepts to react to, not final drawings. Each shows the wordmark on light and dark, and its app icon. Choose the idea first; the letters, spacing and weight get drawn properly in the next round, as vector files.</p>
+  </header>
+
+  <section class="concepts" aria-label="Wordmark concepts">
+
+    <article class="concept">
+      <div class="c-head"><span class="c-letter">A</span><h2>Pure type</h2></div>
+      <p class="c-body">Just the word, set precisely: lowercase, tight spacing, nothing extra, in the spirit of Apple's product names or Linear. The mascot would be a separate simple shape.</p>
+      <div class="specimens">
+        <div class="tile t-light"><svg viewBox="0 0 260 80" role="img" aria-label="finioo wordmark, pure type, on light"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">finioo</text></svg></div>
+        <div class="tile t-dark"><svg viewBox="0 0 260 80" role="img" aria-label="finioo wordmark, pure type, on dark"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">finioo</text></svg></div>
+        <div class="icon-cell"><div class="app-icon"><svg viewBox="0 0 60 60" role="img" aria-label="App icon: lowercase f"><text class="mark-text" x="18" y="45" font-size="46" letter-spacing="0" fill="currentColor">f</text></svg></div></div>
+      </div>
+      <div class="tradeoff"><div><b>Strength</b>Timeless; never looks dated.</div><div><b>Weakness</b>The least memorable. The "oo" does no work.</div></div>
+    </article>
+
+    <article class="concept">
+      <div class="c-head"><span class="c-letter">B</span><h2>Linked loop</h2></div>
+      <p class="c-body">The two o's interlock like a link: you and Finioo working together, plan → actuals → plan. A small symbol that also works alone as the icon.</p>
+      <div class="specimens">
+        <div class="tile t-light"><svg viewBox="0 0 260 80" role="img" aria-label="fini with two linked o's, on light"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">fini</text><circle cx="112" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="132" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/></svg></div>
+        <div class="tile t-dark"><svg viewBox="0 0 260 80" role="img" aria-label="fini with two linked o's, on dark"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">fini</text><circle cx="112" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="132" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/></svg></div>
+        <div class="icon-cell"><div class="app-icon"><svg viewBox="0 0 60 60" role="img" aria-label="App icon: two linked rings"><circle cx="22" cy="30" r="11" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="38" cy="30" r="11" fill="none" stroke="currentColor" stroke-width="5.5"/></svg></div></div>
+      </div>
+      <div class="tradeoff"><div><b>Strength</b>A strong symbol with a clear meaning.</div><div><b>Weakness</b>Interlocking rings are a common logo idea, so it needs careful drawing to feel like ours.</div></div>
+    </article>
+
+    <article class="concept lean">
+      <div class="c-head"><span class="c-letter">C</span><h2>The eyes: the logo is the mascot</h2><span class="lean-tag">My lean</span></div>
+      <p class="c-body">The two o's are a pair of eyes looking at your numbers. The mascot is just those eyes: they blink, glance at the number you're talking about, narrow while thinking, widen when something is wrong, and become the voice orb when you hold ⌥. One idea carries the logo, the mascot and the voice.</p>
+      <div class="specimens">
+        <div class="tile t-light"><svg viewBox="0 0 260 80" role="img" aria-label="fini with two o's drawn as eyes, on light"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">fini</text><circle cx="112" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="145" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="116" cy="37" r="4" fill="currentColor"/><circle cx="149" cy="37" r="4" fill="currentColor"/></svg></div>
+        <div class="tile t-dark"><svg viewBox="0 0 260 80" role="img" aria-label="fini with two o's drawn as eyes, on dark"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">fini</text><circle cx="112" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="145" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="116" cy="37" r="4" fill="currentColor"/><circle cx="149" cy="37" r="4" fill="currentColor"/></svg></div>
+        <div class="icon-cell"><div class="app-icon"><svg viewBox="0 0 60 60" role="img" aria-label="App icon: a pair of eyes"><circle cx="20" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="23" cy="28" r="3.2" fill="currentColor"/><circle cx="43" cy="28" r="3.2" fill="currentColor"/></svg></div></div>
+      </div>
+      <div class="tradeoff"><div><b>Strength</b>Memorable and alive. Gives the AI a face without being cute.</div><div><b>Weakness</b>Must be drawn with restraint or it turns childish; other "eyes" logos exist.</div></div>
+    </article>
+
+    <article class="concept">
+      <div class="c-head"><span class="c-letter">D</span><h2>Rising data point</h2></div>
+      <p class="c-body">The last o lifts off the line as a solid dot: a data point going up, the moment a number moves. The mascot would be that single dot, which pulses, bounces and draws lines.</p>
+      <div class="specimens">
+        <div class="tile t-light"><svg viewBox="0 0 260 80" role="img" aria-label="fini, an o, and a raised solid dot, on light"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">fini</text><circle cx="112" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="143" cy="22" r="9" fill="currentColor"/></svg></div>
+        <div class="tile t-dark"><svg viewBox="0 0 260 80" role="img" aria-label="fini, an o, and a raised solid dot, on dark"><text class="mark-text" x="14" y="56" font-size="54" fill="currentColor">fini</text><circle cx="112" cy="40" r="13" fill="none" stroke="currentColor" stroke-width="6.5"/><circle cx="143" cy="22" r="9" fill="currentColor"/></svg></div>
+        <div class="icon-cell"><div class="app-icon"><svg viewBox="0 0 60 60" role="img" aria-label="App icon: a ring and a raised dot"><circle cx="24" cy="36" r="11" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="42" cy="18" r="7" fill="currentColor"/></svg></div></div>
+      </div>
+      <div class="tradeoff"><div><b>Strength</b>Says "numbers going up" with almost nothing.</div><div><b>Weakness</b>One dot has less personality as a mascot than a pair of eyes.</div></div>
+    </article>
+
+  </section>
+
+  <footer>Reply in the chat with the letter (or letters) you like, and anything you'd change. The chosen idea gets drawn properly next: letterforms, spacing, weights, and the mascot's movements, all as SVG.</footer>
+</div>

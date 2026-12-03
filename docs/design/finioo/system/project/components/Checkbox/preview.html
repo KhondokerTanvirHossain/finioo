@@ -1,0 +1,79 @@
+<!-- @dsCard group="Inputs" height=370 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 20px; align-items: start; }
+  .pv-cell { display: grid; gap: 8px; min-width: 0; }
+  .pv-label { margin: 0; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 12px 16px 14px; display: grid; gap: 0; }
+  .pv-kids { padding-left: 28px; display: grid; }
+  .pv-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol></defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-cell">
+    <p class="pv-label">Parent and children · mixed is the dash</p>
+    <div class="pv-card" role="group" aria-labelledby="cb-all-t">
+      <label class="fn-checkbox">
+        <input class="fn-checkbox-input" type="checkbox" id="cb-all" aria-controls="cb-k1 cb-k2 cb-k3">
+        <span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span>
+        <span class="fn-checkbox-text"><span class="fn-checkbox-title" id="cb-all-t">Include in the bank pack</span><span class="fn-checkbox-sub" id="cb-all-s">2 of 3 statements</span></span>
+      </label>
+      <div class="pv-kids">
+        <label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" id="cb-k1" checked><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">Income statement · FY27–FY31</span></span></label>
+        <label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" id="cb-k2" checked><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">Cash flow and DSCR</span></span></label>
+        <label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" id="cb-k3"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">Balance sheet</span><span class="fn-checkbox-sub">Estimate until a CA reviews tax</span></span></label>
+      </div>
+    </div>
+  </div>
+  <div class="pv-cell">
+    <p class="pv-label">Error · disabled</p>
+    <div class="pv-card">
+      <label class="fn-checkbox">
+        <input class="fn-checkbox-input" type="checkbox" id="cb-own" aria-invalid="true" aria-describedby="cb-own-e">
+        <span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span>
+        <span class="fn-checkbox-text"><span class="fn-checkbox-title">These figures are mine to share</span><span class="fn-checkbox-sub">Needed before the share link opens.</span></span>
+      </label>
+      <p class="fn-formfield-error" id="cb-own-e"><svg class="fn-ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Tick this to create the link.</span></p>
+      <label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked disabled><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">Disclaimer on every page</span><span class="fn-checkbox-sub">Always included.</span></span></label>
+      <label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" disabled><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title" lang="bn">বাংলায় রিপোর্ট</span><span class="fn-checkbox-sub">Bangla outputs arrive in V2.</span></span></label>
+    </div>
+  </div>
+  <div class="pv-cell" style="grid-column: 1 / -1">
+    <p class="pv-label">Card · the tile from the B10 comparison panel</p>
+    <div class="pv-tiles">
+      <label class="fn-checkbox fn-checkbox--card"><input class="fn-checkbox-input" type="checkbox" checked><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">MRR <span lang="bn">৳</span>1.56 L</span><span class="fn-checkbox-sub">pitch-deck.pdf, p. 4</span></span></label>
+      <label class="fn-checkbox fn-checkbox--card"><input class="fn-checkbox-input" type="checkbox" checked><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">52 clinics</span><span class="fn-checkbox-sub">pitch-deck.pdf, p. 4</span></span></label>
+      <label class="fn-checkbox fn-checkbox--card"><input class="fn-checkbox-input" type="checkbox"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span class="fn-checkbox-dash"></span></span><span class="fn-checkbox-text"><span class="fn-checkbox-title">Churn 1.0%</span><span class="fn-checkbox-sub">p. 6 · lower than billing shows</span></span></label>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const all = document.getElementById("cb-all"), kids = ["cb-k1", "cb-k2", "cb-k3"].map((id) => document.getElementById(id)), sub = document.getElementById("cb-all-s");
+  const sync = () => {
+    const n = kids.filter((k) => k.checked).length;
+    all.checked = n === kids.length; all.indeterminate = n > 0 && n < kids.length;
+    sub.textContent = n === kids.length ? "All 3 statements" : n === 0 ? "None selected" : `${n} of 3 statements`;
+  };
+  all.addEventListener("change", () => { kids.forEach((k) => { k.checked = all.checked; }); sync(); });
+  kids.forEach((k) => k.addEventListener("change", sync));
+  sync();
+  const own = document.getElementById("cb-own");
+  own.addEventListener("change", () => { const e = document.getElementById("cb-own-e"); if (own.checked) { own.removeAttribute("aria-invalid"); if (e) e.style.display = "none"; } else { own.setAttribute("aria-invalid", "true"); if (e) e.style.display = ""; } });
+})();
+</script>
+</body>
+</html>

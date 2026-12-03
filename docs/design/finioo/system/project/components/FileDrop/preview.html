@@ -1,0 +1,144 @@
+<!-- @dsCard group="Forms" height=500 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px 20px; align-items: start; }
+  .pv-col { display: grid; gap: 14px; min-width: 0; }
+  .pv-cell { display: grid; gap: 8px; min-width: 0; }
+  .pv-label { margin: 0; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-link { padding: 0; border: 0; background: none; font: inherit; color: var(--fg); text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9"/><path d="M5 15.5v2a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5v-2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5A2 2 0 0 0 5.5 5.5v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <g id="gl-art"><g class="fn-glasses-frame"><circle class="fn-glasses-pulse" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse" cx="166" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="166" cy="80" r="40"/><circle class="fn-glasses-ring" cx="74" cy="80" r="40"/><circle class="fn-glasses-ring" cx="166" cy="80" r="40"/><g class="fn-glasses-pupils"><circle class="fn-glasses-pupil" cx="83" cy="81" r="13"/><circle class="fn-glasses-pupil" cx="157" cy="81" r="13"/></g><path class="fn-glasses-smile" d="M60 86 Q74 66 88 86"/><path class="fn-glasses-smile" d="M152 86 Q166 66 180 86"/><rect class="fn-glasses-bridge" x="103" y="73" width="34" height="13" rx="5"/></g></g>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-col">
+    <div class="pv-cell">
+      <p class="pv-label">Live · drop any file here, or <button type="button" class="pv-link" id="fd-sim">simulate pitch-deck.pdf</button></p>
+      <div class="fn-filedrop" id="fd" data-state="idle" tabindex="0" role="group" aria-labelledby="fd-t" aria-describedby="fd-s">
+        <div class="fn-filedrop-idle">
+          <span class="fn-filedrop-icon" aria-hidden="true"><svg class="fn-ic"><use href="#i-upload"/></svg></span>
+          <p class="fn-filedrop-title" id="fd-t">Drop your deck, Excel model or trial balance</p>
+          <p class="fn-filedrop-sub" id="fd-s">I read the numbers and prefill your model. Nothing changes until you choose.</p>
+          <div class="fn-filedrop-actions"><button type="button" class="fn-button" id="fd-pick">Choose file</button><input type="file" id="fd-file" hidden accept=".pdf,.xlsx,.xls,.csv"></div>
+          <p class="fn-filedrop-types">PDF, XLSX or CSV · up to 20 MB</p>
+        </div>
+        <div class="fn-filedrop-busy" aria-live="polite">
+          <div class="fn-filedrop-file"><svg class="fn-ic" aria-hidden="true"><use href="#i-doc"/></svg><span class="fn-filedrop-name" id="fd-name">pitch-deck.pdf</span><span class="fn-filedrop-size" id="fd-size">2.4 MB</span></div>
+          <div class="fn-filedrop-progress" role="progressbar" aria-labelledby="fd-name" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="fd-bar"><div class="fn-filedrop-bar"></div></div>
+          <div class="fn-filedrop-status"><span><svg class="fn-glasses fn-glasses--sm" viewBox="20 26 200 108" data-state="thinking" aria-hidden="true"></svg><span id="fd-step">Reading page 1 of 12</span></span><span id="fd-pct">0%</span></div>
+          <div class="fn-filedrop-actions" style="justify-content:flex-start;margin:0"><button type="button" class="fn-button fn-button--sm fn-button--ghost" id="fd-cancel">Cancel</button></div>
+        </div>
+        <div class="fn-filedrop-done"></div>
+        <div class="fn-filedrop-error"></div>
+      </div>
+    </div>
+    <div class="pv-cell">
+      <p class="pv-label">Error · names the fix</p>
+      <div class="fn-filedrop" data-state="error" role="group" aria-labelledby="fde-t" style="min-height:0">
+        <div class="fn-filedrop-error" role="alert">
+          <span class="fn-filedrop-icon" aria-hidden="true"><svg class="fn-ic"><use href="#i-alert"/></svg></span>
+          <p class="fn-filedrop-title" id="fde-t">Couldn't read budget.numbers</p>
+          <p class="fn-filedrop-sub">Export it from Numbers as XLSX or CSV, then drop it again.</p>
+          <div class="fn-filedrop-actions"><button type="button" class="fn-button">Choose another file</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pv-cell">
+    <p class="pv-label">Parsed · untick anything you don't want, then Use these</p>
+    <div class="fn-filedrop" data-state="done" id="fd2" role="group" aria-labelledby="fd2-t"></div>
+  </div>
+</div>
+<template id="tpl-done">
+  <div class="fn-filedrop-head"><svg class="fn-glasses fn-glasses--sm" viewBox="20 26 200 108" data-state="done" aria-hidden="true"></svg><p class="fn-filedrop-title" data-title>Found 7 values in pitch-deck.pdf</p></div>
+  <ul class="fn-filedrop-list" aria-label="Values found">
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use MRR"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">MRR</span><span class="fn-filedrop-value"><span class="fn-filedrop-cur">৳</span>1.56 L</span><span class="fn-filedrop-where">p. 4</span></li>
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use clinics"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">Clinics</span><span class="fn-filedrop-value">52</span><span class="fn-filedrop-where">p. 4</span></li>
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use ARPA"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">Price per clinic (ARPA)</span><span class="fn-filedrop-value"><span class="fn-filedrop-cur">৳</span>3,000</span><span class="fn-filedrop-where">p. 5</span></li>
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use cash in the bank"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">Cash in the bank</span><span class="fn-filedrop-value"><span class="fn-filedrop-cur">৳</span>38.5 L</span><span class="fn-filedrop-where">p. 9</span></li>
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use monthly burn"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">Monthly burn</span><span class="fn-filedrop-value"><span class="fn-filedrop-cur">৳</span>4.6 L</span><span class="fn-filedrop-where">p. 9</span></li>
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use team size"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">Team</span><span class="fn-filedrop-value">11 people</span><span class="fn-filedrop-where">p. 7</span></li>
+    <li class="fn-filedrop-row"><label class="fn-checkbox"><input class="fn-checkbox-input" type="checkbox" checked aria-label="Use raise target"><span class="fn-checkbox-box" aria-hidden="true"><svg class="fn-checkbox-mark" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></label><span class="fn-filedrop-label">Raise target</span><span class="fn-filedrop-value">$400K</span><span class="fn-filedrop-where">p. 11</span></li>
+  </ul>
+  <p class="fn-filedrop-note" data-note>Each value keeps its page as its source. Runway: 8.4 mo.</p>
+  <div class="fn-filedrop-actions"><button type="button" class="fn-button fn-button--primary fn-button--lg" data-use>Use these 7</button><button type="button" class="fn-button fn-button--lg" data-review>Review</button></div>
+</template>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const tpl = $("#tpl-done");
+  // The glasses: copy the shared artwork into every empty .fn-glasses (CSS states need the real elements, not a <use>).
+  const glasses = (root) => root.querySelectorAll("svg.fn-glasses").forEach((s) => { if (!s.childElementCount) s.innerHTML = $("#gl-art").innerHTML; });
+  glasses(document);
+  // The parsed-fields preview: ticks choose which values to use; the primary names the count.
+  function fillDone(box, name) {
+    const pane = box.querySelector(".fn-filedrop-done") || box;
+    if (pane === box) { const d = document.createElement("div"); d.className = "fn-filedrop-done"; box.append(d); return fillDone(box, name); }
+    pane.innerHTML = ""; pane.append(tpl.content.cloneNode(true)); glasses(pane);
+    $("[data-title]", pane).textContent = `Found 7 values in ${name}`;
+    const use = $("[data-use]", pane), note = $("[data-note]", pane);
+    pane.addEventListener("change", (e) => {
+      const row = e.target.closest(".fn-filedrop-row"); if (row) row.toggleAttribute("data-off", !e.target.checked);
+      const n = pane.querySelectorAll(".fn-filedrop-row .fn-checkbox-input:checked").length;
+      use.textContent = n ? `Use these ${n}` : "Use none"; use.disabled = !n;
+    });
+    use.addEventListener("click", () => {
+      const n = pane.querySelectorAll(".fn-filedrop-row .fn-checkbox-input:checked").length;
+      note.innerHTML = "";
+      note.append(`Applied ${n} values. A change card follows in the chat. `);
+      const u = document.createElement("button"); u.type = "button"; u.className = "fn-button fn-button--sm fn-button--ghost";
+      u.innerHTML = '<svg class="fn-ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo'; note.append(u);
+      $(".fn-glasses", pane).dataset.state = "idle"; requestAnimationFrame(() => requestAnimationFrame(() => { $(".fn-glasses", pane).dataset.state = "done"; }));
+      u.addEventListener("click", () => { note.textContent = "Undone. Your model is as it was."; });
+    });
+    $("[data-review]", pane).addEventListener("click", () => { note.textContent = "Review opens each value beside its page in the file."; });
+  }
+  fillDone($("#fd2"), "pitch-deck.pdf");
+
+  // The live zone: idle → over (drag) → busy (progress) → done.
+  const fd = $("#fd"), bar = $("#fd-bar"), file = $("#fd-file");
+  let timer;
+  const set = (s) => { fd.dataset.state = s; };
+  function read(name, bytes) {
+    clearInterval(timer);
+    $("#fd-name").textContent = name; $("#fd-size").textContent = (bytes / 1048576).toFixed(1) + " MB";
+    set("busy");
+    let p = 0;
+    const tick = () => {
+      p = Math.min(100, p + 9);
+      fd.style.setProperty("--fn-filedrop-p", p + "%"); bar.setAttribute("aria-valuenow", String(p));
+      $("#fd-pct").textContent = p + "%"; $("#fd-step").textContent = p < 100 ? `Reading page ${Math.max(1, Math.round(p / 100 * 12))} of 12` : "Matching values to your model";
+      if (p >= 100) { clearInterval(timer); setTimeout(() => { fillDone(fd, name); set("done"); }, 500); }
+    };
+    tick(); timer = setInterval(tick, 160);
+  }
+  ["dragenter", "dragover"].forEach((t) => fd.addEventListener(t, (e) => { e.preventDefault(); if (fd.dataset.state === "idle" || fd.dataset.state === "over") set("over"); }));
+  fd.addEventListener("dragleave", (e) => { if (!fd.contains(e.relatedTarget) && fd.dataset.state === "over") set("idle"); });
+  fd.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) read(f.name, f.size); else set("idle"); });
+  $("#fd-pick").addEventListener("click", () => file.click());
+  file.addEventListener("change", () => { const f = file.files[0]; if (f) read(f.name, f.size); });
+  fd.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === fd && fd.dataset.state === "idle") { e.preventDefault(); file.click(); } });
+  $("#fd-cancel").addEventListener("click", () => { clearInterval(timer); set("idle"); fd.focus(); });
+  $("#fd-sim").addEventListener("click", () => { set("over"); setTimeout(() => read("pitch-deck.pdf", 2516582), 450); });
+})();
+</script>
+</body>
+</html>

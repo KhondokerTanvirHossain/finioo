@@ -1,0 +1,89 @@
+<!-- @dsCard group="Figures" height=560 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExplainPopover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-row { display: grid; gap: 28px; grid-template-columns: minmax(0, 360px) minmax(0, 360px); align-items: start; }
+  .pv-cellrow { position: relative; display: grid; grid-template-columns: 1fr 96px 96px; align-items: center; height: 40px; padding: 0 6px 0 14px; background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); font: 400 13.5px/1 var(--font-sans); color: var(--fg-2); }
+  .pv-cellrow .pv-num { text-align: right; padding: 0 8px; font: 500 14.5px/1 var(--font-fig); font-stretch: 86%; color: var(--fig); font-variant-numeric: tabular-nums lining-nums; }
+  .pv-anchor { position: relative; }
+  .pv-anchor .fn-statementtable-cell { font: 600 14.5px/1 var(--font-fig); font-stretch: 86%; font-variant-numeric: tabular-nums lining-nums; }
+  @media (max-width: 800px) { .pv-row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <div class="pv-row">
+    <section>
+      <p class="pv-label">Anchored to a statement cell · click the cell, Esc to close</p>
+      <div class="pv-cellrow">
+        <span>Revenue</span><span class="pv-num">24.6</span>
+        <div class="pv-anchor"><button type="button" class="fn-statementtable-cell" aria-expanded="true" aria-controls="ep-1" aria-haspopup="dialog" aria-label="FY28 revenue, 58.0 lakh taka. Explain this number." data-explain>58.0</button>
+          <div class="fn-explainpopover fn-glass" id="ep-1" role="dialog" aria-labelledby="ep-1-t" data-align="end">
+            <div class="fn-explainpopover-h"><div><div class="fn-explainpopover-eyebrow">Explain this number</div><div class="fn-explainpopover-title" id="ep-1-t">FY28 revenue · <span class="fn-explainpopover-v"><span lang="bn">৳</span>58.0 L</span></div></div><button type="button" class="fn-explainpopover-close" aria-label="Close" data-close><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+            <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Formula</div><code>Σ monthly MRR × 12 months</code></div>
+            <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Drivers</div><ul class="fn-explainpopover-drivers">
+              <li><span>Clinics</span><b>52 → 140</b></li>
+              <li><span>ARPA</span><b><span lang="bn">৳</span>3,000 → <span lang="bn">৳</span>3,450</b></li>
+              <li><span>Churn</span><b>2.5% <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></b></li>
+            </ul></div>
+            <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Sources</div><div class="fn-explainpopover-tags"><span class="fn-tag fn-tag--actual">Actual · Jul–Oct 2026</span><span class="fn-tag fn-tag--forecast">Forecast</span><span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed: churn</span></div></div>
+            <div class="fn-explainpopover-f"><button type="button" class="fn-explainpopover-link" data-build>Show in Build <svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span data-foot>Esc to close</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <p class="pv-label">Anchored to a KPI figure · an AI-proposed value with source, range and date</p>
+      <div class="pv-anchor" style="max-width:220px">
+        <div class="fn-kpicard" tabindex="0" role="button" aria-expanded="true" aria-controls="ep-2" aria-haspopup="dialog" aria-label="Churn 2.5%, AI-proposed. Explain this number." data-explain>
+          <div class="fn-kpicard-label">Churn</div>
+          <div class="fn-kpicard-value">2.5<span class="fn-kpicard-unit">%</span></div>
+          <div class="fn-kpicard-sub"><span class="fn-tag fn-tag--sm fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></div>
+        </div>
+        <div class="fn-explainpopover fn-glass" id="ep-2" role="dialog" aria-labelledby="ep-2-t" data-align="start">
+          <div class="fn-explainpopover-h"><div><div class="fn-explainpopover-eyebrow">Explain this number</div><div class="fn-explainpopover-title" id="ep-2-t">Monthly churn · <span class="fn-explainpopover-v">2.5%</span></div></div><button type="button" class="fn-explainpopover-close" aria-label="Close" data-close><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+          <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Formula</div><code>cancelled ÷ clinics at start of month</code></div>
+          <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Drivers</div><ul class="fn-explainpopover-drivers">
+            <li><span>Proposed</span><b>2.5% <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></b></li>
+            <li><span>Likely range</span><b>1.5–4.0%</b></li>
+            <li><span>Checked</span><b>21/10/2026</b></li>
+          </ul></div>
+          <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Sources</div><div class="fn-explainpopover-tags"><span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></div><p class="fn-explainpopover-src">SMB SaaS benchmark (example source).</p></div>
+          <div class="fn-explainpopover-f"><button type="button" class="fn-explainpopover-link" data-build>Show in Build <svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span data-foot>Esc to close</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+/* Explain popover: the trigger toggles it; Esc, the close button or a click outside closes it and focus returns to the trigger. */
+document.querySelectorAll("[data-explain]").forEach((trig) => {
+  const pop = document.getElementById(trig.getAttribute("aria-controls"));
+  const set = (open) => { pop.hidden = !open; trig.setAttribute("aria-expanded", String(open)); };
+  const close = (refocus) => { if (pop.hidden) return; set(false); if (refocus) trig.focus(); };
+  trig.addEventListener("click", (e) => { e.stopPropagation(); set(pop.hidden); });
+  trig.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && trig.tagName !== "BUTTON") { e.preventDefault(); set(pop.hidden); } });
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  pop.querySelector("[data-close]").addEventListener("click", () => close(true));
+  const foot = pop.querySelector("[data-foot]"), build = pop.querySelector("[data-build]");
+  if (build) build.addEventListener("click", () => { foot.textContent = "Preview: opens the drivers in Build"; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) { const inside = pop.contains(document.activeElement) || trig === document.activeElement; close(inside); } });
+  document.addEventListener("click", () => close(false));
+});
+</script>
+</body>
+</html>

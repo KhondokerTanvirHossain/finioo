@@ -1,0 +1,253 @@
+<meta charset="utf-8">
+<title>Market Leaders and Formulas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a reading page in Finioo's own look. Six leader cards, then the formula foundation, corrections, decisions and gaps. */
+:root {
+  --page: #f5f5f3; --surface: #ffffff; --surface-2: #fafaf9; --fg: #1d1d1f; --fg-2: #6b6b70;
+  --sep: rgba(60,60,67,0.14); --sep-strong: rgba(60,60,67,0.26); --fill: rgba(118,118,128,0.12);
+  --ember-soft: rgba(240,130,35,0.16); --risk: #d0342b; --risk-soft: rgba(208,52,43,0.08); --pos: #2b7a4b; --pos-soft: rgba(43,122,75,0.10);
+  --shadow-sm: 0 0 0 0.5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.05), 0 3px 10px rgba(0,0,0,0.03);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Figtree", system-ui, "Segoe UI", sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Figtree", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --page: #0f1010; --surface: #1f1f21; --surface-2: #242426; --fg: #f5f5f7; --fg-2: #a1a1a6;
+  --sep: rgba(235,235,245,0.11); --sep-strong: rgba(235,235,245,0.2); --fill: rgba(118,118,128,0.26); --ember-soft: rgba(240,130,35,0.22);
+  --risk: #ff6a5e; --risk-soft: rgba(255,106,94,0.12); --pos: #4fc487; --pos-soft: rgba(79,196,135,0.12);
+  --shadow-sm: 0 0 0 0.5px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.4); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --page: #0f1010; --surface: #1f1f21; --surface-2: #242426; --fg: #f5f5f7; --fg-2: #a1a1a6;
+  --sep: rgba(235,235,245,0.11); --sep-strong: rgba(235,235,245,0.2); --fill: rgba(118,118,128,0.26); --ember-soft: rgba(240,130,35,0.22);
+  --risk: #ff6a5e; --risk-soft: rgba(255,106,94,0.12); --pos: #4fc487; --pos-soft: rgba(79,196,135,0.12);
+  --shadow-sm: 0 0 0 0.5px rgba(255,255,255,0.07), 0 1px 2px rgba(0,0,0,0.4); color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--page); color: var(--fg); font: 15px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 48px 88px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 52px; }
+header { display: grid; gap: 10px; max-width: 72ch; }
+.eyebrow { font: 600 12px/1.2 var(--font); color: var(--fg-2); }
+h1 { font: 700 clamp(30px, 5vw, 46px)/1.06 var(--display); letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+h2 { font: 700 26px/1.3 var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h3 { font: 600 17px/1.3 var(--font); margin: 0; }
+p { margin: 0; }
+.lead { font-size: 17px; color: var(--fg-2); }
+.muted { color: var(--fg-2); }
+section { display: grid; gap: 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 18px 20px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.card .meta { font-size: 13px; color: var(--fg-2); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.flow span { font-size: 12.5px; background: var(--fill); border-radius: 6px; padding: 3px 8px; }
+.flow i { font-style: normal; color: var(--fg-2); font-size: 12px; }
+.kv { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
+.kv b { font-weight: 600; color: var(--fg-2); font-size: 12.5px; padding-top: 1px; }
+.path { font: 500 12.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--fg-2); overflow-wrap: anywhere; }
+.stat { display: grid; gap: 2px; }
+.stat b { font: 600 34px/1.1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--fg-2); }
+.tablewrap { overflow-x: auto; background: var(--surface); border-radius: 14px; box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+th, td { text-align: left; padding: 10px 14px; vertical-align: top; border-bottom: 0.5px solid var(--sep); }
+thead th { font: 600 12px/1.3 var(--font); color: var(--fg-2); border-bottom: 0.5px solid var(--sep-strong); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.id { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+tr.tot td { font-weight: 600; }
+.chg { display: inline-block; font: 600 11.5px/1 var(--font); padding: 4px 6px; border-radius: 4px; background: var(--ember-soft); white-space: nowrap; }
+.new { display: inline-block; font: 600 11.5px/1 var(--font); padding: 4px 6px; border-radius: 4px; background: var(--fill); white-space: nowrap; }
+ul.tight { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.warn { background: var(--risk-soft); border-radius: 12px; padding: 14px 18px; display: grid; gap: 8px; }
+.warn h3 { color: var(--risk); }
+@media (max-width: 860px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Finioo · Requirements phase · Research complete · 21/10/2026</span>
+    <h1>How the market leaders work, and the formulas Finioo will follow</h1>
+    <p class="lead">This research ran in three phases. Six teardowns of market leaders (about 72,000 words) produced one catalogue of 414 formulas. Each formula was then checked against an authoritative source: IFRS, Bangladesh law, Bangladesh Bank, the YC SAFE documents, Excel's own documentation, and the people who originally defined the SaaS metrics and hospital KPIs. This page is the short version. All the full documents are in the repo.</p>
+  </header>
+
+  <section>
+    <h2>1 · The six market leaders, and how they work</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>cfo.ai "Ari" (was Runway)</h3>
+        <div class="kv"><b>What</b><span>AI CFO for startups. One live model per company, which an AI agent edits directly and can undo.</span><b>Price</b><span>$375–1,125 a month. Renamed 10 Sep 2026.</span><b>Why people like it</b><span>No cell addresses: every number is a named line item. Clean scenarios. Every change, including one from an outside AI, can be undone.</span><b>Weak spots</b><span>It defines no metrics (no burn, runway or MRR definitions) and has no PMT, IRR, depreciation, loan or tax logic. Calendar years only. No healthcare.</span></div>
+        <div class="flow"><span>Sign up</span><i>→</i><span>AI "plan card" to approve</span><i>→</i><span>Line items × categories</span><i>→</i><span>Month-end close splits actuals from forecast</span><i>→</i><span>Scenarios store differences</span><i>→</i><span>Monthly AI routine</span></div>
+        <p class="meta">Finioo copies: named variables; "AI writes formulas, never does arithmetic"; scenarios as differences from the base; undo across all surfaces. · 48 formula requirements</p>
+        <p class="path">docs/v1-discovery/competitors/cfo-ai-runway.md</p>
+      </div>
+      <div class="card">
+        <h3>LivePlan (Palo Alto Software)</h3>
+        <div class="kv"><b>What</b><span>The best-known small-business plan and forecast tool. 565 sample plans.</span><b>Price</b><span>$15–40 a month.</span><b>Why people like it</b><span>A complete guided journey, and a funder-readiness review that predicts lender questions. <b>New: an MCP connector (Jul 2026) that reads and writes.</b></span><b>Weak spots</b><span>No capacity drivers (beds × occupancy), no SaaS metrics, no cap table, one flat VAT rate, no lakh/crore. 35 medical samples, no hospital.</span></div>
+        <div class="flow"><span>Idea check</span><i>→</i><span>Written plan + AI</span><i>→</i><span>Forecast blocks</span><i>→</i><span>Funder review</span><i>→</i><span>Pitch deck</span><i>→</i><span>QuickBooks/Xero actuals</span><i>→</i><span>Monthly AI review</span></div>
+        <p class="meta">Finioo copies: the end-to-end journey; the four revenue types; settings for days to collect and days to pay; the funder review. · 46 formula requirements</p>
+        <p class="path">docs/v1-discovery/competitors/liveplan.md</p>
+      </div>
+      <div class="card">
+        <h3>Causal (now Lucanet xP&amp;A)</h3>
+        <div class="kv"><b>What</b><span>Plain-English formula modelling with dimensions, time and scenarios.</span><b>Status</b><span>Bought by Lucanet in 2024. It is now an enterprise product, and Monte Carlo simulation was removed in Aug 2026.</span><b>Why people like it</b><span>Readable formulas: one formula per variable, applied across all months.</span><b>Weak spots</b><span>A learning curve, no accounting basics (depreciation, tax, working capital), no healthcare.</span></div>
+        <div class="flow"><span>Template or blank</span><i>→</i><span>Variables + dimensions</span><i>→</i><span>Data wins up to the last actual</span><i>→</i><span>Scenarios as overrides</span><i>→</i><span>Dashboards and Views</span></div>
+        <p class="meta">Finioo copies: the engine rules (time modifiers, three roll-up types, data overriding formula); the "plan before build" step for the AI agent. · 48 formula requirements</p>
+        <p class="path">docs/v1-discovery/competitors/causal.md</p>
+      </div>
+      <div class="card">
+        <h3>Brixx (+ IdeaBuddy)</h3>
+        <div class="kv"><b>What</b><span>Forecasting built from blocks on a timeline, such as sales, staff, assets and loans. Each block posts its own double entries.</span><b>Price</b><span>$20–75 a month, every feature in every tier.</span><b>Why people like it</b><span>Flexible and simple. Blocks can be switched on and off. Strong support.</span><b>Weak spots</b><span>No real scenario object, no AI, no SaaS metrics. Its UK clinic templates have no bed logic.</span></div>
+        <div class="flow"><span>Plan</span><i>→</i><span>Add components on the timeline</span><i>→</i><span>Cash timing per item</span><i>→</i><span>VAT + tax</span><i>→</i><span>Three linked statements</span><i>→</i><span>Actuals + reforecast</span></div>
+        <p class="meta">Finioo copies: components as activities; cash timing per item; the opening-balance check; loan formulas. · 44 formula requirements</p>
+        <p class="path">docs/v1-discovery/competitors/brixx.md</p>
+      </div>
+      <div class="card">
+        <h3>Carta + Pulley</h3>
+        <div class="kv"><b>What</b><span>Cap tables, round modelling, SAFEs, exit waterfalls. Pulley shuts down on 8 Dec 2026.</span><b>Why people like Pulley</b><span>One screen with four inputs, a full holder table at every step, and Excel export with live formulas.</span><b>Our golden model</b><span><b>Confirmed:</b> $500K at a $5M cap gives 1,111,111 shares at $0.45. After the Series A at $1.35, founders hold 67.50%.</span><b>Gap</b><span>Neither connects the round to the cash and hiring plan. That is Finioo's opening.</span></div>
+        <div class="flow"><span>Current cap table</span><i>→</i><span>Add SAFE / note</span><i>→</i><span>Price the round</span><i>→</i><span>Pool top-up</span><i>→</i><span>Pro-forma table</span><i>→</i><span>Exit waterfall</span></div>
+        <p class="meta">Finioo copies: YC's percentage-ownership method, with rounding down once at the end. · 33 formula requirements + 6 acceptance tests</p>
+        <p class="path">docs/v1-discovery/competitors/carta-pulley.md</p>
+      </div>
+      <div class="card">
+        <h3>AI plan generators</h3>
+        <div class="kv"><b>Products</b><span>PrometAI, Upmetrics, 15 Minute Plan, Venturekit, Bizplanr. ProjectionHub is now a services business.</span><b>Why people like them</b><span>A full plan in minutes, for $0–145.</span><b>Weak spots</b><span>Thin or wrong financials: fixed percentages, statements that don't balance, a wrong DSCR. No SAFE, no actuals, no sources. PrometAI's "hospital" has no beds.</span><b>Best idea</b><span>Venturekit's "I don't know" card: the AI's answer pre-ticked with a reason, plus "Not sure" and "Custom".</span></div>
+        <div class="flow"><span>Who will see it?</span><i>→</i><span>Describe it / upload</span><i>→</i><span>"Here's what I found"</span><i>→</i><span>Location first</span><i>→</i><span>One question per section</span><i>→</i><span>Live profit</span></div>
+        <p class="meta">Finioo copies: the interview order and "I don't know" handling, plus sources and ranges. · 40 formula requirements</p>
+        <p class="path">docs/v1-discovery/competitors/ai-plan-generators.md</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>What this means for Finioo's position</h3>
+      <ul class="tight">
+        <li><b>MCP is no longer unique.</b> LivePlan ($15–40) and cfo.ai both have it now. Finioo's edge has to come from five things:
+          <ul class="tight">
+            <li>accounting-correct maths;</li>
+            <li>the interview, research and recommendations;</li>
+            <li>hospital capacity and DSCR;</li>
+            <li>the cap table and SAFEs linked to cash;</li>
+            <li>Bangladesh localisation (lakh/crore, BD tax, fiscal year).</li>
+          </ul>
+        </li>
+        <li><b>No leader does all of it.</b> The engine pieces exist across products: Causal's rules, Brixx's components, LivePlan's journey, Carta's maths and cfo.ai's AI model. Nobody combines them for founders at a founder price.</li>
+        <li><b>Accuracy is the open wound across the market.</b> AI tools score below a junior analyst, and plan generators publish statements that don't balance.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · The formula foundation</h2>
+    <div class="grid3">
+      <div class="card stat"><b>414</b><span>formulas in 13 domains, each with an ID, the written formula, the competitors that use it and a proposed default</span></div>
+      <div class="card stat"><b>42 / 42</b><span>old-product defects mapped to a formula that fixes them</span></div>
+      <div class="card stat"><b>259 / 259</b><span>competitor formula requirements mapped (1 out of scope)</span></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Domain</th><th class="n">Entries</th><th class="n">Confirmed</th><th class="n">Corrected</th><th class="n">Conflict</th><th class="n">No authority*</th></tr></thead>
+      <tbody>
+        <tr><td>A, G, L, M: engine rules, statements, scenarios, formatting</td><td class="n">101</td><td class="n">37</td><td class="n">8</td><td class="n">2</td><td class="n">54</td></tr>
+        <tr><td>B, C, H: revenue, costs and people, SaaS metrics</td><td class="n">117</td><td class="n">59</td><td class="n">11</td><td class="n">6</td><td class="n">41</td></tr>
+        <tr><td>D, E, F, J: assets and loans, tax, working capital, project finance</td><td class="n">123</td><td class="n">72</td><td class="n">27</td><td class="n">3</td><td class="n">21</td></tr>
+        <tr><td>I, K: cap table, hospital operations</td><td class="n">73</td><td class="n">40</td><td class="n">11</td><td class="n">1</td><td class="n">21</td></tr>
+        <tr class="tot"><td>Total</td><td class="n">414</td><td class="n">208</td><td class="n">57</td><td class="n">12</td><td class="n">137</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">* Most "no authority" entries are Finioo's own engine design: how time, roll-ups, overrides and cash timing work. No outside standard defines these, so automated tests have to prove them instead. About 25 are real gaps, listed in section 5.</p>
+  </section>
+
+  <section>
+    <h2>3 · The corrections that matter most</h2>
+    <div class="grid2">
+      <div class="card"><h3>Bangladesh-specific</h3><ul class="tight">
+        <li><b>DSCR follows Bangladesh Bank:</b> EBITDA ÷ (interest + current maturities), from BRPD Circular 16/2018. Leverage is debt ÷ tangible net worth, and land and buildings count at most 50% of market value.</li>
+        <li><b>Minimum tax is now "turnover tax":</b> a ৳50 lakh threshold, calculated on revenue after VAT and SD, with dated rates (0.6% → 1%).</li>
+        <li><b>Tax deadlines:</b> company tax is due by 15 March for a June year end, and advance tax is paid in instalments. VAT returns were briefly quarterly from FY2026-27, but an ordinance gazetted on 14 Oct 2026 restored monthly returns (updated 22/10).</li>
+        <li><b>Import duty is on CIF value, not FOB,</b> and the import taxes cascade.</li>
+        <li><b>Private medical services are VAT-exempt,</b> according to NBR's own VAT expenditure report. Input VAT becomes a cost.</li>
+        <li><b>Festival bonus</b> is capped at one month's basic, for staff with one year of service. <b>Gratuity</b> is calculated on last-drawn wages. The <b>WPPF</b> threshold is based on company size, not profit.</li>
+        <li><b>The fiscal year may change:</b> the cabinet decided on 17 Aug 2026 to move to April–March from FY2028-29. It is not law yet.</li>
+      </ul></div>
+      <div class="card"><h3>Accounting and metrics</h3><ul class="tight">
+        <li><b>IFRS 18 structure</b> (from 2027): an operating profit subtotal, a "profit before financing and income taxes" subtotal, and a cash flow that starts from operating profit.</li>
+        <li><b>EBITDA</b> = operating profit + depreciation + amortisation + impairment.</li>
+        <li><b>Plan-vs-actual variance:</b> price + volume + mix double-counts. The correct split is price + mix + quantity.</li>
+        <li><b>Interest during construction</b> must deduct interest earned on loan money not yet spent.</li>
+        <li><b>Depreciation</b> stops at residual value. Reducing-balance applies the annual rate to the year's opening book value.</li>
+        <li><b>A SAFE is a liability</b> (IAS 32), and full IFRS measures it at fair value.</li>
+        <li><b>Paul Graham's "default alive"</b> holds expenses flat and extrapolates revenue growth. It is not "the plan with no new funding".</li>
+        <li><b>Rounding:</b> YC rounds the share price to 4 decimals first. JavaScript rounds differently from Excel, so Finioo needs its own tested rounding.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4 · Decisions for you (25)</h2>
+    <p class="muted">These are the places where the standards disagree, or nobody defines the rule, and the choice changes numbers an investor or banker sees. <b>Updated 22/10/2026:</b> after D2 revised and D11 (SaaS first; hospital after V1), FD-06, 07, 09, 10, 16, 19 and 24 wait for those templates. The engine decisions are now answered on the Module 1 page. Metric definitions (FD-11, 12, 13, 17, 20, 21) move to Module 5. FD-25 (SAFEs) moves to Module 9.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ID</th><th>Decision</th><th>Recommendation</th></tr></thead>
+      <tbody>
+        <tr><td class="id">FD-01</td><td>Rounding</td><td>Half away from zero, matching Excel ROUND, with our own tested routine (JavaScript rounds differently).</td></tr>
+        <tr><td class="id">FD-02</td><td>Loan interest day count</td><td>Annual rate ÷ 12 for loans. Confirm with two Bangladeshi banks. (Bangladesh Bank sets no rule.)</td></tr>
+        <tr><td class="id">FD-03</td><td>Overdraft interest</td><td>Staged: last month's balance first (no circular maths), then the month's average, solved exactly, once built. This matches the Module 1 spec.</td></tr>
+        <tr><td class="id">FD-04</td><td>Cash below zero with no facility</td><td>Show a "funding gap" line and a warning. Don't invent an overdraft.</td></tr>
+        <tr><td class="id">FD-05</td><td>Opening retained earnings</td><td>Derive it and label it "balancing figure". It is the only balancing figure allowed.</td></tr>
+        <tr><td class="id">FD-06</td><td>Interest during construction</td><td>Follow the reporting framework: capitalise for hospitals (full IFRS), expense under IFRS for SMEs, with a toggle.</td></tr>
+        <tr><td class="id">FD-07 <span class="chg">changed</span></td><td>DSCR</td><td><b>Bangladesh Bank form: EBITDA ÷ (interest + current maturities).</b> Show the minimum and median (the S&amp;P convention). The threshold is per bank; 1.20 is an example only.</td></tr>
+        <tr><td class="id">FD-08 <span class="chg">changed</span></td><td>SAFE on the balance sheet</td><td>A liability, as IAS 32 requires. V1 shows it at cost, labelled "simplified: IFRS 9 requires fair value", and flagged for CA review.</td></tr>
+        <tr><td class="id">FD-09</td><td>Hospital consultant fees, gross or net</td><td>Decide by who controls the service (IFRS 15.B35). In practice: gross for fees the hospital bills, net for chamber fees.</td></tr>
+        <tr><td class="id">FD-10 <span class="chg">upgraded</span></td><td>Hospital VAT</td><td>Exempt, with input VAT as a cost. Evidence is now an NBR report (secondary-verified), not "unverified".</td></tr>
+        <tr><td class="id">FD-11</td><td>Burn and runway</td><td>Net burn = −(operating + investing cash flow), with debt service shown separately. Headline runway is the months to the forward cash-zero date, with cash ÷ burn beside it.</td></tr>
+        <tr><td class="id">FD-12 <span class="chg">changed</span></td><td>LTV</td><td>David Skok's discounted form: ARPA × gross margin ÷ (churn + discount rate). This replaces the unsupported 60-month cap. <b>Also show simple LTV (ARPA × gross margin ÷ churn) beside it</b>, so investors comparing with other tools aren't confused. Decided in Module 5.</td></tr>
+        <tr><td class="id">FD-13 <span class="chg">refined</span></td><td>Rule of 40</td><td>EBITDA margin + year-on-year ARR growth.</td></tr>
+        <tr><td class="id">FD-14</td><td>Whole or fractional units</td><td>Fractional customers (shown rounded); whole people.</td></tr>
+        <tr><td class="id">FD-15</td><td>Showing another currency</td><td>A simple conversion at one rate, labelled. Full IAS 21 later.</td></tr>
+        <tr><td class="id">FD-16 <span class="chg">refined</span></td><td>Terminal value</td><td>Hospital: an exit multiple labelled "market-based", with the Gordon growth value and its implied multiple beside it. IRR is always shown with and without terminal value.</td></tr>
+        <tr><td class="id">FD-17</td><td>Planning buffers</td><td>SaaS: raise 6 months before cash-zero, keeping a 3-month buffer. Hospital: a 6-month working-capital reserve.</td></tr>
+        <tr><td class="id">FD-18 <span class="chg">corrected</span></td><td>Festival bonus</td><td>On for Bangladesh models: two bonuses, each up to one month's basic, for staff with one year's service. Accrued monthly.</td></tr>
+        <tr><td class="id">FD-19</td><td>Pre-operating costs</td><td>Expense them in the accounts, show them in the cost-of-project table, and amortise them for tax.</td></tr>
+        <tr><td class="id">FD-20 <span class="new">new</span></td><td>Magic number</td><td>Use recurring revenue, as its originator Leckie did, with his 0.75 threshold.</td></tr>
+        <tr><td class="id">FD-21 <span class="new">new</span></td><td>SaaS quick ratio</td><td>Include reactivations, labelled (Social Capital's method).</td></tr>
+        <tr><td class="id">FD-22 <span class="new">new</span></td><td>Fiscal year</td><td>A dated fiscal calendar that supports a short transition year. Bangladesh preset July–June today, ready for April–March.</td></tr>
+        <tr><td class="id">FD-23 <span class="new">new</span></td><td>Circular calculations</td><td>Exact closed-form maths where it exists (IDC, interest, SAFE). An iterative solver only as a flagged fallback.</td></tr>
+        <tr><td class="id">FD-24 <span class="new">new</span></td><td>Hospital operational beds</td><td>Exclude day-care beds from occupancy (WHO/OECD, Medicare) and model day-care separately.</td></tr>
+        <tr><td class="id">FD-25 <span class="new">new</span></td><td>SAFE in Bangladesh</td><td>Its legal status is unconfirmed. Show a "take legal advice" notice on SAFEs in Bangladesh-domiciled models.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>5 · Still unverified, and how to close it</h2>
+    <div class="warn">
+      <h3>The research hit a limit: 200 web searches for the session</h3>
+      <p>Some primary documents could not be read automatically. None of these block requirements work, but each must be closed before the matching numbers are called verified:</p>
+      <ul class="tight">
+        <li><b>Finance Act 2026 and Finance Ordinance 2025:</b> published only as Bangla PDFs that can't be machine-read. The rates come from KPMG, PwC and similar summaries. <b>A good first job for your BBA reviewers: read the gazette and tick each rate.</b></li>
+        <li><b>bdlaws.minlaw.gov.bd</b> refused connections, so these couldn't be read: the Companies Act 1994 (and whether a SAFE is valid in Bangladesh), the 2026 Labour Act amendments, and the General Clauses Act.</li>
+        <li><b>IFRS 18 paragraph numbers</b> came from staff papers and Big-4 guides, because ifrs.org needs a login. They should be re-checked against the standard.</li>
+        <li><b>Nurse and doctor per-bed norms for Bangladesh</b> come from news reports. We need the DGHS licensing documents.</li>
+        <li><b>Bangladesh inflation default</b> is out of date: 9.4% should be 8.34% (BBS, Sep 2026).</li>
+      </ul>
+      <p class="muted">These can be retried in a fresh session (the search limit resets), or raised with the <span class="path">CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION</span> setting.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 · Where everything is, and what comes next</h2>
+    <div class="grid2">
+      <div class="card"><h3>Files (committed)</h3>
+        <p class="path">docs/v1-discovery/competitors/: six teardowns and the brief</p>
+        <p class="path">docs/v1-discovery/formulas/FORMULA-CATALOGUE.md: 414 formulas</p>
+        <p class="path">docs/v1-discovery/formulas/sources-A-G-L-M.md</p>
+        <p class="path">docs/v1-discovery/formulas/sources-B-C-H.md</p>
+        <p class="path">docs/v1-discovery/formulas/sources-D-E-F-J.md</p>
+        <p class="path">docs/v1-discovery/formulas/sources-I-K.md</p>
+      </div>
+      <div class="card"><h3>Next steps</h3><ol class="tight">
+        <li>You read this page, and answer the 25 decisions and the 12 recommended items on the earlier review page.</li>
+        <li>I fold the 57 corrections and your decisions into the catalogue, which becomes the engine's formula reference (v1).</li>
+        <li>Requirements spec, module by module, now built on this verified foundation. Module 1 is the engine and accounting.</li>
+        <li>Golden-model specs for your BBA reviewers to rebuild in Excel.</li>
+        <li>Then back to the experience canvas, drawn from approved requirements.</li>
+      </ol></div>
+    </div>
+  </section>
+</div>

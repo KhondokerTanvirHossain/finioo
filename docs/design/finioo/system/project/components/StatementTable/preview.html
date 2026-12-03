@@ -1,0 +1,197 @@
+<!-- @dsCard group="Figures" height=600 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatementTable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv { max-width: 720px; }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Income statement · rows count up on mount · click FY28 revenue to open its explanation</p>
+      <button type="button" class="fn-button" id="st-replay"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-statementtable">
+      <div class="fn-statementtable-head"><h3 id="st-cap">Income statement</h3><span><span lang="bn">৳</span> lakh · fiscal year Jul–Jun</span></div>
+      <table aria-labelledby="st-cap" aria-describedby="st-conv">
+        <caption class="fn-sr" id="st-conv">৳ lakh, fiscal year July to June. Negative amounts are in brackets.</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span lang="bn">৳</span> lakh</th>
+            <th scope="col"><span class="fn-statementtable-yr">FY27</span><span class="fn-tag fn-tag--actual">Actual + forecast</span></th>
+            <th scope="col"><span class="fn-statementtable-yr">FY28</span><span class="fn-tag fn-tag--forecast">Forecast</span></th>
+            <th scope="col"><span class="fn-statementtable-yr">FY29</span><span class="fn-tag fn-tag--forecast">Forecast</span></th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr><th scope="row">Revenue</th><td><span class="fn-roll" data-roll-count="120">24.6</span><span class="fn-statementtable-pad" aria-hidden="true">)</span></td><td data-selected><button type="button" class="fn-statementtable-cell" id="st-pop-btn" aria-expanded="false" aria-controls="st-pop" aria-haspopup="dialog" aria-label="FY28 revenue, 58.0 lakh taka. Explain this number." data-explain><span class="fn-roll" data-roll-count="120">58.0</span><span class="fn-statementtable-pad" aria-hidden="true">)</span></button>
+          <div class="fn-explainpopover fn-glass" id="st-pop" role="dialog" aria-labelledby="st-pop-t" hidden>
+            <div class="fn-explainpopover-h"><div><div class="fn-explainpopover-eyebrow">Explain this number</div><div class="fn-explainpopover-title" id="st-pop-t">FY28 revenue · <span class="fn-explainpopover-v"><span lang="bn">৳</span>58.0 L</span></div></div><button type="button" class="fn-explainpopover-close" aria-label="Close" data-close><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+            <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Formula</div><code>Σ monthly MRR × 12 months</code></div>
+            <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Drivers</div><ul class="fn-explainpopover-drivers">
+              <li><span>Clinics</span><b>52 → 140</b></li>
+              <li><span>ARPA</span><b><span lang="bn">৳</span>3,000 → <span lang="bn">৳</span>3,450</b></li>
+              <li><span>Churn</span><b>2.5% <span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></b></li>
+            </ul></div>
+            <div class="fn-explainpopover-sec"><div class="fn-explainpopover-lbl">Sources</div><div class="fn-explainpopover-tags"><span class="fn-tag fn-tag--actual">Actual · Jul–Oct 2026</span><span class="fn-tag fn-tag--forecast">Forecast</span><span class="fn-tag fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed: churn</span></div></div>
+            <div class="fn-explainpopover-f"><button type="button" class="fn-explainpopover-link" data-build>Show in Build <svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span data-foot>Esc to close</span></div>
+          </div></td><td><span class="fn-roll" data-roll-count="120">131.0</span><span class="fn-statementtable-pad" aria-hidden="true">)</span></td></tr>
+        <tr><th scope="row">Cost of revenue</th><td><span class="fn-roll" data-roll-count="148" data-roll-label="minus 5.4">(5.4)</span></td><td><span class="fn-roll" data-roll-count="148" data-roll-label="minus 12.2">(12.2)</span></td><td><span class="fn-roll" data-roll-count="148" data-roll-label="minus 26.2">(26.2)</span></td></tr>
+        <tr data-row="total"><th scope="row">Gross profit</th><td><span class="fn-roll" data-roll-count="176">19.2</span><span class="fn-statementtable-pad" aria-hidden="true">)</span></td><td><span class="fn-roll" data-roll-count="176">45.8</span><span class="fn-statementtable-pad" aria-hidden="true">)</span></td><td><span class="fn-roll" data-roll-count="176">104.8</span><span class="fn-statementtable-pad" aria-hidden="true">)</span></td></tr>
+        <tr data-row="margin rule"><th scope="row">Gross margin</th><td>78.0%<span class="fn-statementtable-pad" aria-hidden="true">)</span></td><td>79.0%<span class="fn-statementtable-pad" aria-hidden="true">)</span></td><td>80.0%<span class="fn-statementtable-pad" aria-hidden="true">)</span></td></tr>
+        <tr><th scope="row">Sales &amp; marketing</th><td><span class="fn-roll" data-roll-count="232" data-roll-label="minus 22.0">(22.0)</span></td><td><span class="fn-roll" data-roll-count="232" data-roll-label="minus 32.0">(32.0)</span></td><td><span class="fn-roll" data-roll-count="232" data-roll-label="minus 42.0">(42.0)</span></td></tr>
+        <tr><th scope="row">Research &amp; development</th><td><span class="fn-roll" data-roll-count="260" data-roll-label="minus 31.5">(31.5)</span></td><td><span class="fn-roll" data-roll-count="260" data-roll-label="minus 40.0">(40.0)</span></td><td><span class="fn-roll" data-roll-count="260" data-roll-label="minus 50.0">(50.0)</span></td></tr>
+        <tr data-row="rule"><th scope="row">General &amp; admin</th><td><span class="fn-roll" data-roll-count="288" data-roll-label="minus 9.8">(9.8)</span></td><td><span class="fn-roll" data-roll-count="288" data-roll-label="minus 14.0">(14.0)</span></td><td><span class="fn-roll" data-roll-count="288" data-roll-label="minus 20.0">(20.0)</span></td></tr>
+        <tr data-row="total rule"><th scope="row">EBITDA</th><td><span class="fn-roll" data-roll-count="316" data-roll-label="minus 44.1">(44.1)</span></td><td><span class="fn-roll" data-roll-count="316" data-roll-label="minus 40.2">(40.2)</span></td><td><span class="fn-roll" data-roll-count="316" data-roll-label="minus 7.2">(7.2)</span></td></tr>
+        <tr data-row="rule"><th scope="row">Depreciation &amp; amortisation</th><td><span class="fn-roll" data-roll-count="344" data-roll-label="minus 1.2">(1.2)</span></td><td><span class="fn-roll" data-roll-count="344" data-roll-label="minus 1.8">(1.8)</span></td><td><span class="fn-roll" data-roll-count="344" data-roll-label="minus 2.4">(2.4)</span></td></tr>
+        <tr data-row="total rule"><th scope="row">Profit before tax</th><td><span class="fn-roll" data-roll-count="372" data-roll-label="minus 45.3">(45.3)</span></td><td><span class="fn-roll" data-roll-count="372" data-roll-label="minus 42.0">(42.0)</span></td><td><span class="fn-roll" data-roll-count="372" data-roll-label="minus 9.6">(9.6)</span></td></tr>
+        <tr data-row="rule tax"><th scope="row">Tax (minimum tax) <span class="fn-tag fn-tag--estimate">Estimate</span></th><td><span class="fn-roll" data-roll-count="400" data-roll-label="minus 0.2">(0.2)</span></td><td><span class="fn-roll" data-roll-count="400" data-roll-label="minus 0.4">(0.4)</span></td><td><span class="fn-roll" data-roll-count="400" data-roll-label="minus 0.8">(0.8)</span></td></tr>
+        <tr data-row="total net"><th scope="row">Net profit</th><td><span class="fn-roll" data-roll-count="428" data-roll-label="minus 45.5">(45.5)</span></td><td><span class="fn-roll" data-roll-count="428" data-roll-label="minus 42.4">(42.4)</span></td><td><span class="fn-roll" data-roll-count="428" data-roll-label="minus 10.4">(10.4)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script data-fn-roll>
+/* fnRoll · Finioo rolling digits and word cross-fade. Canonical source: system/src/js/roll.js.
+   Previews cannot import, so each preview that rolls inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts. Styles: .fn-roll and .fn-word in 00-base.css.
+
+   Markup: the figure is plain text, so it reads correctly before (or without) the script.
+     <span class="fn-roll" data-roll-count="140" data-roll-label="minus 5.4">(5.4)</span>
+     <span class="fn-word">Jun</span>
+   data-roll-count  count up from zeros on mount, after this many ms (right-most digit first, 70ms stagger).
+   data-roll-label  what screen readers hear instead of the shown text (signs, brackets).
+
+   API (no framework, no dependencies):
+     fnRoll.mount(root?)          render every .fn-roll and .fn-word under root; count up the [data-roll-count]
+                                  ones. Call it again to replay the count-up.
+     fnRoll.roll(el, "7.2")       change a figure: digits roll up for an increase, down for a decrease
+                                  (spring, duration-spring). An interrupted roll continues from where it is.
+     fnRoll.countUp(el, delayMs)  count one figure up from zeros (duration-count, ease-count).
+     fnRoll.word(el, "Apr", dir)  cross-fade a word; dir 1 moves up (default), -1 moves down.
+     fnRoll.reduced()             true under prefers-reduced-motion.
+   Latin (0-9) and Bangla (০-৯) digits both roll; each digit keeps its own script.
+   Under prefers-reduced-motion every value and word is shown at once: nothing counts, rolls or slides. */
+const fnRoll = (() => {
+  "use strict";
+  const LATIN = "0123456789", BANGLA = "০১২৩৪৫৬৭৮৯", STAGGER = 70;
+  const digit = (c) => { let i = LATIN.indexOf(c); if (i > -1) return [i, LATIN]; i = BANGLA.indexOf(c); return i > -1 ? [i, BANGLA] : null; };
+  const digitsOf = (s) => [...s].map(digit).filter(Boolean).map((d) => d[0]);
+  const valueOf = (s) => { const n = parseFloat([...s].map((c) => { const d = digit(c); return d ? d[0] : c === "." ? "." : ""; }).join("")) || 0; return /[(−-]/.test(s) ? -n : n; };
+  const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const span = (cls, text) => { const s = document.createElement("span"); if (cls) s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+  const msOf = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : v.endsWith("ms") ? n : n * 1000; };
+  const place = (slot, i, animate) => {
+    const strip = slot.lastChild, y = `translateY(calc(${-i} * var(--fn-roll-h, 1.25em)))`;
+    if (animate) { strip.style.transform = y; return; }
+    strip.style.transition = "none"; strip.style.transform = y; void strip.offsetHeight; strip.style.transition = "";
+  };
+
+  function roll(el, text, opt = {}) {
+    text = String(text);
+    const prev = el._fnRoll; el._fnRoll = text;
+    const chars = [...text], goal = digitsOf(text);
+    const shape = chars.map((c) => (digit(c) ? "d" : c)).join("");
+    if (el._fnShape !== shape) {
+      el._fnShape = shape; el.textContent = "";
+      const shown = span(); shown.setAttribute("aria-hidden", "true");
+      chars.forEach((c) => {
+        const d = digit(c);
+        if (!d) { shown.append(span("", c)); return; }
+        const slot = span("fn-roll-slot"), strip = span("fn-roll-strip");
+        [...(d[1] + d[1])].forEach((x) => strip.append(span("", x)));
+        slot.append(span("fn-roll-ph", c), strip); shown.append(slot);
+      });
+      el.append(span("fn-sr"), shown);
+      const from = prev === undefined ? [] : digitsOf(prev);
+      el.querySelectorAll(".fn-roll-slot").forEach((slot, i) => { const f = from[from.length - goal.length + i]; slot._fnAt = f === undefined ? goal[i] : f; place(slot, slot._fnAt, false); });
+    }
+    el.firstChild.textContent = opt.label || el.dataset.rollLabel || text;
+    const slots = [...el.querySelectorAll(".fn-roll-slot")];
+    if (opt.instant || prev === undefined || reduced()) { slots.forEach((slot, i) => { slot._fnAt = goal[i]; place(slot, goal[i], false); }); return; }
+    const up = opt.up ?? valueOf(text) >= valueOf(prev);
+    slots.forEach((slot, i) => {
+      let at = slot._fnAt, to; const t = goal[i];
+      if (up) { if (at > 9) { at -= 10; place(slot, at, false); } to = t >= at ? t : t + 10; }
+      else { if (at < 10) { at += 10; place(slot, at, false); } to = t + 10 <= at ? t + 10 : t; }
+      slot._fnAt = to; requestAnimationFrame(() => place(slot, to, true));
+    });
+  }
+
+  function countUp(el, delay = 0) {
+    const goal = el._fnRoll ?? el.textContent.trim();
+    if (reduced()) { roll(el, goal, { instant: true }); return; }
+    roll(el, [...goal].map((c) => { const d = digit(c); return d ? d[1][0] : c; }).join(""), { instant: true, label: el.dataset.rollLabel || goal });
+    el.setAttribute("data-counting", "");
+    const strips = [...el.querySelectorAll(".fn-roll-strip")], n = strips.length;
+    strips.forEach((s, i) => { s.style.transitionDelay = delay + (n - 1 - i) * STAGGER + "ms"; });
+    requestAnimationFrame(() => roll(el, goal, { up: true }));
+    clearTimeout(el._fnTimer);
+    el._fnTimer = setTimeout(() => { el.removeAttribute("data-counting"); strips.forEach((s) => { s.style.transitionDelay = ""; }); }, delay + n * STAGGER + msOf("--duration-count", 1000) + 150);
+  }
+
+  function word(el, text, dir = 1) {
+    text = String(text);
+    if (el._fnWord === text) return;
+    const first = el._fnWord === undefined; el._fnWord = text;
+    const old = el.querySelector("[data-current]"), next = span("", text);
+    if (first || !old) { el.textContent = ""; next.setAttribute("data-current", ""); el.append(next); return; }
+    el.append(next);
+    if (reduced()) { old.remove(); next.setAttribute("data-current", ""); return; }
+    next.style.transition = "none"; next.style.transform = `translateY(${dir * 90}%)`; next.style.opacity = "0"; void next.offsetHeight;
+    next.style.transition = ""; next.setAttribute("data-current", ""); next.style.transform = ""; next.style.opacity = "";
+    old.removeAttribute("data-current"); old.setAttribute("aria-hidden", "true");
+    old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), msOf("--duration-spring", 600) + 100);
+  }
+
+  function mount(root = document) {
+    root.querySelectorAll(".fn-word").forEach((el) => { if (el._fnWord === undefined) word(el, el.textContent.trim()); });
+    root.querySelectorAll(".fn-roll").forEach((el) => {
+      if (el._fnRoll === undefined) roll(el, el.textContent.trim());
+      if (el.hasAttribute("data-roll-count")) countUp(el, Number(el.dataset.rollCount) || 0);
+    });
+  }
+
+  return { mount, roll, countUp, word, reduced };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnRoll;
+</script>
+<script>
+/* Explain popover: the trigger toggles it; Esc, the close button or a click outside closes it and focus returns to the trigger. */
+document.querySelectorAll("[data-explain]").forEach((trig) => {
+  const pop = document.getElementById(trig.getAttribute("aria-controls"));
+  const set = (open) => { pop.hidden = !open; trig.setAttribute("aria-expanded", String(open)); };
+  const close = (refocus) => { if (pop.hidden) return; set(false); if (refocus) trig.focus(); };
+  trig.addEventListener("click", (e) => { e.stopPropagation(); set(pop.hidden); });
+  trig.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && trig.tagName !== "BUTTON") { e.preventDefault(); set(pop.hidden); } });
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  pop.querySelector("[data-close]").addEventListener("click", () => close(true));
+  const foot = pop.querySelector("[data-foot]"), build = pop.querySelector("[data-build]");
+  if (build) build.addEventListener("click", () => { foot.textContent = "Preview: opens the drivers in Build"; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) { const inside = pop.contains(document.activeElement) || trig === document.activeElement; close(inside); } });
+  document.addEventListener("click", () => close(false));
+});
+(() => {
+  fnRoll.mount();
+  document.getElementById("st-replay").addEventListener("click", (e) => { e.stopPropagation(); fnRoll.mount(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!-- @dsCard group="Figures" height=1020 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeroNumber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-row { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 250px)); align-items: start; }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Runway · the hero with the safe-line gauge beside it</p>
+      <button type="button" class="fn-button" id="hn-undo"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13.5L4.5 9 9 4.5"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11h-3"/></svg><span id="hn-undo-l">Undo</span></button>
+      <button type="button" class="fn-button" id="hn-replay"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-heronumber" data-variant="runway" tabindex="0" role="group" aria-label="Runway" aria-describedby="hn-h1">
+      <div>
+        <div class="fn-heronumber-label">Runway <span class="fn-heronumber-q" aria-hidden="true">?</span></div>
+        <div class="fn-heronumber-fig"><span class="fn-roll" id="hn-run" data-roll-count="0">8.4</span><span class="fn-heronumber-unit">months</span></div>
+        <div class="fn-heronumber-sub" id="hn-d1"><span class="fn-delta fn-delta--pos"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▲</span><span class="fn-sr">up </span>1.2</span><span class="fn-delta-word">vs before the change</span></span></div>
+        <div class="fn-heronumber-sub"><span class="fn-delta fn-delta--caution"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▼</span><span class="fn-sr">down </span><span class="fn-roll" id="hn-d2">0.6</span></span><span class="fn-delta-word">vs last visit (9.0)</span></span></div>
+      </div>
+      <div class="fn-gauge" id="hn-g" style="--fn-gauge-p: 0.7">
+        <div class="fn-gauge-top">
+          <span><b>Against your 9-month safe line</b> · cash-zero <b><span class="fn-word" id="hn-zero">Jun</span> 2027</b></span>
+          <span class="fn-gauge-amount"><span class="fn-roll" id="hn-short" data-roll-count="300">0.6</span> mo <span id="hn-sw">short</span></span>
+        </div>
+        <div class="fn-gauge-track" role="meter" aria-label="Runway against the 9-month safe line" aria-valuemin="0" aria-valuemax="12" aria-valuenow="8.4" aria-valuetext="8.4 months, 0.6 months short of the 9-month safe line" id="hn-meter">
+          <div class="fn-gauge-fill"></div><div class="fn-gauge-safe"></div><div class="fn-gauge-knob"></div>
+        </div>
+        <div class="fn-gauge-scale" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">3</span><span style="left:50%">6</span><span class="fn-gauge-safel" style="left:75%">9 · safe</span><span style="left:100%">12 mo</span></div>
+      </div>
+      <div class="fn-heronumber-hint fn-glass" role="tooltip" id="hn-h1"><b>Months until cash runs out</b><span class="fn-heronumber-hint-f">cash today ÷ monthly net burn</span><span class="fn-heronumber-hint-s">Safe line is 9 months.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="pv-label">Risk · the failing figure beside its chart</p>
+    <div class="fn-heronumber" data-variant="risk" data-with-chart role="group" aria-label="DSCR, operating year 1">
+      <div class="fn-heronumber-riskcol">
+        <div class="fn-heronumber-label">DSCR · operating year 1</div>
+        <div class="fn-heronumber-fig" data-size="84"><span class="fn-roll" data-roll-count="0">0.62</span><span class="fn-sr">, below the bank minimum</span></div>
+        <div class="fn-heronumber-min"><i aria-hidden="true"></i>min <b>1.25</b></div>
+        <span class="fn-heronumber-fail"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4M12 16.8v.2"/></svg>Fails Y1–Y4</span>
+      </div>
+      <div>
+        <svg class="fn-barchart-svg" viewBox="0 0 576 214" role="img" aria-labelledby="hn-dscr-sum"><rect class="fn-barchart-band" x="34" y="2" width="176.8" height="186" rx="8"></rect><text class="fn-barchart-bandl" x="44" y="18">Below the minimum · Y1–Y4</text><line class="fn-barchart-grid" x1="34" x2="476" y1="188" y2="188"></line><text class="fn-barchart-ax" x="26" y="192" text-anchor="end">0.0</text><line class="fn-barchart-grid" x1="34" x2="476" y1="148.5" y2="148.5"></line><text class="fn-barchart-ax" x="26" y="152.5" text-anchor="end">0.5</text><line class="fn-barchart-grid" x1="34" x2="476" y1="109" y2="109"></line><text class="fn-barchart-ax" x="26" y="113" text-anchor="end">1.0</text><line class="fn-barchart-grid" x1="34" x2="476" y1="69.5" y2="69.5"></line><text class="fn-barchart-ax" x="26" y="73.5" text-anchor="end">1.5</text><line class="fn-barchart-grid" x1="34" x2="476" y1="30" y2="30"></line><text class="fn-barchart-ax" x="26" y="34" text-anchor="end">2.0</text><path class="fn-barchart-bar" data-fail style="--i:0" d="M42.4,188V141Q42.4,139 44.4,139H67.8Q69.8,139 69.8,141V188Z"/><text class="fn-barchart-ax" x="56.1" y="207" text-anchor="middle">Y1</text><path class="fn-barchart-bar" data-fail style="--i:1" d="M86.6,188V120.5Q86.6,118.5 88.6,118.5H112Q114,118.5 114,120.5V188Z"/><text class="fn-barchart-ax" x="100.3" y="207" text-anchor="middle">Y2</text><path class="fn-barchart-bar" data-fail style="--i:2" d="M130.8,188V107.8Q130.8,105.8 132.8,105.8H156.2Q158.2,105.8 158.2,107.8V188Z"/><text class="fn-barchart-ax" x="144.5" y="207" text-anchor="middle">Y3</text><path class="fn-barchart-bar" data-fail style="--i:3" d="M175,188V96.8Q175,94.8 177,94.8H200.4Q202.4,94.8 202.4,96.8V188Z"/><text class="fn-barchart-ax" x="188.7" y="207" text-anchor="middle">Y4</text><path class="fn-barchart-bar" style="--i:4" d="M219.2,188V86.5Q219.2,84.5 221.2,84.5H244.6Q246.6,84.5 246.6,86.5V188Z"/><text class="fn-barchart-ax" x="232.9" y="207" text-anchor="middle">Y5</text><path class="fn-barchart-bar" style="--i:5" d="M263.4,188V77.8Q263.4,75.8 265.4,75.8H288.8Q290.8,75.8 290.8,77.8V188Z"/><text class="fn-barchart-ax" x="277.1" y="207" text-anchor="middle">Y6</text><path class="fn-barchart-bar" style="--i:6" d="M307.6,188V70.7Q307.6,68.7 309.6,68.7H333Q335,68.7 335,70.7V188Z"/><text class="fn-barchart-ax" x="321.3" y="207" text-anchor="middle">Y7</text><path class="fn-barchart-bar" style="--i:7" d="M351.8,188V65.2Q351.8,63.2 353.8,63.2H377.2Q379.2,63.2 379.2,65.2V188Z"/><text class="fn-barchart-ax" x="365.5" y="207" text-anchor="middle">Y8</text><path class="fn-barchart-bar" style="--i:8" d="M396,188V61.2Q396,59.2 398,59.2H421.4Q423.4,59.2 423.4,61.2V188Z"/><text class="fn-barchart-ax" x="409.7" y="207" text-anchor="middle">Y9</text><path class="fn-barchart-bar" style="--i:9" d="M440.2,188V56.5Q440.2,54.5 442.2,54.5H465.6Q467.6,54.5 467.6,56.5V188Z"/><text class="fn-barchart-ax" x="453.9" y="207" text-anchor="middle">Y10</text><line class="fn-barchart-min" x1="34" x2="480" y1="89.3" y2="89.3"></line><g class="fn-barchart-vals"><text class="fn-barchart-lbl" data-num="" x="56.1" y="156" text-anchor="middle" data-in="">0.62</text><text class="fn-barchart-lbl" data-num="" x="100.3" y="135.5" text-anchor="middle" data-in="">0.88</text><text class="fn-barchart-lbl" data-num="" x="144.5" y="122.8" text-anchor="middle" data-in="">1.04</text><text class="fn-barchart-lbl" data-num="" x="188.7" y="111.8" text-anchor="middle" data-in="">1.18</text><text class="fn-barchart-lbl" data-num="" x="232.9" y="76.5" text-anchor="middle">1.31</text><text class="fn-barchart-lbl" data-num="" x="277.1" y="67.8" text-anchor="middle">1.42</text><text class="fn-barchart-lbl" data-num="" x="321.3" y="60.7" text-anchor="middle">1.51</text><text class="fn-barchart-lbl" data-num="" x="365.5" y="55.2" text-anchor="middle">1.58</text><text class="fn-barchart-lbl" data-num="" x="409.7" y="51.2" text-anchor="middle">1.63</text><text class="fn-barchart-lbl" data-num="" x="453.9" y="46.5" text-anchor="middle">1.69</text><text class="fn-barchart-lbl" x="488" y="86.3">Bank minimum</text><text class="fn-barchart-lbl" data-tone="muted" data-num="" x="488" y="102.3">1.25</text></g></svg>
+        <p class="fn-barchart-summary" id="hn-dscr-sum">DSCR is below the 1.25 minimum in Y1–Y4 (0.62, 0.88, 1.04, 1.18) and passes from Y5 (1.31), reaching 1.69 in Y10.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-row">
+    <div>
+      <p class="pv-label">Trend · figure with net-profit trend</p>
+      <div class="fn-heronumber" data-variant="trend" tabindex="0" role="group" aria-label="FY29 revenue" aria-describedby="hn-h3">
+        <div class="fn-heronumber-label"><span>FY29 revenue</span><span class="fn-tag fn-tag--forecast">Forecast</span></div>
+        <div class="fn-heronumber-fig" data-size="70"><span class="fn-roll" data-roll-count="0">131.0</span></div>
+        <div class="fn-heronumber-sub"><span lang="bn">৳</span> lakh · 5.3× FY27</div>
+        <div class="fn-heronumber-label fn-heronumber-trendlabel">Net profit · FY27–FY29</div>
+        <svg class="fn-sparkline" viewBox="0 0 208 96" role="img" aria-label="Net profit, ৳ lakh: a loss of 45.5 in FY27, 42.4 in FY28 and 10.4 in FY29. The loss narrows each year."><line class="fn-sparkline-zl" x1="0" x2="208" y1="6" y2="6"></line><path class="fn-sparkline-bar" style="--i:0" d="M0,6H40V62Q40,64 38,64H2Q0,64 0,62Z"/><text class="fn-sparkline-v" x="20" y="78" text-anchor="middle">(45.5)</text><text class="fn-sparkline-x" x="20" y="94" text-anchor="middle">FY27</text><path class="fn-sparkline-bar" style="--i:1" d="M84,6H124V58Q124,60 122,60H86Q84,60 84,58Z"/><text class="fn-sparkline-v" x="104" y="74" text-anchor="middle">(42.4)</text><text class="fn-sparkline-x" x="104" y="94" text-anchor="middle">FY28</text><path class="fn-sparkline-bar" data-last style="--i:2" d="M168,6H208V17.3Q208,19.3 206,19.3H170Q168,19.3 168,17.3Z"/><text class="fn-sparkline-v" x="188" y="33.3" text-anchor="middle">(10.4)</text><text class="fn-sparkline-x" x="188" y="94" text-anchor="middle">FY29</text></svg>
+        <p class="fn-heronumber-trend">Net loss narrows from <b>(45.5)</b> to <b>(10.4)</b> by FY29.</p>
+        <div class="fn-heronumber-hint fn-glass" role="tooltip" id="hn-h3"><b>FY29 revenue, forecast</b><span class="fn-heronumber-hint-f">Σ monthly MRR × 12 months</span><span class="fn-heronumber-hint-s">Built from clinics, ARPA and churn.</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="pv-label">Risk · on its own</p>
+      <div class="fn-heronumber" data-variant="risk" role="group" aria-label="DSCR, operating year 1">
+        <div class="fn-heronumber-label">DSCR · operating year 1</div>
+        <div class="fn-heronumber-fig" data-size="84"><span class="fn-roll" data-roll-count="0">0.62</span><span class="fn-sr">, below the bank minimum</span></div>
+        <div class="fn-heronumber-min"><i aria-hidden="true"></i>min <b>1.25</b></div>
+        <span class="fn-heronumber-fail"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4M12 16.8v.2"/></svg>Fails Y1–Y4</span>
+      </div>
+    </div>
+  </section>
+</div>
+<script data-fn-roll>
+/* fnRoll · Finioo rolling digits and word cross-fade. Canonical source: system/src/js/roll.js.
+   Previews cannot import, so each preview that rolls inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts. Styles: .fn-roll and .fn-word in 00-base.css.
+
+   Markup: the figure is plain text, so it reads correctly before (or without) the script.
+     <span class="fn-roll" data-roll-count="140" data-roll-label="minus 5.4">(5.4)</span>
+     <span class="fn-word">Jun</span>
+   data-roll-count  count up from zeros on mount, after this many ms (right-most digit first, 70ms stagger).
+   data-roll-label  what screen readers hear instead of the shown text (signs, brackets).
+
+   API (no framework, no dependencies):
+     fnRoll.mount(root?)          render every .fn-roll and .fn-word under root; count up the [data-roll-count]
+                                  ones. Call it again to replay the count-up.
+     fnRoll.roll(el, "7.2")       change a figure: digits roll up for an increase, down for a decrease
+                                  (spring, duration-spring). An interrupted roll continues from where it is.
+     fnRoll.countUp(el, delayMs)  count one figure up from zeros (duration-count, ease-count).
+     fnRoll.word(el, "Apr", dir)  cross-fade a word; dir 1 moves up (default), -1 moves down.
+     fnRoll.reduced()             true under prefers-reduced-motion.
+   Latin (0-9) and Bangla (০-৯) digits both roll; each digit keeps its own script.
+   Under prefers-reduced-motion every value and word is shown at once: nothing counts, rolls or slides. */
+const fnRoll = (() => {
+  "use strict";
+  const LATIN = "0123456789", BANGLA = "০১২৩৪৫৬৭৮৯", STAGGER = 70;
+  const digit = (c) => { let i = LATIN.indexOf(c); if (i > -1) return [i, LATIN]; i = BANGLA.indexOf(c); return i > -1 ? [i, BANGLA] : null; };
+  const digitsOf = (s) => [...s].map(digit).filter(Boolean).map((d) => d[0]);
+  const valueOf = (s) => { const n = parseFloat([...s].map((c) => { const d = digit(c); return d ? d[0] : c === "." ? "." : ""; }).join("")) || 0; return /[(−-]/.test(s) ? -n : n; };
+  const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const span = (cls, text) => { const s = document.createElement("span"); if (cls) s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+  const msOf = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : v.endsWith("ms") ? n : n * 1000; };
+  const place = (slot, i, animate) => {
+    const strip = slot.lastChild, y = `translateY(calc(${-i} * var(--fn-roll-h, 1.25em)))`;
+    if (animate) { strip.style.transform = y; return; }
+    strip.style.transition = "none"; strip.style.transform = y; void strip.offsetHeight; strip.style.transition = "";
+  };
+
+  function roll(el, text, opt = {}) {
+    text = String(text);
+    const prev = el._fnRoll; el._fnRoll = text;
+    const chars = [...text], goal = digitsOf(text);
+    const shape = chars.map((c) => (digit(c) ? "d" : c)).join("");
+    if (el._fnShape !== shape) {
+      el._fnShape = shape; el.textContent = "";
+      const shown = span(); shown.setAttribute("aria-hidden", "true");
+      chars.forEach((c) => {
+        const d = digit(c);
+        if (!d) { shown.append(span("", c)); return; }
+        const slot = span("fn-roll-slot"), strip = span("fn-roll-strip");
+        [...(d[1] + d[1])].forEach((x) => strip.append(span("", x)));
+        slot.append(span("fn-roll-ph", c), strip); shown.append(slot);
+      });
+      el.append(span("fn-sr"), shown);
+      const from = prev === undefined ? [] : digitsOf(prev);
+      el.querySelectorAll(".fn-roll-slot").forEach((slot, i) => { const f = from[from.length - goal.length + i]; slot._fnAt = f === undefined ? goal[i] : f; place(slot, slot._fnAt, false); });
+    }
+    el.firstChild.textContent = opt.label || el.dataset.rollLabel || text;
+    const slots = [...el.querySelectorAll(".fn-roll-slot")];
+    if (opt.instant || prev === undefined || reduced()) { slots.forEach((slot, i) => { slot._fnAt = goal[i]; place(slot, goal[i], false); }); return; }
+    const up = opt.up ?? valueOf(text) >= valueOf(prev);
+    slots.forEach((slot, i) => {
+      let at = slot._fnAt, to; const t = goal[i];
+      if (up) { if (at > 9) { at -= 10; place(slot, at, false); } to = t >= at ? t : t + 10; }
+      else { if (at < 10) { at += 10; place(slot, at, false); } to = t + 10 <= at ? t + 10 : t; }
+      slot._fnAt = to; requestAnimationFrame(() => place(slot, to, true));
+    });
+  }
+
+  function countUp(el, delay = 0) {
+    const goal = el._fnRoll ?? el.textContent.trim();
+    if (reduced()) { roll(el, goal, { instant: true }); return; }
+    roll(el, [...goal].map((c) => { const d = digit(c); return d ? d[1][0] : c; }).join(""), { instant: true, label: el.dataset.rollLabel || goal });
+    el.setAttribute("data-counting", "");
+    const strips = [...el.querySelectorAll(".fn-roll-strip")], n = strips.length;
+    strips.forEach((s, i) => { s.style.transitionDelay = delay + (n - 1 - i) * STAGGER + "ms"; });
+    requestAnimationFrame(() => roll(el, goal, { up: true }));
+    clearTimeout(el._fnTimer);
+    el._fnTimer = setTimeout(() => { el.removeAttribute("data-counting"); strips.forEach((s) => { s.style.transitionDelay = ""; }); }, delay + n * STAGGER + msOf("--duration-count", 1000) + 150);
+  }
+
+  function word(el, text, dir = 1) {
+    text = String(text);
+    if (el._fnWord === text) return;
+    const first = el._fnWord === undefined; el._fnWord = text;
+    const old = el.querySelector("[data-current]"), next = span("", text);
+    if (first || !old) { el.textContent = ""; next.setAttribute("data-current", ""); el.append(next); return; }
+    el.append(next);
+    if (reduced()) { old.remove(); next.setAttribute("data-current", ""); return; }
+    next.style.transition = "none"; next.style.transform = `translateY(${dir * 90}%)`; next.style.opacity = "0"; void next.offsetHeight;
+    next.style.transition = ""; next.setAttribute("data-current", ""); next.style.transform = ""; next.style.opacity = "";
+    old.removeAttribute("data-current"); old.setAttribute("aria-hidden", "true");
+    old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), msOf("--duration-spring", 600) + 100);
+  }
+
+  function mount(root = document) {
+    root.querySelectorAll(".fn-word").forEach((el) => { if (el._fnWord === undefined) word(el, el.textContent.trim()); });
+    root.querySelectorAll(".fn-roll").forEach((el) => {
+      if (el._fnRoll === undefined) roll(el, el.textContent.trim());
+      if (el.hasAttribute("data-roll-count")) countUp(el, Number(el.dataset.rollCount) || 0);
+    });
+  }
+
+  return { mount, roll, countUp, word, reduced };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnRoll;
+</script>
+<script>
+/* Replays CSS mount animations (draw-in, grow) inside a root */
+const fnReplay = (root) => { if (!root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+(() => {
+  const $ = (id) => document.getElementById(id);
+  fnRoll.mount();
+  let applied = true;
+  const DELTA_ON = $("hn-d1").innerHTML;
+  const DELTA_OFF = '<span class="fn-delta fn-delta--flat"><span class="fn-delta-value"><span aria-hidden="true">—</span></span><span class="fn-delta-word">change undone</span></span>';
+  $("hn-undo").addEventListener("click", () => {
+    applied = !applied;
+    const m = applied ? 8.4 : 7.2, short = applied ? "0.6" : "1.8";
+    fnRoll.roll($("hn-run"), m.toFixed(1));
+    fnRoll.roll($("hn-d2"), applied ? "0.6" : "1.8");
+    fnRoll.roll($("hn-short"), short);
+    fnRoll.word($("hn-zero"), applied ? "Jun" : "Apr", applied ? 1 : -1);
+    $("hn-d1").innerHTML = applied ? DELTA_ON : DELTA_OFF;
+    $("hn-g").style.setProperty("--fn-gauge-p", (m / 12).toFixed(4));
+    $("hn-meter").setAttribute("aria-valuenow", m);
+    $("hn-meter").setAttribute("aria-valuetext", `${m} months, ${short} months short of the 9-month safe line`);
+    $("hn-undo-l").textContent = applied ? "Undo" : "Redo";
+  });
+  $("hn-replay").addEventListener("click", () => { fnRoll.mount(); fnReplay(document.querySelector(".pv")); });
+})();
+</script>
+</body>
+</html>

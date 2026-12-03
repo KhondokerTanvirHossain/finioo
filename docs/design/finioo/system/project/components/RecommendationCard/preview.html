@@ -1,0 +1,105 @@
+<!-- @dsCard group="AI" height=520 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 24px; display: grid; gap: 12px; }
+  .pv-label { margin: 0; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-label b { color: var(--fg); font-weight: 600; }
+  .pv-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+  .pv-row > .fn-recommendationcard { grid-template-rows: auto auto 1fr auto; }
+  .pv-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 6px; }
+  .pv-gh { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 8px; font: 600 13px/1.2 var(--font-sans); color: var(--fg-2); }
+  .pv-gh small { font-weight: 500; font-size: 12px; color: var(--fg-2); }
+  .pv-rules { margin: 0; padding: 14px 16px 14px 32px; border-radius: var(--radius-14); background: var(--fill-2); display: grid; gap: 8px; font: 400 12.5px/1.45 var(--font-sans); color: var(--fg-2); }
+  .pv-rules b { color: var(--fg); font-weight: 600; }
+  @media (max-width: 760px) { .pv-row, .pv-split { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <p class="pv-label"><b>Card</b> · title, impact figure, one-line reason, one action. Only the top pick is Ember.</p>
+  <div class="pv-row">
+    <article class="fn-recommendationcard" id="rc-apply" aria-labelledby="rc1">
+      <h3 class="fn-recommendationcard-title" id="rc1">Offer annual plans at 15% off.</h3>
+      <div class="fn-recommendationcard-impact">
+        <span class="fn-recommendationcard-fig"><span class="fn-recommendationcard-cur">৳</span>4.8</span><span class="fn-recommendationcard-unit">L cash brought forward</span>
+        <span class="fn-delta fn-delta--pos"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▲</span><span class="fn-sr">up </span>1.0 mo</span><span class="fn-delta-word">runway</span></span>
+      </div>
+      <p class="fn-recommendationcard-reason">Clinics that prepay a year bring the cash in now.</p>
+      <div class="fn-recommendationcard-actions">
+        <button type="button" class="fn-button fn-button--primary">Apply</button>
+        <span class="fn-recommendationcard-applied" role="status"><svg class="fn-ic" aria-hidden="true"><use href="#i-check"/></svg>Applied · Undo is in the chat</span>
+      </div>
+    </article>
+    <article class="fn-recommendationcard" aria-labelledby="rc2">
+      <h3 class="fn-recommendationcard-title" id="rc2">Start your raise by December.</h3>
+      <div class="fn-recommendationcard-impact">
+        <span class="fn-recommendationcard-fig">0.6</span><span class="fn-recommendationcard-unit">mo short</span>
+        <span class="fn-delta fn-delta--caution"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▼</span></span><span class="fn-delta-word">under the 9-month safe line</span></span>
+      </div>
+      <p class="fn-recommendationcard-reason">Runway is 8.4 months and a raise takes 4–6.</p>
+      <div class="fn-recommendationcard-actions">
+        <button type="button" class="fn-button">See plan</button>
+      </div>
+    </article>
+    <article class="fn-recommendationcard" aria-labelledby="rc3">
+      <h3 class="fn-recommendationcard-title" id="rc3">Phase 100 beds to year 3.</h3>
+      <div class="fn-recommendationcard-impact">
+        <span class="fn-recommendationcard-fig"><span class="fn-recommendationcard-cur">৳</span>58</span><span class="fn-recommendationcard-unit">Cr less debt</span>
+        <span class="fn-delta fn-delta--pos"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▲</span><span class="fn-sr">up </span>DSCR</span><span class="fn-delta-word">in Y1–Y2</span></span>
+      </div>
+      <p class="fn-recommendationcard-reason">The bank's 1.25 minimum fails in years 1–4 today.</p>
+      <div class="fn-recommendationcard-actions">
+        <button type="button" class="fn-button">Simulate</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="pv-split">
+    <div>
+      <div class="pv-gh">Top recommendations <small>compact list · impact already worked out</small></div>
+      <ul class="fn-recommendationcard-list" aria-label="Top recommendations">
+        <li class="fn-recommendationcard-item">
+          <span class="fn-recommendationcard-n" aria-hidden="true">1</span>
+          <div><h3 class="fn-recommendationcard-title">Start your raise by December.</h3><p class="fn-recommendationcard-reason">Runway is below the 9-month safe line.</p></div>
+          <button type="button" class="fn-button">See plan</button>
+        </li>
+        <li class="fn-recommendationcard-item" aria-current="true">
+          <span class="fn-recommendationcard-n" aria-hidden="true">2</span>
+          <div><h3 class="fn-recommendationcard-title">Offer annual plans at 15% off.</h3><p class="fn-recommendationcard-reason">Brings <span class="fn-recommendationcard-inline"><span class="fn-recommendationcard-cur">৳</span>4.8 L</span> of cash forward.</p></div>
+          <button type="button" class="fn-button fn-button--primary">Apply</button>
+        </li>
+        <li class="fn-recommendationcard-item">
+          <span class="fn-recommendationcard-n" aria-hidden="true">3</span>
+          <div><h3 class="fn-recommendationcard-title">Fix churn first.</h3><p class="fn-recommendationcard-reason">Each <span class="fn-recommendationcard-inline">0.5 pt</span> of churn costs about <span class="fn-recommendationcard-inline">0.4 mo</span> of runway.</p></div>
+          <button type="button" class="fn-button">Simulate</button>
+        </li>
+      </ul>
+    </div>
+    <ul class="pv-rules">
+      <li><b>One primary.</b> Only the best fix is Ember; the others are neutral, even when there are three.</li>
+      <li><b>Impact first.</b> Lead with the figure the engine computed, then the reason.</li>
+      <li><b>Name the result.</b> Apply, Simulate, See plan. Never OK.</li>
+      <li><b>Selected</b> (item 2) uses the ember-soft ground.</li>
+    </ul>
+  </div>
+</div>
+<script>
+(() => {
+  const c = document.getElementById("rc-apply");
+  c.querySelector(".fn-recommendationcard-actions .fn-button").addEventListener("click", () => { c.dataset.state = "applied"; });
+})();
+</script>
+</body>
+</html>

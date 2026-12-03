@@ -1,0 +1,107 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Logos": {
+      "files": {
+        "finioo-app-icon-night.svg": {
+          "blob": "99e689d6e7acd1eaee88a6477315d2d9",
+          "name": "finioo-app-icon-night.svg",
+          "size": 5081,
+          "type": "image/svg+xml"
+        },
+        "finioo-app-icon.svg": {
+          "blob": "46c428c0a4270a6c27f01c5b696af77e",
+          "name": "finioo-app-icon.svg",
+          "size": 5075,
+          "type": "image/svg+xml"
+        },
+        "finioo-favicon.svg": {
+          "blob": "31e9feb7564b483fcc2869fc58c0006a",
+          "name": "finioo-favicon.svg",
+          "size": 5061,
+          "type": "image/svg+xml"
+        },
+        "finioo-fox-head.svg": {
+          "blob": "501900f223de203b7fd84a28b66952ab",
+          "name": "finioo-fox-head.svg",
+          "size": 5069,
+          "type": "image/svg+xml"
+        },
+        "finioo-wordmark-compact-night.svg": {
+          "blob": "f56897d5577f55b7c1c2c3962731e801",
+          "name": "finioo-wordmark-compact-night.svg",
+          "size": 5142,
+          "type": "image/svg+xml"
+        },
+        "finioo-wordmark-compact.svg": {
+          "blob": "638eec1a7607642365d5671a928d1a9f",
+          "name": "finioo-wordmark-compact.svg",
+          "size": 5088,
+          "type": "image/svg+xml"
+        },
+        "finioo-wordmark-night.svg": {
+          "blob": "83afb659a074ca99b4a9ca141ed05641",
+          "name": "finioo-wordmark-night.svg",
+          "size": 5126,
+          "type": "image/svg+xml"
+        },
+        "finioo-wordmark.svg": {
+          "blob": "642c0bf3ee2e768aca83a202582d9fc2",
+          "name": "finioo-wordmark.svg",
+          "size": 5072,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "finioo-wordmark.svg",
+        "finioo-wordmark-night.svg",
+        "finioo-wordmark-compact.svg",
+        "finioo-wordmark-compact-night.svg",
+        "finioo-fox-head.svg",
+        "finioo-app-icon.svg",
+        "finioo-app-icon-night.svg",
+        "finioo-favicon.svg"
+      ],
+      "tile": "l"
+    },
+    "Mascot": {
+      "files": {
+        "mascot-full-body.jpg": {
+          "blob": "ad7c7a361f43658e7ec19aeda7f6e482",
+          "name": "mascot-full-body.jpg",
+          "size": 50179,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Mascot",
+      "order": [
+        "mascot-full-body.jpg"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-10-21T06:46:42Z",
+    "v": 1
+  },
+  "docs": {
+    "sections": []
+  },
+  "groups": [
+    "Logos",
+    "Mascot"
+  ],
+  "lastChange": {
+    "by": "Tanvir",
+    "at": "2026-10-21T09:56:59Z",
+    "via": "Claude Code",
+    "note": "Part 3: 17 input components and 11 chart components, plus the line-control token (3:1 field outlines)"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "Finioo",
+  "sections": {},
+  "title": "Finioo"
+}

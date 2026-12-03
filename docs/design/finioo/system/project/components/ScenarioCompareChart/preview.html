@@ -1,0 +1,288 @@
+<!-- @dsCard group="Charts" height=340 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScenarioCompareChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">Runway across scenarios · base in ink, the rest grey; switch the metric and the bars spring while the digits roll · example values</p>
+      <button type="button" class="fn-button" data-replay="sc-1"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-scenariocomparechart" id="sc-1" data-chart>
+      <div class="fn-scenariocomparechart-head"><h3 id="sc-1-t">Scenarios side by side</h3><div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Metric" id="sc-metric"><button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="run">Runway</button><button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="mrr">MRR, Sep 2027</button></div></div>
+      <ul class="fn-scenariocomparechart-rows" aria-labelledby="sc-1-t">
+        <li class="fn-scenariocomparechart-row" data-hit data-k="0" aria-label="Downside: runway 6.9 months, cash-zero Apr 2027" data-l-run="Downside: runway 6.9 months, cash-zero Apr 2027" data-l-mrr="Downside: MRR in Sep 2027 ৳2.10 lakh" data-tip-title="Downside" data-tip-run="[[&quot;4&quot;, &quot;6.9 mo&quot;, &quot;runway&quot;], [&quot;&quot;, &quot;Apr 2027&quot;, &quot;cash-zero&quot;]]" data-tip-mrr="[[&quot;4&quot;, &quot;2.10 L&quot;, &quot;MRR in Sep 2027&quot;], [&quot;&quot;, &quot;6.9 mo&quot;, &quot;runway&quot;]]" data-tip="[[&quot;4&quot;, &quot;6.9 mo&quot;, &quot;runway&quot;], [&quot;&quot;, &quot;Apr 2027&quot;, &quot;cash-zero&quot;]]">
+          <span class="fn-scenariocomparechart-name">Downside<small>Churn 3.5%, sales 25% slower</small></span>
+          <svg class="fn-scenariocomparechart-track" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-scenariocomparechart-rail" x="0" y="0" width="400" height="18" rx="0"></rect><rect class="fn-scenariocomparechart-bar" data-c="4" data-v-run="0.5750" data-v-mrr="0.5250" style="--i:0;--p:0.5750" x="0" y="0" width="400" height="18"></rect><line class="fn-scenariocomparechart-safe" x1="300" x2="300" y1="-3" y2="21" vector-effect="non-scaling-stroke"></line></svg>
+          <span class="fn-scenariocomparechart-val" aria-hidden="true"><span class="fn-scenariocomparechart-cur" lang="bn" hidden>৳</span><span class="fn-roll" data-roll-count="150" data-v-run="6.9" data-v-mrr="2.10">6.9</span><small data-v-run="mo" data-v-mrr="L">mo</small></span>
+          <span class="fn-delta fn-delta--caution" data-role="delta"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▼</span><span class="fn-sr">down </span><span class="fn-roll" data-v-run="1.5" data-v-mrr="0.62">1.5</span></span><span class="fn-delta-word">vs base</span></span>
+        </li>
+        <li class="fn-scenariocomparechart-row" data-hit data-k="1" aria-label="Base: runway 8.4 months, cash-zero Jun 2027" data-l-run="Base: runway 8.4 months, cash-zero Jun 2027" data-l-mrr="Base: MRR in Sep 2027 ৳2.72 lakh" data-tip-title="Base" data-tip-run="[[&quot;bar&quot;, &quot;8.4 mo&quot;, &quot;runway&quot;], [&quot;&quot;, &quot;Jun 2027&quot;, &quot;cash-zero&quot;]]" data-tip-mrr="[[&quot;bar&quot;, &quot;2.72 L&quot;, &quot;MRR in Sep 2027&quot;], [&quot;&quot;, &quot;8.4 mo&quot;, &quot;runway&quot;]]" data-tip="[[&quot;bar&quot;, &quot;8.4 mo&quot;, &quot;runway&quot;], [&quot;&quot;, &quot;Jun 2027&quot;, &quot;cash-zero&quot;]]">
+          <span class="fn-scenariocomparechart-name">Base<small>Your plan</small></span>
+          <svg class="fn-scenariocomparechart-track" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-scenariocomparechart-rail" x="0" y="0" width="400" height="18" rx="0"></rect><rect class="fn-scenariocomparechart-bar" data-c="bar" data-v-run="0.7000" data-v-mrr="0.6800" style="--i:1;--p:0.7000" x="0" y="0" width="400" height="18"></rect><line class="fn-scenariocomparechart-safe" x1="300" x2="300" y1="-3" y2="21" vector-effect="non-scaling-stroke"></line></svg>
+          <span class="fn-scenariocomparechart-val" aria-hidden="true"><span class="fn-scenariocomparechart-cur" lang="bn" hidden>৳</span><span class="fn-roll" data-roll-count="230" data-v-run="8.4" data-v-mrr="2.72">8.4</span><small data-v-run="mo" data-v-mrr="L">mo</small></span>
+          <span class="fn-delta fn-delta--flat" data-role="delta"><span class="fn-delta-value"><span aria-hidden="true">—</span></span><span class="fn-delta-word">the base case</span></span>
+        </li>
+        <li class="fn-scenariocomparechart-row" data-hit data-k="2" aria-label="Upside: runway 10.8 months, cash-zero Aug 2027" data-l-run="Upside: runway 10.8 months, cash-zero Aug 2027" data-l-mrr="Upside: MRR in Sep 2027 ৳3.30 lakh" data-tip-title="Upside" data-tip-run="[[&quot;4&quot;, &quot;10.8 mo&quot;, &quot;runway&quot;], [&quot;&quot;, &quot;Aug 2027&quot;, &quot;cash-zero&quot;]]" data-tip-mrr="[[&quot;4&quot;, &quot;3.30 L&quot;, &quot;MRR in Sep 2027&quot;], [&quot;&quot;, &quot;10.8 mo&quot;, &quot;runway&quot;]]" data-tip="[[&quot;4&quot;, &quot;10.8 mo&quot;, &quot;runway&quot;], [&quot;&quot;, &quot;Aug 2027&quot;, &quot;cash-zero&quot;]]">
+          <span class="fn-scenariocomparechart-name">Upside<small>Sales 25% faster, price +10%</small></span>
+          <svg class="fn-scenariocomparechart-track" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><rect class="fn-scenariocomparechart-rail" x="0" y="0" width="400" height="18" rx="0"></rect><rect class="fn-scenariocomparechart-bar" data-c="4" data-v-run="0.9000" data-v-mrr="0.8250" style="--i:2;--p:0.9000" x="0" y="0" width="400" height="18"></rect><line class="fn-scenariocomparechart-safe" x1="300" x2="300" y1="-3" y2="21" vector-effect="non-scaling-stroke"></line></svg>
+          <span class="fn-scenariocomparechart-val" aria-hidden="true"><span class="fn-scenariocomparechart-cur" lang="bn" hidden>৳</span><span class="fn-roll" data-roll-count="310" data-v-run="10.8" data-v-mrr="3.30">10.8</span><small data-v-run="mo" data-v-mrr="L">mo</small></span>
+          <span class="fn-delta fn-delta--pos" data-role="delta"><span class="fn-delta-value"><span class="fn-delta-arrow" aria-hidden="true">▲</span><span class="fn-sr">up </span><span class="fn-roll" data-v-run="2.4" data-v-mrr="0.58">2.4</span></span><span class="fn-delta-word">vs base</span></span>
+        </li>
+      </ul>
+      <div class="fn-scenariocomparechart-scale" aria-hidden="true" id="sc-scale"><span style="left:0">0</span><span style="left:25%">3</span><span style="left:50%">6</span><span class="fn-scenariocomparechart-safel" style="left:75%">9 · safe</span><span style="left:100%">12 mo</span></div>
+      <p class="fn-scenariocomparechart-summary" id="sc-1-sum" aria-live="polite">Runway is 8.4 months on your plan, 6.9 on the downside and 10.8 on the upside. Only the upside clears the 9-month safe line.</p>
+      <div class="fn-scenariocomparechart-tip fn-glass" data-tip-box aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+<script data-fn-roll>
+/* fnRoll · Finioo rolling digits and word cross-fade. Canonical source: system/src/js/roll.js.
+   Previews cannot import, so each preview that rolls inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts. Styles: .fn-roll and .fn-word in 00-base.css.
+
+   Markup: the figure is plain text, so it reads correctly before (or without) the script.
+     <span class="fn-roll" data-roll-count="140" data-roll-label="minus 5.4">(5.4)</span>
+     <span class="fn-word">Jun</span>
+   data-roll-count  count up from zeros on mount, after this many ms (right-most digit first, 70ms stagger).
+   data-roll-label  what screen readers hear instead of the shown text (signs, brackets).
+
+   API (no framework, no dependencies):
+     fnRoll.mount(root?)          render every .fn-roll and .fn-word under root; count up the [data-roll-count]
+                                  ones. Call it again to replay the count-up.
+     fnRoll.roll(el, "7.2")       change a figure: digits roll up for an increase, down for a decrease
+                                  (spring, duration-spring). An interrupted roll continues from where it is.
+     fnRoll.countUp(el, delayMs)  count one figure up from zeros (duration-count, ease-count).
+     fnRoll.word(el, "Apr", dir)  cross-fade a word; dir 1 moves up (default), -1 moves down.
+     fnRoll.reduced()             true under prefers-reduced-motion.
+   Latin (0-9) and Bangla (০-৯) digits both roll; each digit keeps its own script.
+   Under prefers-reduced-motion every value and word is shown at once: nothing counts, rolls or slides. */
+const fnRoll = (() => {
+  "use strict";
+  const LATIN = "0123456789", BANGLA = "০১২৩৪৫৬৭৮৯", STAGGER = 70;
+  const digit = (c) => { let i = LATIN.indexOf(c); if (i > -1) return [i, LATIN]; i = BANGLA.indexOf(c); return i > -1 ? [i, BANGLA] : null; };
+  const digitsOf = (s) => [...s].map(digit).filter(Boolean).map((d) => d[0]);
+  const valueOf = (s) => { const n = parseFloat([...s].map((c) => { const d = digit(c); return d ? d[0] : c === "." ? "." : ""; }).join("")) || 0; return /[(−-]/.test(s) ? -n : n; };
+  const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const span = (cls, text) => { const s = document.createElement("span"); if (cls) s.className = cls; if (text !== undefined) s.textContent = text; return s; };
+  const msOf = (name, fallback) => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : v.endsWith("ms") ? n : n * 1000; };
+  const place = (slot, i, animate) => {
+    const strip = slot.lastChild, y = `translateY(calc(${-i} * var(--fn-roll-h, 1.25em)))`;
+    if (animate) { strip.style.transform = y; return; }
+    strip.style.transition = "none"; strip.style.transform = y; void strip.offsetHeight; strip.style.transition = "";
+  };
+
+  function roll(el, text, opt = {}) {
+    text = String(text);
+    const prev = el._fnRoll; el._fnRoll = text;
+    const chars = [...text], goal = digitsOf(text);
+    const shape = chars.map((c) => (digit(c) ? "d" : c)).join("");
+    if (el._fnShape !== shape) {
+      el._fnShape = shape; el.textContent = "";
+      const shown = span(); shown.setAttribute("aria-hidden", "true");
+      chars.forEach((c) => {
+        const d = digit(c);
+        if (!d) { shown.append(span("", c)); return; }
+        const slot = span("fn-roll-slot"), strip = span("fn-roll-strip");
+        [...(d[1] + d[1])].forEach((x) => strip.append(span("", x)));
+        slot.append(span("fn-roll-ph", c), strip); shown.append(slot);
+      });
+      el.append(span("fn-sr"), shown);
+      const from = prev === undefined ? [] : digitsOf(prev);
+      el.querySelectorAll(".fn-roll-slot").forEach((slot, i) => { const f = from[from.length - goal.length + i]; slot._fnAt = f === undefined ? goal[i] : f; place(slot, slot._fnAt, false); });
+    }
+    el.firstChild.textContent = opt.label || el.dataset.rollLabel || text;
+    const slots = [...el.querySelectorAll(".fn-roll-slot")];
+    if (opt.instant || prev === undefined || reduced()) { slots.forEach((slot, i) => { slot._fnAt = goal[i]; place(slot, goal[i], false); }); return; }
+    const up = opt.up ?? valueOf(text) >= valueOf(prev);
+    slots.forEach((slot, i) => {
+      let at = slot._fnAt, to; const t = goal[i];
+      if (up) { if (at > 9) { at -= 10; place(slot, at, false); } to = t >= at ? t : t + 10; }
+      else { if (at < 10) { at += 10; place(slot, at, false); } to = t + 10 <= at ? t + 10 : t; }
+      slot._fnAt = to; requestAnimationFrame(() => place(slot, to, true));
+    });
+  }
+
+  function countUp(el, delay = 0) {
+    const goal = el._fnRoll ?? el.textContent.trim();
+    if (reduced()) { roll(el, goal, { instant: true }); return; }
+    roll(el, [...goal].map((c) => { const d = digit(c); return d ? d[1][0] : c; }).join(""), { instant: true, label: el.dataset.rollLabel || goal });
+    el.setAttribute("data-counting", "");
+    const strips = [...el.querySelectorAll(".fn-roll-strip")], n = strips.length;
+    strips.forEach((s, i) => { s.style.transitionDelay = delay + (n - 1 - i) * STAGGER + "ms"; });
+    requestAnimationFrame(() => roll(el, goal, { up: true }));
+    clearTimeout(el._fnTimer);
+    el._fnTimer = setTimeout(() => { el.removeAttribute("data-counting"); strips.forEach((s) => { s.style.transitionDelay = ""; }); }, delay + n * STAGGER + msOf("--duration-count", 1000) + 150);
+  }
+
+  function word(el, text, dir = 1) {
+    text = String(text);
+    if (el._fnWord === text) return;
+    const first = el._fnWord === undefined; el._fnWord = text;
+    const old = el.querySelector("[data-current]"), next = span("", text);
+    if (first || !old) { el.textContent = ""; next.setAttribute("data-current", ""); el.append(next); return; }
+    el.append(next);
+    if (reduced()) { old.remove(); next.setAttribute("data-current", ""); return; }
+    next.style.transition = "none"; next.style.transform = `translateY(${dir * 90}%)`; next.style.opacity = "0"; void next.offsetHeight;
+    next.style.transition = ""; next.setAttribute("data-current", ""); next.style.transform = ""; next.style.opacity = "";
+    old.removeAttribute("data-current"); old.setAttribute("aria-hidden", "true");
+    old.style.transform = `translateY(${-dir * 90}%)`; old.style.opacity = "0";
+    setTimeout(() => old.remove(), msOf("--duration-spring", 600) + 100);
+  }
+
+  function mount(root = document) {
+    root.querySelectorAll(".fn-word").forEach((el) => { if (el._fnWord === undefined) word(el, el.textContent.trim()); });
+    root.querySelectorAll(".fn-roll").forEach((el) => {
+      if (el._fnRoll === undefined) roll(el, el.textContent.trim());
+      if (el.hasAttribute("data-roll-count")) countUp(el, Number(el.dataset.rollCount) || 0);
+    });
+  }
+
+  return { mount, roll, countUp, word, reduced };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnRoll;
+</script>
+<script>
+/* Chart hover and focus layer (preview copy of the contract in 50-charts.css).
+   card[data-chart] > [data-tip-box]; marks [data-hit][data-k] with data-tip-title, data-tip (JSON rows: tone, value, label)
+   and an aria-label. The tooltip follows the pointer, or sits over the focused mark. One tab stop per chart; arrows move (by row and column on grids), Home/End jump, Escape hides.
+   Tooltip text is set with textContent only. */
+const fnChart = (() => {
+  "use strict";
+  const el = (tag, text) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; return n; };
+  function setup(card) {
+    const box = card.querySelector("[data-tip-box]");
+    const hits = [...card.querySelectorAll("[data-hit]")];
+    if (!box || !hits.length) return;
+    let cur = null;
+    const linked = (k) => card.querySelectorAll(`[data-k="${k}"], [data-x="${k}"]`);
+    const hide = () => {
+      if (!cur) return;
+      linked(cur.dataset.k).forEach((m) => m.removeAttribute("data-on"));
+      card.removeAttribute("data-active"); box.removeAttribute("data-show"); cur = null;
+    };
+    const place = (pt) => {
+      const cb = card.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x, top;
+      if (pt) { x = pt.clientX - cb.left; top = pt.clientY - cb.top - h - 14; if (top < 4) top = pt.clientY - cb.top + 20; }
+      else {
+        const hb = (cur.querySelector("[data-anchor]") || cur).getBoundingClientRect();
+        x = hb.left + hb.width / 2 - cb.left; top = hb.top - cb.top - h - 8;
+        if (top < 4) top = hb.bottom - cb.top + 8;
+      }
+      box.style.left = Math.max(6, Math.min(cb.width - w - 6, x - w / 2)) + "px";
+      box.style.top = top + "px";
+    };
+    const show = (hit, pt) => {
+      if (cur === hit) { if (pt) place(pt); return; }
+      hide(); cur = hit;
+      card.setAttribute("data-active", "");
+      linked(hit.dataset.k).forEach((m) => m.setAttribute("data-on", ""));
+      box.textContent = "";
+      box.append(el("b", hit.dataset.tipTitle || ""));
+      let rows = []; try { rows = JSON.parse(hit.dataset.tip || "[]"); } catch (e) { rows = []; }
+      rows.forEach(([tone, value, label]) => {
+        const row = el("span"), key = el("i");
+        if (tone) key.dataset.c = tone;
+        row.append(key, el("strong", value), el("em", label)); box.append(row);
+      });
+      place(pt);
+      box.setAttribute("data-show", "");
+    };
+    const go = (from, to) => { if (!to || to === from) return; from.tabIndex = -1; to.tabIndex = 0; to.focus(); };
+    hits.forEach((hit, i) => {
+      hit.tabIndex = i ? -1 : 0;
+      hit.addEventListener("pointermove", (e) => show(hit, e));
+      hit.addEventListener("pointerdown", (e) => show(hit, e));
+      hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+      hit.addEventListener("focus", () => show(hit));
+      hit.addEventListener("blur", hide);
+      hit.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { hide(); return; }
+        const row = hit.dataset.row, col = Number(hit.dataset.col);
+        let to = null;
+        if (row !== undefined && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          const r2 = Number(row) + (e.key === "ArrowDown" ? 1 : -1);
+          const inRow = hits.filter((h) => Number(h.dataset.row) === r2);
+          to = inRow.find((h) => Number(h.dataset.col) === col) || inRow[inRow.length - 1];
+        } else if (e.key === "ArrowRight" || e.key === "ArrowDown") to = hits[i + 1];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = hits[i - 1];
+        else if (e.key === "Home") to = hits[0];
+        else if (e.key === "End") to = hits[hits.length - 1];
+        else return;
+        e.preventDefault(); go(hit, to);
+      });
+    });
+    card.addEventListener("pointerleave", hide);
+  }
+  const replay = (root) => { if (!root || !root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+  document.querySelectorAll("[data-chart]").forEach(setup);
+  document.querySelectorAll("[data-replay]").forEach((b) => b.addEventListener("click", () => replay(document.getElementById(b.dataset.replay))));
+  return { setup, replay };
+})();
+
+/* Segmented control (preview copy of SegmentedControl) and the metric switch: bars spring, digits roll. */
+(() => {
+  const seg = document.getElementById("sc-metric"), card = document.getElementById("sc-1");
+  const items = [...seg.querySelectorAll(".fn-segmented-item")];
+  const th = document.createElement("span"); th.className = "fn-segmented-thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+  const isOn = (b) => b.getAttribute("aria-checked") === "true";
+  const move = (anim) => {
+    const on = items.find(isOn);
+    if (!anim) th.classList.add("fn-segmented-thumb--instant");
+    th.style.width = on.offsetWidth + "px"; th.style.transform = `translateX(${on.offsetLeft}px)`;
+    if (!anim) { void th.offsetWidth; th.classList.remove("fn-segmented-thumb--instant"); }
+  };
+  const SCALES = {
+    run: [["0", 0], ["3", 25], ["6", 50], ["9 · safe", 75, true], ["12 mo", 100]],
+    mrr: [["0", 0], ["1", 25], ["2", 50], ["3", 75], ["4 L", 100]],
+  };
+  const SUMMARY = {
+    run: "Runway is 8.4 months on your plan, 6.9 on the downside and 10.8 on the upside. Only the upside clears the 9-month safe line.",
+    mrr: "MRR reaches ৳2.72 L by Sep 2027 on your plan, ৳2.10 L on the downside and ৳3.30 L on the upside.",
+  };
+  const show = (m) => {
+    card.querySelectorAll(".fn-scenariocomparechart-bar").forEach((b) => b.style.setProperty("--p", b.dataset["v" + (m === "run" ? "Run" : "Mrr")]));
+    card.querySelectorAll(".fn-roll").forEach((el) => fnRoll.roll(el, el.dataset[m === "run" ? "vRun" : "vMrr"]));
+    card.querySelectorAll(".fn-scenariocomparechart-val small").forEach((el) => { el.textContent = el.dataset[m === "run" ? "vRun" : "vMrr"]; });
+    card.querySelectorAll(".fn-scenariocomparechart-cur").forEach((el) => { el.hidden = m === "run"; });
+    card.querySelectorAll(".fn-scenariocomparechart-safe").forEach((el) => el.toggleAttribute("data-hidden", m !== "run"));
+    card.querySelectorAll(".fn-scenariocomparechart-row").forEach((row) => {
+      row.setAttribute("aria-label", row.dataset[m === "run" ? "lRun" : "lMrr"]);
+      row.dataset.tip = row.dataset[m === "run" ? "tipRun" : "tipMrr"];
+    });
+    const scale = document.getElementById("sc-scale"); scale.textContent = "";
+    SCALES[m].forEach(([t, at, safe]) => { const s = document.createElement("span"); s.textContent = t; s.style.left = at + "%"; if (safe) s.className = "fn-scenariocomparechart-safel"; scale.append(s); });
+    document.getElementById("sc-1-sum").textContent = SUMMARY[m];
+  };
+  const pick = (b) => { items.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; }); move(true); show(b.dataset.v); };
+  seg.addEventListener("click", (e) => { const b = e.target.closest(".fn-segmented-item"); if (b) pick(b); });
+  seg.addEventListener("keydown", (e) => {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+    e.preventDefault(); const n = items[(items.findIndex(isOn) + 1) % items.length]; n.focus(); pick(n);
+  });
+  move(false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move(false));
+  fnRoll.mount(card);
+  document.querySelector('[data-replay="sc-1"]').addEventListener("click", () => fnRoll.mount(card));
+})();
+</script>
+</body>
+</html>

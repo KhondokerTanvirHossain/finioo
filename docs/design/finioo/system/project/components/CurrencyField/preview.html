@@ -1,0 +1,318 @@
+<!-- @dsCard group="Inputs" height=400 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; display: grid; gap: 14px; }
+  .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px 24px; align-items: start; }
+  .pv-label { margin: 0 0 2px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol></defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-bar">
+    <span>Model settings</span>
+    <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Currency" id="pv-cur">
+      <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="BDT" aria-label="Taka"><span lang="bn">৳</span></button>
+      <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="USD" aria-label="US dollar">$</button>
+    </div>
+    <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Number format" id="pv-fmt">
+      <button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="lakh">lakh/crore</button>
+      <button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="million">million</button>
+    </div>
+    <span id="pv-rate" hidden>Example rate <span lang="bn">৳</span>122.5 = $1 (21/10/2026)</span>
+  </div>
+  <div class="pv-card">
+    <div class="fn-formfield">
+      <p class="pv-label">Default · type 40 lakh, then Enter</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="cf-cash">Cash in the bank</label></div>
+      <div class="fn-numberfield fn-currencyfield" data-bdt="3850000"><span class="fn-currencyfield-symbol" lang="bn">৳</span><input class="fn-numberfield-input" id="cf-cash" type="text" inputmode="decimal" autocomplete="off" value="38,50,000" aria-describedby="cf-cash-s"><span class="fn-currencyfield-short" id="cf-cash-s">38.5 L</span></div>
+      <p class="fn-formfield-help">Stored in taka. The short form follows your format.</p>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Monthly · small amount</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="cf-arpa">Price per clinic (ARPA)</label><span class="fn-formfield-aside">per month</span></div>
+      <div class="fn-numberfield fn-currencyfield" data-bdt="3000"><span class="fn-currencyfield-symbol" lang="bn">৳</span><input class="fn-numberfield-input" id="cf-arpa" type="text" inputmode="decimal" autocomplete="off" value="3,000"><span class="fn-currencyfield-short"></span></div>
+      <p class="fn-formfield-help">52 clinics × <span lang="bn">৳</span>3,000 = MRR <span lang="bn">৳</span>1.56 L.</p>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Crore · hospital capex</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="cf-capex">Construction and equipment</label></div>
+      <div class="fn-numberfield fn-currencyfield" data-bdt="4200000000"><span class="fn-currencyfield-symbol" lang="bn">৳</span><input class="fn-numberfield-input" id="cf-capex" type="text" inputmode="decimal" autocomplete="off" value="4,20,00,00,000"><span class="fn-currencyfield-short">420 Cr</span></div>
+      <p class="fn-formfield-help">250 beds, 36 months to commission.</p>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Dollars · the raise</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="cf-raise">Raise target</label></div>
+      <div class="fn-numberfield fn-currencyfield" data-usd="400000"><span class="fn-currencyfield-symbol" data-cur="USD">$</span><input class="fn-numberfield-input" id="cf-raise" type="text" inputmode="decimal" autocomplete="off" value="400,000"><span class="fn-currencyfield-short">400K</span></div>
+      <p class="fn-formfield-help">A raise in dollars stays in dollars; the model converts it at the stated rate.</p>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Error</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="cf-bad">Cash in the bank</label></div>
+      <div class="fn-numberfield fn-currencyfield"><span class="fn-currencyfield-symbol" lang="bn">৳</span><input class="fn-numberfield-input" id="cf-bad" type="text" inputmode="decimal" autocomplete="off" value="−5,000" aria-invalid="true" aria-describedby="cf-bad-e"><span class="fn-currencyfield-short"></span></div>
+      <p class="fn-formfield-error" id="cf-bad-e"><svg class="fn-ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Enter cash as a positive amount. Put an overdraft under Loans.</span></p>
+    </div>
+    <div class="fn-formfield" data-disabled="true">
+      <p class="pv-label">Disabled</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="cf-off">Paid-up capital</label></div>
+      <div class="fn-numberfield fn-currencyfield"><span class="fn-currencyfield-symbol" lang="bn">৳</span><input class="fn-numberfield-input" id="cf-off" type="text" value="10,00,000" disabled><span class="fn-currencyfield-short">10 L</span></div>
+      <p class="fn-formfield-help">Comes from the cap table.</p>
+    </div>
+  </div>
+</div>
+<script data-fn-parse>
+/* fnParse · Finioo number parsing and formatting. Canonical source: system/src/js/parse-number.js.
+   Previews cannot import, so each preview that parses inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts (run it with --sync-parse to rewrite them).
+   No framework, no dependencies. Rules: project/numbers.md.
+
+   fnParse.parse(text, options?) reads what a founder types, pastes or says, and returns
+     { value, unit, currency, display, compact }, or null when the text holds no number.
+       value     the number in base units (38.5 lakh -> 3850000). Percentages keep their written value: "2.5%" -> 2.5.
+       unit      the scale or unit word that was written: "thousand" | "lakh" | "crore" | "million" | "billion"
+                 | "%" | "mo" | "x" | null.
+       currency  "BDT" (৳, Tk, BDT, taka, টাকা) | "USD" ($, US$, USD) | null.
+       display   the canonical full figure: "৳38,50,000", "$400,000", "2.5%", "−45.5".
+       compact   the short figure: "৳38.5 L", "$400K", "৳1.2 Cr", "2.5%".
+   It accepts:
+     Latin (0-9) and Bangla (০-৯) digits; any comma grouping (lakh 38,50,000 or million 3,850,000);
+     a leading or trailing currency (৳ $ Tk BDT USD টাকা); a scale word or suffix, with or without a space
+       (K thousand হাজার · L lakh lac লাখ লক্ষ · Cr crore কোটি · M mn million · B bn billion);
+     a unit (% percent শতাংশ · mo month months মাস · x ×);
+     negatives as -45.5, −45.5 or (45.5) in brackets.
+   options (all optional; they change display and compact only, never value):
+     grouping   "lakh" (1,00,000; the default for BDT and plain numbers) | "million" (100,000; the default for USD)
+     currency   the currency to show when the text names none: "BDT" | "USD" | null (default null)
+     digits     "latn" (default) | "beng" (Bangla digits, and লাখ / কোটি / হাজার in compact)
+     decimals   the maximum decimals to show (default 2; trailing zeros are dropped)
+     negative   "minus" (default, U+2212) | "bracket" (45.5) as in statements
+
+   Unit examples (each line is checked by hand against this file):
+     fnParse.parse("38.5 lakh")   -> { value: 3850000,  unit: "lakh",     currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("38.5L")       -> { value: 3850000,  unit: "lakh",     currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("৳38,50,000")  -> { value: 3850000,  unit: null,       currency: "BDT", display: "৳38,50,000",  compact: "৳38.5 L" }
+     fnParse.parse("3,850,000")   -> { value: 3850000,  unit: null,       currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("3,850,000", { grouping: "million" })
+                                  -> { value: 3850000,  unit: null,       currency: null,  display: "3,850,000",   compact: "3.85M" }
+     fnParse.parse("2.5%")        -> { value: 2.5,      unit: "%",        currency: null,  display: "2.5%",        compact: "2.5%" }
+     fnParse.parse("$400K")       -> { value: 400000,   unit: "thousand", currency: "USD", display: "$400,000",    compact: "$400K" }
+     fnParse.parse("$400K", { grouping: "lakh" })
+                                  -> { value: 400000,   unit: "thousand", currency: "USD", display: "$4,00,000",   compact: "$4 L" }
+     fnParse.parse("1.2 Cr")      -> { value: 12000000, unit: "crore",    currency: null,  display: "1,20,00,000", compact: "1.2 Cr" }
+     fnParse.parse("১২ লাখ")       -> { value: 1200000,  unit: "lakh",     currency: null,  display: "12,00,000",   compact: "12 L" }
+     fnParse.parse("১২ লাখ", { digits: "beng" })
+                                  -> { value: 1200000,  unit: "lakh",     currency: null,  display: "১২,০০,০০০",   compact: "১২ লাখ" }
+     fnParse.parse("৩৮.৫ লাখ টাকা") -> { value: 3850000, unit: "lakh",     currency: "BDT", display: "৳38,50,000",  compact: "৳38.5 L" }
+     fnParse.parse("(45.5)")      -> { value: -45.5,    unit: null,       currency: null,  display: "−45.5",       compact: "−45.5" }
+     fnParse.parse("(45.5)", { negative: "bracket" })
+                                  -> { value: -45.5,    unit: null,       currency: null,  display: "(45.5)",      compact: "(45.5)" }
+     fnParse.parse("8.4 mo")      -> { value: 8.4,      unit: "mo",       currency: null,  display: "8.4 mo",      compact: "8.4 mo" }
+     fnParse.parse("1.25x")       -> { value: 1.25,     unit: "x",        currency: null,  display: "1.25×",       compact: "1.25×" }
+     fnParse.parse("about 52")    -> null   (words other than units are not guessed at; the field shows an error)
+     fnParse.parse("")            -> null
+
+   fnParse.format(value, options?) formats a number on its own, with the options above plus
+     unit       "%" | "mo" | "x" | null (appended as in display)
+     compact    true for the short form (৳38.5 L, $3.4M)
+       fnParse.format(156000, { currency: "BDT", compact: true })          -> "৳1.56 L"
+       fnParse.format(4200000000, { currency: "BDT" })                      -> "৳4,20,00,00,000"
+       fnParse.format(4200000000, { currency: "BDT", compact: true })       -> "৳420 Cr"
+       fnParse.format(3400000, { currency: "USD", grouping: "million", compact: true }) -> "$3.4M"
+       fnParse.format(26.18, { unit: "%", decimals: 1 })                    -> "26.2%"
+   fnParse.group(intDigits, grouping)  groups a string of digits: group("3850000", "lakh") -> "38,50,000".
+   fnParse.toBangla(text) / fnParse.toLatin(text)  swap digits only: toBangla("8.4") -> "৮.৪". */
+const fnParse = (() => {
+  "use strict";
+  const BANGLA = "০১২৩৪৫৬৭৮৯";
+  const toLatin = (s) => String(s).replace(/[০-৯]/g, (c) => String(BANGLA.indexOf(c)));
+  const toBangla = (s) => String(s).replace(/[0-9]/g, (c) => BANGLA[Number(c)]);
+  // Scale words: longest first so "lakh" wins over "l" and "mn" over "m".
+  const SCALES = [
+    [/^(thousand|হাজার|k)$/i, "thousand", 1e3],
+    [/^(lakhs?|lacs?|লাখ|লক্ষ|l)$/i, "lakh", 1e5],
+    [/^(crores?|cr|কোটি)$/i, "crore", 1e7],
+    [/^(million|mn|m)$/i, "million", 1e6],
+    [/^(billion|bn|b)$/i, "billion", 1e9],
+  ];
+  const UNITS = [
+    [/^(%|percent|pc|শতাংশ)$/i, "%"],
+    [/^(mo|mos|months?|মাস)$/i, "mo"],
+    [/^(x|×)$/i, "x"],
+  ];
+  const CURRENCIES = [
+    [/^(৳|tk\.?|bdt|taka|টাকা)$/i, "BDT"],
+    [/^(\$|us\$|usd|dollars?|ডলার)$/i, "USD"],
+  ];
+  const SYMBOL = { BDT: "৳", USD: "$" };
+  const SHORT = {
+    lakh: [[1e7, "Cr", "কোটি"], [1e5, "L", "লাখ"]],
+    million: [[1e9, "B", "B"], [1e6, "M", "M"], [1e3, "K", "K"]],
+  };
+
+  function group(digits, grouping = "lakh") {
+    if (digits.length <= 3) return digits;
+    if (grouping === "million") return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const head = digits.slice(0, -3), tail = digits.slice(-3);
+    return head.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + tail;
+  }
+
+  function fixed(n, decimals) {
+    const s = Math.abs(n).toFixed(decimals);
+    return decimals > 0 ? s.replace(/\.?0+$/, "") : s;
+  }
+
+  function format(value, opt = {}) {
+    const grouping = (opt.grouping || (opt.currency === "USD" ? "million" : "lakh")) === "million" ? "million" : "lakh";
+    const decimals = opt.decimals ?? 2, cur = opt.currency ? SYMBOL[opt.currency] || "" : "";
+    const neg = value < 0, abs = Math.abs(value);
+    let body;
+    if (opt.compact && !opt.unit) {
+      const step = SHORT[grouping].find(([size]) => abs >= size);
+      if (step) {
+        const n = fixed(abs / step[0], decimals);
+        const word = opt.digits === "beng" ? step[2] : step[1];
+        body = grouping === "lakh" || opt.digits === "beng" ? `${n} ${word}` : n + word;
+      }
+    }
+    if (body === undefined) {
+      const [int, dec] = fixed(abs, decimals).split(".");
+      body = group(int, grouping) + (dec ? "." + dec : "");
+    }
+    if (opt.unit === "%") body += "%";
+    else if (opt.unit === "mo") body += " mo";
+    else if (opt.unit === "x") body += "×";
+    if (opt.digits === "beng") body = toBangla(body);
+    body = cur + body;
+    if (!neg || abs === 0) return body;
+    return opt.negative === "bracket" ? `(${body})` : "−" + body;
+  }
+
+  function match(list, word) {
+    for (const row of list) if (row[0].test(word)) return row;
+    return null;
+  }
+
+  function parse(text, opt = {}) {
+    if (text === null || text === undefined) return null;
+    let s = toLatin(String(text)).trim().replace(/[   ]/g, " ");
+    if (!s) return null;
+    let neg = false;
+    const br = s.match(/^\((.*)\)$/);
+    if (br) { neg = true; s = br[1].trim(); }
+    s = s.replace(/^[−–-]\s*/, () => { neg = !neg; return ""; });
+    // Split into a number and the words around it: "৳ 38.5 lakh taka" -> ["৳", "38.5", "lakh", "taka"].
+    const m = s.match(/^(.*?)(\d[\d,]*(?:\.\d+)?|\.\d+)(.*)$/);
+    if (!m) return null;
+    const before = m[1].trim(), after = m[3].trim();
+    if (/\d/.test(after)) return null;
+    let currency = null, unit = null, scale = 1;
+    if (before) {
+      const c = match(CURRENCIES, before.replace(/\s+/g, ""));
+      if (!c) {
+        const inner = before.replace(/[−–-]$/, "").trim();
+        if (inner !== before && match(CURRENCIES, inner.replace(/\s+/g, ""))) { neg = !neg; currency = match(CURRENCIES, inner.replace(/\s+/g, ""))[1]; }
+        else return null;
+      } else currency = c[1];
+    }
+    const words = after.match(/[%×$৳]|[^\s%×$৳]+/g) || [];
+    for (const w of words) {
+      const sc = match(SCALES, w), un = match(UNITS, w), cu = match(CURRENCIES, w);
+      if (sc && scale === 1 && !unit) { unit = sc[1]; scale = sc[2]; }
+      else if (un && !unit) unit = un[1];
+      else if (cu && !currency) currency = cu[1];
+      else return null;
+    }
+    const raw = m[2].replace(/,/g, "");
+    let value = parseFloat(raw) * scale;
+    if (!isFinite(value)) return null;
+    value = Math.round(value * 1e6) / 1e6;
+    if (neg) value = -value;
+    const shown = { ...opt, currency: currency || opt.currency || null };
+    const tail = unit === "%" || unit === "mo" || unit === "x" ? unit : null;
+    return {
+      value, unit, currency,
+      display: format(value, { ...shown, unit: tail }),
+      compact: format(value, { ...shown, unit: tail, compact: true }),
+    };
+  }
+
+  return { parse, format, group, toBangla, toLatin };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnParse;
+</script>
+<script>
+(() => {
+  "use strict";
+  const RATE = 122.5; // example: ৳122.5 = $1 (21/10/2026)
+  let cur = "BDT", grouping = "lakh";
+  // Each field stores its amount in its own currency (data-bdt or data-usd) and shows it in the model's.
+  const fields = [...document.querySelectorAll(".fn-currencyfield[data-bdt], .fn-currencyfield[data-usd]")];
+  function show(f) {
+    const usdNative = f.dataset.usd !== undefined;
+    const native = Number(usdNative ? f.dataset.usd : f.dataset.bdt);
+    const showCur = usdNative ? "USD" : cur;
+    const v = usdNative || cur === "BDT" ? native : native / RATE;
+    // Dollars always use the international scale (thousand, million); taka follows the model's format.
+    const g = showCur === "USD" ? "million" : grouping;
+    const full = fnParse.format(v, { grouping: g, decimals: v < 1000 ? 2 : 0 });
+    const short = fnParse.format(v, { grouping: g, compact: true, decimals: 2 });
+    const sym = f.querySelector(".fn-currencyfield-symbol");
+    sym.textContent = showCur === "BDT" ? "৳" : "$";
+    if (showCur === "BDT") { sym.lang = "bn"; sym.removeAttribute("data-cur"); } else { sym.removeAttribute("lang"); sym.dataset.cur = "USD"; }
+    f.querySelector("input").value = full;
+    f.querySelector(".fn-currencyfield-short").textContent = short === full ? "" : short;
+  }
+  fields.forEach((f) => {
+    const input = f.querySelector("input");
+    const commit = () => {
+      const usdNative = f.dataset.usd !== undefined;
+      const p = fnParse.parse(input.value);
+      if (!p || p.value < 0) { input.setAttribute("aria-invalid", "true"); return; }
+      input.removeAttribute("aria-invalid");
+      const typedCur = p.currency || (usdNative ? "USD" : cur);
+      if (usdNative) f.dataset.usd = String(typedCur === "USD" ? p.value : p.value / RATE);
+      else f.dataset.bdt = String(typedCur === "BDT" ? p.value : p.value * RATE);
+      show(f);
+    };
+    input.addEventListener("change", commit);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") commit(); });
+    show(f);
+  });
+
+  // Segmented controls (same script as the SegmentedControl preview).
+  const isOn = (b) => b.getAttribute("aria-checked") === "true";
+  document.querySelectorAll(".fn-segmented").forEach((seg) => {
+    const items = [...seg.querySelectorAll(".fn-segmented-item")];
+    const th = document.createElement("span"); th.className = "fn-segmented-thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+    const move = (anim) => {
+      const on = items.find(isOn); if (!anim) th.classList.add("fn-segmented-thumb--instant");
+      th.style.width = on.offsetWidth + "px"; th.style.transform = `translateX(${on.offsetLeft}px)`;
+      if (!anim) { void th.offsetWidth; th.classList.remove("fn-segmented-thumb--instant"); }
+    };
+    const pick = (b) => { items.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; }); move(true); seg.dispatchEvent(new CustomEvent("pick", { detail: b.dataset.v })); };
+    seg.addEventListener("click", (e) => { const b = e.target.closest(".fn-segmented-item"); if (b) pick(b); });
+    seg.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return; e.preventDefault();
+      const i = items.findIndex(isOn), n = items[(i + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length]; n.focus(); pick(n);
+    });
+    move(false); seg._move = move;
+  });
+  const reflow = () => document.querySelectorAll(".fn-segmented").forEach((s) => s._move(false));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  document.getElementById("pv-cur").addEventListener("pick", (e) => { cur = e.detail; document.getElementById("pv-rate").hidden = cur !== "USD"; fields.forEach(show); });
+  document.getElementById("pv-fmt").addEventListener("pick", (e) => { grouping = e.detail; fields.forEach(show); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!-- @dsCard group="Conversation" height=250 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .pv-cell { min-width: 0; }
+  .pv-label { margin: 0 0 10px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-note { grid-column: 1 / -1; margin: 2px 0 0; font: 400 12px/1.45 var(--font-sans); color: var(--fg-2); }
+  @media (max-width: 720px) { .pv { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-cell">
+    <p class="pv-label">Default · try it: type, or hold the mic</p>
+    <form class="fn-composer fn-glass" data-state="idle" data-live autocomplete="off">
+      <input class="fn-composer-input" type="text" aria-label="Message Finioo" placeholder="Ask Finioo… · hold ⌥ to speak">
+      <div class="fn-composer-wave" aria-hidden="true"><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><span class="fn-composer-wave-label">Listening…</span></div>
+      <button type="button" data-mic class="fn-iconbutton fn-iconbutton--listen" aria-label="Hold to speak (⌥)" aria-pressed="false"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button type="submit" data-send class="fn-iconbutton" aria-label="Send"><svg class="fn-ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="pv-cell">
+    <p class="pv-label">Focus · the ring wraps the whole field</p>
+    <form class="fn-composer fn-glass" data-state="idle" data-focused="true" autocomplete="off">
+      <input class="fn-composer-input" type="text" aria-label="Message Finioo (focus example)" placeholder="Ask Finioo… · hold ⌥ to speak" tabindex="-1">
+      <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-label="Hold to speak (⌥)" aria-pressed="false" tabindex="-1"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button type="button" class="fn-iconbutton" aria-label="Send" tabindex="-1"><svg class="fn-ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="pv-cell">
+    <p class="pv-label">Typing · send turns Ember</p>
+    <form class="fn-composer fn-glass" data-state="typing" autocomplete="off">
+      <input class="fn-composer-input" type="text" aria-label="Message Finioo (typing example)" value="What if churn drops to 2%?" tabindex="-1">
+      <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-label="Hold to speak (⌥)" aria-pressed="false" tabindex="-1"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button type="button" class="fn-iconbutton fn-iconbutton--primary" aria-label="Send" tabindex="-1"><svg class="fn-ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <div class="pv-cell">
+    <p class="pv-label">Listening · waveform, Ember mic with halo</p>
+    <form class="fn-composer fn-glass" data-state="listening" autocomplete="off">
+      <input class="fn-composer-input" type="text" aria-label="Message Finioo (listening example)" tabindex="-1">
+      <div class="fn-composer-wave" aria-hidden="true"><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><i class="fn-composer-bar"></i><span class="fn-composer-wave-label">Listening…</span></div>
+      <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-label="Release to send" aria-pressed="true" tabindex="-1"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button type="button" class="fn-iconbutton" aria-label="Send" tabindex="-1"><svg class="fn-ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </form>
+  </div>
+  <p class="pv-note" id="pv-status" aria-live="polite">Hold <kbd class="fn-keyhint-cap">⌥</kbd> anywhere, or press and hold the mic, to listen. Enter sends. Nothing is sent from this preview.</p>
+</div>
+<script>
+(() => {
+  const f = document.querySelector("[data-live]");
+  const inp = f.querySelector(".fn-composer-input"), send = f.querySelector("[data-send]"), mic = f.querySelector("[data-mic]");
+  const status = document.getElementById("pv-status"), base = status.innerHTML;
+  const sync = () => { const on = inp.value.trim().length > 0; send.classList.toggle("fn-iconbutton--primary", on); f.dataset.state = on ? "typing" : "idle"; };
+  inp.addEventListener("input", sync);
+  f.addEventListener("submit", (e) => { e.preventDefault(); if (!inp.value.trim()) return; status.textContent = "Sent: “" + inp.value.trim() + "”. In the product the glasses go to thinking."; inp.value = ""; sync(); });
+  let listening = false;
+  const listen = (on) => {
+    if (on === listening) return; listening = on;
+    f.dataset.state = on ? "listening" : (inp.value.trim() ? "typing" : "idle");
+    mic.setAttribute("aria-pressed", String(on));
+    mic.setAttribute("aria-label", on ? "Release to send" : "Hold to speak (⌥)");
+    if (on) status.textContent = "Listening… release to send."; else { status.innerHTML = base; inp.focus({ preventScroll: true }); }
+  };
+  mic.addEventListener("pointerdown", (e) => { mic.setPointerCapture(e.pointerId); listen(true); });
+  mic.addEventListener("pointerup", () => listen(false));
+  mic.addEventListener("pointercancel", () => listen(false));
+  mic.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); listen(true); } });
+  mic.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") listen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Alt" && !e.repeat) listen(true); });
+  document.addEventListener("keyup", (e) => { if (e.key === "Alt") listen(false); });
+  window.addEventListener("blur", () => listen(false));
+})();
+</script>
+</body>
+</html>

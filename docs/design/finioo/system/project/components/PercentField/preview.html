@@ -1,0 +1,308 @@
+<!-- @dsCard group="Inputs" height=450 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--page); }
+  .pv { padding: 20px 24px 24px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 18px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px 28px; align-items: start; }
+  .pv-label { margin: 0 0 2px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.4v.1"/></symbol></defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-card">
+    <div class="fn-formfield">
+      <p class="pv-label">Churn · compounds down</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="pf-churn">Churn</label><span class="fn-tag fn-tag--sm fn-tag--ai"><svg class="fn-tag-glyph" viewBox="24 30 192 100" aria-hidden="true"><circle cx="74" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="166" cy="80" r="40" fill="none" stroke="currentColor" stroke-width="16"/><circle cx="83" cy="81" r="14" fill="currentColor"/><circle cx="157" cy="81" r="14" fill="currentColor"/><rect class="fn-tag-bridge" x="103" y="71" width="34" height="17" rx="6"/></svg>AI-proposed</span></div>
+      <div class="fn-percentfield" data-rate="0.025" data-basis="month" data-kind="decay">
+        <div class="fn-numberfield"><input class="fn-numberfield-input" id="pf-churn" type="text" inputmode="decimal" autocomplete="off" value="2.5" aria-describedby="pf-churn-q"><span class="fn-numberfield-unit">%</span></div>
+        <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Churn basis"><button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="month">/ month</button><button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="year">/ year</button></div>
+        <p class="fn-percentfield-equiv" id="pf-churn-q" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Growth · compounds up</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="pf-grow">New-clinic growth</label></div>
+      <div class="fn-percentfield" data-rate="0.06" data-basis="month" data-kind="growth">
+        <div class="fn-numberfield"><input class="fn-numberfield-input" id="pf-grow" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="pf-grow-q"><span class="fn-numberfield-unit">%</span></div>
+        <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Growth basis"><button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="month">/ month</button><button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="year">/ year</button></div>
+        <p class="fn-percentfield-equiv" id="pf-grow-q" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Interest · simple, banks quote a year</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="pf-int">Term loan interest</label></div>
+      <div class="fn-percentfield" data-rate="0.115" data-basis="year" data-kind="simple">
+        <div class="fn-numberfield"><input class="fn-numberfield-input" id="pf-int" type="text" inputmode="decimal" autocomplete="off" value="11.5" aria-describedby="pf-int-q"><span class="fn-numberfield-unit">%</span></div>
+        <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Interest basis"><button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1" data-v="month">/ month</button><button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0" data-v="year">/ year</button></div>
+        <p class="fn-percentfield-equiv" id="pf-int-q" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="fn-formfield">
+      <p class="pv-label">Error</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="pf-bad">Churn</label></div>
+      <div class="fn-percentfield">
+        <div class="fn-numberfield"><input class="fn-numberfield-input" id="pf-bad" type="text" inputmode="decimal" autocomplete="off" value="120" aria-invalid="true" aria-describedby="pf-bad-e"><span class="fn-numberfield-unit">%</span></div>
+        <div class="fn-segmented fn-segmented--sm" role="radiogroup" aria-label="Churn basis"><button type="button" class="fn-segmented-item" role="radio" aria-checked="true" tabindex="0">/ month</button><button type="button" class="fn-segmented-item" role="radio" aria-checked="false" tabindex="-1">/ year</button></div>
+      </div>
+      <p class="fn-formfield-error" id="pf-bad-e"><svg class="fn-ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Enter 0–100%. A month can't lose more clinics than you have.</span></p>
+    </div>
+    <div class="fn-formfield" data-disabled="true">
+      <p class="pv-label">Disabled</p>
+      <div class="fn-formfield-head"><label class="fn-formfield-label" for="pf-vat">VAT on subscriptions</label></div>
+      <div class="fn-percentfield">
+        <div class="fn-numberfield"><input class="fn-numberfield-input" id="pf-vat" type="text" value="15" disabled><span class="fn-numberfield-unit">%</span></div>
+        <div class="fn-segmented fn-segmented--sm fn-segmented--off" role="radiogroup" aria-label="VAT basis"><button type="button" class="fn-segmented-item" role="radio" aria-checked="false" aria-disabled="true" tabindex="-1">/ month</button><button type="button" class="fn-segmented-item" role="radio" aria-checked="true" aria-disabled="true" tabindex="-1">flat</button></div>
+      </div>
+      <p class="fn-formfield-help">Set by Bangladesh VAT rules; an Estimate until a CA reviews it.</p>
+    </div>
+  </div>
+</div>
+<script data-fn-parse>
+/* fnParse · Finioo number parsing and formatting. Canonical source: system/src/js/parse-number.js.
+   Previews cannot import, so each preview that parses inlines a byte-identical copy of this file
+   in its own script element; assemble.py fails if a copy drifts (run it with --sync-parse to rewrite them).
+   No framework, no dependencies. Rules: project/numbers.md.
+
+   fnParse.parse(text, options?) reads what a founder types, pastes or says, and returns
+     { value, unit, currency, display, compact }, or null when the text holds no number.
+       value     the number in base units (38.5 lakh -> 3850000). Percentages keep their written value: "2.5%" -> 2.5.
+       unit      the scale or unit word that was written: "thousand" | "lakh" | "crore" | "million" | "billion"
+                 | "%" | "mo" | "x" | null.
+       currency  "BDT" (৳, Tk, BDT, taka, টাকা) | "USD" ($, US$, USD) | null.
+       display   the canonical full figure: "৳38,50,000", "$400,000", "2.5%", "−45.5".
+       compact   the short figure: "৳38.5 L", "$400K", "৳1.2 Cr", "2.5%".
+   It accepts:
+     Latin (0-9) and Bangla (০-৯) digits; any comma grouping (lakh 38,50,000 or million 3,850,000);
+     a leading or trailing currency (৳ $ Tk BDT USD টাকা); a scale word or suffix, with or without a space
+       (K thousand হাজার · L lakh lac লাখ লক্ষ · Cr crore কোটি · M mn million · B bn billion);
+     a unit (% percent শতাংশ · mo month months মাস · x ×);
+     negatives as -45.5, −45.5 or (45.5) in brackets.
+   options (all optional; they change display and compact only, never value):
+     grouping   "lakh" (1,00,000; the default for BDT and plain numbers) | "million" (100,000; the default for USD)
+     currency   the currency to show when the text names none: "BDT" | "USD" | null (default null)
+     digits     "latn" (default) | "beng" (Bangla digits, and লাখ / কোটি / হাজার in compact)
+     decimals   the maximum decimals to show (default 2; trailing zeros are dropped)
+     negative   "minus" (default, U+2212) | "bracket" (45.5) as in statements
+
+   Unit examples (each line is checked by hand against this file):
+     fnParse.parse("38.5 lakh")   -> { value: 3850000,  unit: "lakh",     currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("38.5L")       -> { value: 3850000,  unit: "lakh",     currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("৳38,50,000")  -> { value: 3850000,  unit: null,       currency: "BDT", display: "৳38,50,000",  compact: "৳38.5 L" }
+     fnParse.parse("3,850,000")   -> { value: 3850000,  unit: null,       currency: null,  display: "38,50,000",   compact: "38.5 L" }
+     fnParse.parse("3,850,000", { grouping: "million" })
+                                  -> { value: 3850000,  unit: null,       currency: null,  display: "3,850,000",   compact: "3.85M" }
+     fnParse.parse("2.5%")        -> { value: 2.5,      unit: "%",        currency: null,  display: "2.5%",        compact: "2.5%" }
+     fnParse.parse("$400K")       -> { value: 400000,   unit: "thousand", currency: "USD", display: "$400,000",    compact: "$400K" }
+     fnParse.parse("$400K", { grouping: "lakh" })
+                                  -> { value: 400000,   unit: "thousand", currency: "USD", display: "$4,00,000",   compact: "$4 L" }
+     fnParse.parse("1.2 Cr")      -> { value: 12000000, unit: "crore",    currency: null,  display: "1,20,00,000", compact: "1.2 Cr" }
+     fnParse.parse("১২ লাখ")       -> { value: 1200000,  unit: "lakh",     currency: null,  display: "12,00,000",   compact: "12 L" }
+     fnParse.parse("১২ লাখ", { digits: "beng" })
+                                  -> { value: 1200000,  unit: "lakh",     currency: null,  display: "১২,০০,০০০",   compact: "১২ লাখ" }
+     fnParse.parse("৩৮.৫ লাখ টাকা") -> { value: 3850000, unit: "lakh",     currency: "BDT", display: "৳38,50,000",  compact: "৳38.5 L" }
+     fnParse.parse("(45.5)")      -> { value: -45.5,    unit: null,       currency: null,  display: "−45.5",       compact: "−45.5" }
+     fnParse.parse("(45.5)", { negative: "bracket" })
+                                  -> { value: -45.5,    unit: null,       currency: null,  display: "(45.5)",      compact: "(45.5)" }
+     fnParse.parse("8.4 mo")      -> { value: 8.4,      unit: "mo",       currency: null,  display: "8.4 mo",      compact: "8.4 mo" }
+     fnParse.parse("1.25x")       -> { value: 1.25,     unit: "x",        currency: null,  display: "1.25×",       compact: "1.25×" }
+     fnParse.parse("about 52")    -> null   (words other than units are not guessed at; the field shows an error)
+     fnParse.parse("")            -> null
+
+   fnParse.format(value, options?) formats a number on its own, with the options above plus
+     unit       "%" | "mo" | "x" | null (appended as in display)
+     compact    true for the short form (৳38.5 L, $3.4M)
+       fnParse.format(156000, { currency: "BDT", compact: true })          -> "৳1.56 L"
+       fnParse.format(4200000000, { currency: "BDT" })                      -> "৳4,20,00,00,000"
+       fnParse.format(4200000000, { currency: "BDT", compact: true })       -> "৳420 Cr"
+       fnParse.format(3400000, { currency: "USD", grouping: "million", compact: true }) -> "$3.4M"
+       fnParse.format(26.18, { unit: "%", decimals: 1 })                    -> "26.2%"
+   fnParse.group(intDigits, grouping)  groups a string of digits: group("3850000", "lakh") -> "38,50,000".
+   fnParse.toBangla(text) / fnParse.toLatin(text)  swap digits only: toBangla("8.4") -> "৮.৪". */
+const fnParse = (() => {
+  "use strict";
+  const BANGLA = "০১২৩৪৫৬৭৮৯";
+  const toLatin = (s) => String(s).replace(/[০-৯]/g, (c) => String(BANGLA.indexOf(c)));
+  const toBangla = (s) => String(s).replace(/[0-9]/g, (c) => BANGLA[Number(c)]);
+  // Scale words: longest first so "lakh" wins over "l" and "mn" over "m".
+  const SCALES = [
+    [/^(thousand|হাজার|k)$/i, "thousand", 1e3],
+    [/^(lakhs?|lacs?|লাখ|লক্ষ|l)$/i, "lakh", 1e5],
+    [/^(crores?|cr|কোটি)$/i, "crore", 1e7],
+    [/^(million|mn|m)$/i, "million", 1e6],
+    [/^(billion|bn|b)$/i, "billion", 1e9],
+  ];
+  const UNITS = [
+    [/^(%|percent|pc|শতাংশ)$/i, "%"],
+    [/^(mo|mos|months?|মাস)$/i, "mo"],
+    [/^(x|×)$/i, "x"],
+  ];
+  const CURRENCIES = [
+    [/^(৳|tk\.?|bdt|taka|টাকা)$/i, "BDT"],
+    [/^(\$|us\$|usd|dollars?|ডলার)$/i, "USD"],
+  ];
+  const SYMBOL = { BDT: "৳", USD: "$" };
+  const SHORT = {
+    lakh: [[1e7, "Cr", "কোটি"], [1e5, "L", "লাখ"]],
+    million: [[1e9, "B", "B"], [1e6, "M", "M"], [1e3, "K", "K"]],
+  };
+
+  function group(digits, grouping = "lakh") {
+    if (digits.length <= 3) return digits;
+    if (grouping === "million") return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const head = digits.slice(0, -3), tail = digits.slice(-3);
+    return head.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + tail;
+  }
+
+  function fixed(n, decimals) {
+    const s = Math.abs(n).toFixed(decimals);
+    return decimals > 0 ? s.replace(/\.?0+$/, "") : s;
+  }
+
+  function format(value, opt = {}) {
+    const grouping = (opt.grouping || (opt.currency === "USD" ? "million" : "lakh")) === "million" ? "million" : "lakh";
+    const decimals = opt.decimals ?? 2, cur = opt.currency ? SYMBOL[opt.currency] || "" : "";
+    const neg = value < 0, abs = Math.abs(value);
+    let body;
+    if (opt.compact && !opt.unit) {
+      const step = SHORT[grouping].find(([size]) => abs >= size);
+      if (step) {
+        const n = fixed(abs / step[0], decimals);
+        const word = opt.digits === "beng" ? step[2] : step[1];
+        body = grouping === "lakh" || opt.digits === "beng" ? `${n} ${word}` : n + word;
+      }
+    }
+    if (body === undefined) {
+      const [int, dec] = fixed(abs, decimals).split(".");
+      body = group(int, grouping) + (dec ? "." + dec : "");
+    }
+    if (opt.unit === "%") body += "%";
+    else if (opt.unit === "mo") body += " mo";
+    else if (opt.unit === "x") body += "×";
+    if (opt.digits === "beng") body = toBangla(body);
+    body = cur + body;
+    if (!neg || abs === 0) return body;
+    return opt.negative === "bracket" ? `(${body})` : "−" + body;
+  }
+
+  function match(list, word) {
+    for (const row of list) if (row[0].test(word)) return row;
+    return null;
+  }
+
+  function parse(text, opt = {}) {
+    if (text === null || text === undefined) return null;
+    let s = toLatin(String(text)).trim().replace(/[   ]/g, " ");
+    if (!s) return null;
+    let neg = false;
+    const br = s.match(/^\((.*)\)$/);
+    if (br) { neg = true; s = br[1].trim(); }
+    s = s.replace(/^[−–-]\s*/, () => { neg = !neg; return ""; });
+    // Split into a number and the words around it: "৳ 38.5 lakh taka" -> ["৳", "38.5", "lakh", "taka"].
+    const m = s.match(/^(.*?)(\d[\d,]*(?:\.\d+)?|\.\d+)(.*)$/);
+    if (!m) return null;
+    const before = m[1].trim(), after = m[3].trim();
+    if (/\d/.test(after)) return null;
+    let currency = null, unit = null, scale = 1;
+    if (before) {
+      const c = match(CURRENCIES, before.replace(/\s+/g, ""));
+      if (!c) {
+        const inner = before.replace(/[−–-]$/, "").trim();
+        if (inner !== before && match(CURRENCIES, inner.replace(/\s+/g, ""))) { neg = !neg; currency = match(CURRENCIES, inner.replace(/\s+/g, ""))[1]; }
+        else return null;
+      } else currency = c[1];
+    }
+    const words = after.match(/[%×$৳]|[^\s%×$৳]+/g) || [];
+    for (const w of words) {
+      const sc = match(SCALES, w), un = match(UNITS, w), cu = match(CURRENCIES, w);
+      if (sc && scale === 1 && !unit) { unit = sc[1]; scale = sc[2]; }
+      else if (un && !unit) unit = un[1];
+      else if (cu && !currency) currency = cu[1];
+      else return null;
+    }
+    const raw = m[2].replace(/,/g, "");
+    let value = parseFloat(raw) * scale;
+    if (!isFinite(value)) return null;
+    value = Math.round(value * 1e6) / 1e6;
+    if (neg) value = -value;
+    const shown = { ...opt, currency: currency || opt.currency || null };
+    const tail = unit === "%" || unit === "mo" || unit === "x" ? unit : null;
+    return {
+      value, unit, currency,
+      display: format(value, { ...shown, unit: tail }),
+      compact: format(value, { ...shown, unit: tail, compact: true }),
+    };
+  }
+
+  return { parse, format, group, toBangla, toLatin };
+})();
+if (typeof module === "object" && module.exports) module.exports = fnParse;
+</script>
+<script>
+(() => {
+  "use strict";
+  // Rates are stored per month as a fraction. The basis only changes how they are shown and typed.
+  const toYear = { decay: (m) => 1 - Math.pow(1 - m, 12), growth: (m) => Math.pow(1 + m, 12) - 1, simple: (m) => m * 12 };
+  const toMonth = { decay: (y) => 1 - Math.pow(1 - y, 1 / 12), growth: (y) => Math.pow(1 + y, 1 / 12) - 1, simple: (y) => y / 12 };
+  const HOW = { decay: "compounded", growth: "compounded", simple: "simple" };
+  const pct = (f, d) => fnParse.format(f * 100, { unit: "%", decimals: d });
+  document.querySelectorAll(".fn-percentfield[data-rate]").forEach((pf) => {
+    const input = pf.querySelector("input"), equiv = pf.querySelector(".fn-percentfield-equiv"), kind = pf.dataset.kind;
+    // data-rate is what the founder typed, on the basis it was typed in.
+    let month = pf.dataset.basis === "year" ? toMonth[kind](Number(pf.dataset.rate)) : Number(pf.dataset.rate);
+    const paint = () => {
+      const yearly = pf.dataset.basis === "year";
+      const shown = yearly ? toYear[kind](month) : month, other = yearly ? month : toYear[kind](month);
+      input.value = (shown * 100).toFixed(yearly && kind !== "simple" ? 1 : shown * 100 < 1 ? 2 : 1).replace(/\.0$/, "");
+      equiv.innerHTML = "";
+      const b = document.createElement("b"); b.textContent = pct(other, other * 100 < 1 ? 2 : 1);
+      equiv.append("= ", b, yearly ? " a month, " : " a year, ", HOW[kind]);
+    };
+    const commit = () => {
+      const p = fnParse.parse(input.value);
+      if (!p || p.value < 0 || (kind === "decay" && p.value > 100)) { input.setAttribute("aria-invalid", "true"); return; }
+      input.removeAttribute("aria-invalid");
+      const f = p.value / 100;
+      month = pf.dataset.basis === "year" ? toMonth[kind](f) : f;
+      paint();
+    };
+    input.addEventListener("change", commit);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") commit(); });
+    pf.addEventListener("pick", (e) => { pf.dataset.basis = e.detail; paint(); });
+    paint();
+  });
+
+  // Segmented controls (same script as the SegmentedControl preview); "pick" bubbles to the field.
+  const isOn = (b) => b.getAttribute("aria-checked") === "true";
+  const off = (b) => b.getAttribute("aria-disabled") === "true";
+  document.querySelectorAll(".fn-segmented").forEach((seg) => {
+    const items = [...seg.querySelectorAll(".fn-segmented-item")];
+    const th = document.createElement("span"); th.className = "fn-segmented-thumb"; th.setAttribute("aria-hidden", "true"); seg.prepend(th);
+    const move = (anim) => {
+      const on = items.find(isOn); if (!anim) th.classList.add("fn-segmented-thumb--instant");
+      th.style.width = on.offsetWidth + "px"; th.style.transform = `translateX(${on.offsetLeft}px)`;
+      if (!anim) { void th.offsetWidth; th.classList.remove("fn-segmented-thumb--instant"); }
+    };
+    const pick = (b) => { if (off(b)) return; items.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; }); move(true); seg.dispatchEvent(new CustomEvent("pick", { detail: b.dataset.v, bubbles: true })); };
+    seg.addEventListener("click", (e) => { const b = e.target.closest(".fn-segmented-item"); if (b) pick(b); });
+    seg.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return; e.preventDefault();
+      const i = items.findIndex(isOn), n = items[(i + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length]; n.focus(); pick(n);
+    });
+    move(false); seg._move = move;
+  });
+  const reflow = () => document.querySelectorAll(".fn-segmented").forEach((s) => s._move(false));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+})();
+</script>
+</body>
+</html>

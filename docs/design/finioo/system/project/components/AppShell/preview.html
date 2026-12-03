@@ -1,0 +1,181 @@
+<!-- @dsCard group="Shell" height=520 -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 14px 20px 16px; display: grid; gap: 10px; }
+  .pv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-host { position: relative; overflow: hidden; border-radius: var(--radius-10); box-shadow: var(--shadow-md); }
+  .pv-screen { position: absolute; top: 0; left: 0; width: 1280px; height: 600px; transform-origin: 0 0; }
+  /* Panel content below is the consumer's (placeholder cards), not part of AppShell */
+  .pv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .pv-h2 { margin: 0; font: 700 26px/1.15 var(--font-display); letter-spacing: -0.024em; }
+  .pv-h2 small { font: 500 20px/1.15 var(--font-display); color: var(--fg-2); letter-spacing: -0.01em; }
+  .pv-sub { margin-top: 4px; font-size: 13px; color: var(--fg-2); }
+  .pv-kpis { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .pv-card { background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); padding: 13px 16px 14px; min-width: 0; }
+  .pv-k { font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-s { margin-top: 4px; font: 400 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+  .pv-fig { margin-top: 4px; font-size: 35px; line-height: 1.1; font-weight: 600; font-stretch: 82%; letter-spacing: -0.02em; color: var(--fig); }
+  .pv-fig.pv-hero { font-size: 66px; line-height: 1; font-weight: 600; font-stretch: 78%; letter-spacing: -0.035em; }
+  .pv-fig .pv-u { margin-left: 4px; font: 500 16px/1 var(--font-sans); letter-spacing: 0; color: var(--fg-2); }
+  .pv-fig .pv-c { font-family: var(--font-bn); font-weight: 500; font-stretch: 100%; }
+  .pv-chart { display: block; width: 100%; height: 150px; margin-top: 6px; }
+  .pv-chart .pv-g { stroke: var(--sep); }
+  .pv-chart .pv-l { fill: none; stroke: var(--chart-line); stroke-width: 2.25; stroke-linecap: round; }
+  .pv-chart .pv-z { fill: var(--surface); stroke: var(--risk); stroke-width: 2.5; }
+  .pv-chart text { fill: var(--fg-3); font: 11px var(--font-sans); }
+  .pv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pv-pos { color: var(--pos); font-weight: 600; }
+  .pv-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .pv-table th, .pv-table td { height: 34px; padding: 0 12px; text-align: right; white-space: nowrap; border-bottom: 0.5px solid var(--sep); }
+  .pv-table th:first-child, .pv-table td:first-child { text-align: left; color: var(--fg-2); }
+  .pv-table thead th { height: 44px; vertical-align: bottom; padding-bottom: 8px; border-bottom-color: var(--sep-strong); font: 500 17px/1.2 var(--font-fig); font-stretch: 84%; color: var(--fig); }
+  .pv-table thead th:first-child { font: 500 12px/1.2 var(--font-sans); color: var(--fg-3); }
+  .pv-table td:not(:first-child) { font-family: var(--font-fig); font-stretch: 86%; font-size: 14.5px; font-weight: 500; color: var(--fig); font-variant-numeric: tabular-nums lining-nums; }
+  .pv-table tr.pv-t td { font-weight: 700; }
+  .pv-table tr.pv-t td:first-child { color: var(--fg); font-weight: 600; }
+  .pv-table tr:last-child td { border-bottom: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-5"/><path d="M17.5 3.5l3 3-8 8H9.5v-3z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4M7.5 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></symbol>
+  </defs>
+</svg>
+<div class="fn pv">
+  <div class="pv-bar">
+    <span id="pv-about">The conversation is about</span>
+    <div class="fn-segmented fn-segmented--sm" role="group" aria-labelledby="pv-about" id="pv-topic">
+      <button type="button" class="fn-segmented-item" aria-pressed="true" data-v="runway">Runway</button>
+      <button type="button" class="fn-segmented-item" aria-pressed="false" data-v="churn">What if churn drops to 2%?</button>
+      <button type="button" class="fn-segmented-item" aria-pressed="false" data-v="stmt">Income statement</button>
+    </div>
+    <span>· the panel follows it.</span>
+  </div>
+
+  <div class="pv-host" id="pv-host">
+    <div class="pv-screen" id="pv-screen">
+      <div class="fn-appshell">
+        <aside class="fn-appshell-chat fn-glass" aria-label="Chat with Finioo">
+          <header class="fn-chatheader fn-glass">
+            <svg class="fn-glasses" id="sh-gl" viewBox="20 26 200 108" data-state="glance" aria-hidden="true"><g class="fn-glasses-frame"><circle class="fn-glasses-pulse" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse" cx="166" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="74" cy="80" r="40"/><circle class="fn-glasses-pulse fn-glasses-pulse--late" cx="166" cy="80" r="40"/><circle class="fn-glasses-ring" cx="74" cy="80" r="40"/><circle class="fn-glasses-ring" cx="166" cy="80" r="40"/><g class="fn-glasses-pupils"><circle class="fn-glasses-pupil" cx="83" cy="81" r="13"/><circle class="fn-glasses-pupil" cx="157" cy="81" r="13"/></g><path class="fn-glasses-smile" d="M60 86 Q74 66 88 86"/><path class="fn-glasses-smile" d="M152 86 Q166 66 180 86"/><rect class="fn-glasses-bridge" x="103" y="73" width="34" height="13" rx="5"/></g></svg>
+            <div class="fn-chatheader-who"><b class="fn-chatheader-name">Finioo</b><span class="fn-chatheader-status" id="sh-status" aria-live="polite">Looking at your numbers</span></div>
+            <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="New chat" aria-keyshortcuts="Meta+N"><svg class="fn-ic" aria-hidden="true"><use href="#i-compose"/></svg></button>
+          </header>
+          <div class="fn-appshell-msgs" id="sh-msgs">
+            <div class="fn-chatmessage fn-chatmessage--finioo"><p class="fn-chatmessage-text">Welcome back, Nadia. October actuals are in. Revenue ran 4% ahead of plan; churn rose to 3.5%.</p></div>
+            <div id="sh-turn"></div>
+          </div>
+          <form class="fn-composer fn-glass" autocomplete="off" onsubmit="return false">
+            <input class="fn-composer-input" type="text" aria-label="Message Finioo" placeholder="Ask Finioo… · hold ⌥ to speak">
+            <button type="button" class="fn-iconbutton fn-iconbutton--listen" aria-label="Hold to speak (⌥)" aria-pressed="false"><svg class="fn-ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+            <button type="submit" class="fn-iconbutton" aria-label="Send"><svg class="fn-ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+          </form>
+        </aside>
+        <main class="fn-appshell-panel" aria-label="Clinic SaaS panel">
+          <header class="fn-toolbar fn-glass">
+            <div class="fn-toolbar-title"><span class="fn-toolbar-name">Clinic SaaS</span><span class="fn-tag fn-tag--neutral">Example model</span></div>
+            <div class="fn-tabs fn-segmented fn-segmented--sm" role="tablist" aria-label="Model tabs" id="sh-tabs">
+              <button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="true" data-v="runway" aria-keyshortcuts="G H">Home</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G B">Build</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" data-v="stmt" aria-keyshortcuts="G R">Results</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" data-v="churn" aria-keyshortcuts="G S">Scenarios</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G F">Funding</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G O">Outputs</button><button type="button" class="fn-segmented-item fn-tabs-tab" role="tab" aria-selected="false" tabindex="-1" aria-keyshortcuts="G Y">History</button>
+            </div>
+            <div class="fn-toolbar-actions">
+              <button type="button" class="fn-iconbutton fn-iconbutton--plain" aria-label="Search or ask" aria-keyshortcuts="Meta+K"><svg class="fn-ic" aria-hidden="true"><use href="#i-search"/></svg><span class="fn-keyhint" aria-hidden="true">⌘K</span></button>
+              <button type="button" class="fn-button fn-button--ghost"><svg class="fn-ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+            </div>
+          </header>
+          <div class="fn-appshell-content" id="sh-content" role="tabpanel"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+
+<template id="v-runway">
+  <div class="pv-head"><div><h2 class="pv-h2">Good to see you, Nadia</h2><div class="pv-sub">Last visit 20/09/2026 · October actuals in</div></div></div>
+  <div class="pv-kpis">
+    <div class="pv-card"><div class="pv-k">Runway</div><div class="pv-fig pv-hero fn-num">8.4<span class="pv-u">months</span></div><div class="pv-s">Cash-zero Jun 2027 · ▼0.6 vs last visit</div></div>
+    <div class="pv-card"><div class="pv-k">MRR</div><div class="pv-fig fn-num"><span class="pv-c">৳</span>1.56<span class="pv-u">L</span></div><div class="pv-s"><span class="pv-pos">▲8%</span> vs last visit</div></div>
+    <div class="pv-card"><div class="pv-k">Churn</div><div class="pv-fig fn-num">3.5<span class="pv-u">%</span></div><div class="pv-s">▲1.5 pts vs plan 2.0%</div></div>
+  </div>
+  <div class="pv-card"><div class="pv-k">Cash in the bank · ৳ lakh · example data</div>
+    <svg class="pv-chart" viewBox="0 0 800 150" preserveAspectRatio="none" role="img" aria-label="Cash falls from ৳38.5 lakh in October 2026 to zero in June 2027">
+      <line class="pv-g" x1="0" y1="20" x2="800" y2="20"/><line class="pv-g" x1="0" y1="75" x2="800" y2="75"/><line class="pv-g" x1="0" y1="130" x2="800" y2="130"/>
+      <path class="pv-l" d="M10 22 C 200 40, 420 70, 560 100 S 700 125, 740 130"/><circle class="pv-z" cx="740" cy="130" r="5"/>
+    </svg>
+  </div>
+</template>
+<template id="v-churn">
+  <div class="pv-head"><div><h2 class="pv-h2">Churn 2.0% <small>· scenario beside your base case</small></h2><div class="pv-sub">Each 0.5 pt of churn is worth about 0.4 months of runway</div></div></div>
+  <div class="pv-two">
+    <div class="pv-card"><div class="pv-k">Base case · churn 3.5%</div><div class="pv-fig fn-num">8.4<span class="pv-u">months</span></div><div class="pv-s">Cash-zero Jun 2027</div></div>
+    <div class="pv-card"><div class="pv-k">Scenario · churn 2.0%</div><div class="pv-fig pv-hero fn-num">9.6<span class="pv-u">months</span></div><div class="pv-s"><span class="pv-pos">▲1.2 mo</span> · clears the 9-month safe line</div></div>
+  </div>
+</template>
+<template id="v-stmt">
+  <div class="pv-head"><div><h2 class="pv-h2">Income statement <small>· ৳ lakh · fiscal year Jul–Jun</small></h2><div class="pv-sub">Clinic SaaS · Example model · Updated 21/10/2026</div></div></div>
+  <div class="pv-card" style="padding: 4px 6px 6px">
+    <table class="pv-table">
+      <thead><tr><th scope="col">৳ lakh</th><th scope="col">FY27</th><th scope="col">FY28</th><th scope="col">FY29</th></tr></thead>
+      <tbody>
+        <tr><td>Revenue</td><td>24.6</td><td>58.0</td><td>131.0</td></tr>
+        <tr class="pv-t"><td>Gross profit</td><td>19.2</td><td>45.8</td><td>104.8</td></tr>
+        <tr class="pv-t"><td>EBITDA</td><td>(44.1)</td><td>(40.2)</td><td>(7.2)</td></tr>
+        <tr class="pv-t"><td>Net profit</td><td>(45.5)</td><td>(42.4)</td><td>(10.4)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
+<script>
+(() => {
+  const host = document.getElementById("pv-host"), screen = document.getElementById("pv-screen");
+  const fit = () => { const s = Math.min(1, host.clientWidth / 1280); screen.style.transform = `scale(${s})`; host.style.height = 600 * s + "px"; };
+  new ResizeObserver(fit).observe(host); fit();
+
+  const TURNS = {
+    runway: ["How long does my cash last?", "Runway is 8.4 months: cash runs out in June 2027. That's 0.6 short of your 9-month safe line."],
+    churn: ["What if churn drops to 2%?", "Runway goes from 8.4 to 9.6 months. I opened it as a scenario next to your base case."],
+    stmt: ["Show me the income statement.", "Here it is, fiscal year Jul–Jun. The net loss narrows from 45.5 to 10.4 lakh by FY29."],
+  };
+  const gl = document.getElementById("sh-gl"), status = document.getElementById("sh-status");
+  const turn = document.getElementById("sh-turn"), content = document.getElementById("sh-content");
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mascot = (s, txt) => { gl.dataset.state = "idle"; requestAnimationFrame(() => requestAnimationFrame(() => { gl.dataset.state = s; })); status.textContent = txt; };
+  let timer;
+  function show(v, instant) {
+    document.querySelectorAll("#pv-topic button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    document.querySelectorAll("#sh-tabs .fn-tabs-tab").forEach((t) => { const on = t.dataset.v === v; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    const [you, fin] = TURNS[v];
+    turn.innerHTML = `<div class="fn-chatmessage fn-chatmessage--founder"><p class="fn-chatmessage-text"></p></div>`;
+    turn.querySelector("p").textContent = you;
+    const answer = () => {
+      const m = document.createElement("div"); m.className = "fn-chatmessage fn-chatmessage--finioo";
+      m.innerHTML = '<p class="fn-chatmessage-text"></p>'; m.firstChild.textContent = fin; turn.appendChild(m);
+      const view = document.createElement("div"); view.className = "fn-appshell-view";
+      view.appendChild(document.getElementById("v-" + v).content.cloneNode(true));
+      content.replaceChildren(view);
+      mascot("glance", "Looking at your numbers");
+    };
+    clearTimeout(timer);
+    if (instant || reduced()) { answer(); return; }
+    mascot("thinking", "Thinking…");
+    timer = setTimeout(answer, 650);
+  }
+  document.getElementById("pv-topic").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+  document.getElementById("sh-tabs").addEventListener("click", (e) => { const t = e.target.closest("[data-v]"); if (t) show(t.dataset.v); });
+  show("runway", true);
+})();
+</script>
+</body>
+</html>

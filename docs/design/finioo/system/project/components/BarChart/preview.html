@@ -1,0 +1,40 @@
+<!-- @dsCard group="Charts" height=400 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarChart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+  /* Preview scaffolding only. Component styles come from bundle.css. */
+  html, body { margin: 0; }
+  body { background: var(--canvas); }
+  .pv { padding: 20px 24px 28px; display: grid; gap: 22px; }
+  .pv-label { margin: 0 0 8px; font: 600 11.5px/1.3 var(--font-sans); color: var(--fg-2); }
+  .pv-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pv-note { margin: 0; font: 400 12px/1.4 var(--font-sans); color: var(--fg-2); }
+</style>
+</head>
+<body>
+<div class="fn pv">
+  <section>
+    <div class="pv-bar" style="margin-bottom:8px">
+      <p class="pv-label" style="margin:0">DSCR, Y1–Y10 · bars grow on mount, failing years in risk with their values</p>
+      <button type="button" class="fn-button" id="bc-replay"><svg class="fn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Replay</button>
+    </div>
+    <div class="fn-barchart" id="bc-1">
+      <div class="fn-barchart-head"><h3>Debt service coverage ratio (DSCR)</h3><div class="fn-barchart-meta"><span class="fn-tag fn-tag--forecast">Forecast</span><span>Cash available ÷ debt due</span></div></div>
+      <svg class="fn-barchart-svg" viewBox="0 0 816 214" role="img" aria-labelledby="bc-sum-1"><rect class="fn-barchart-band" x="34" y="2" width="272.8" height="186" rx="8"></rect><text class="fn-barchart-bandl" x="44" y="18">Below the bank's minimum · Y1–Y4</text><line class="fn-barchart-grid" x1="34" x2="716" y1="188" y2="188"></line><text class="fn-barchart-ax" x="26" y="192" text-anchor="end">0.0</text><line class="fn-barchart-grid" x1="34" x2="716" y1="148.5" y2="148.5"></line><text class="fn-barchart-ax" x="26" y="152.5" text-anchor="end">0.5</text><line class="fn-barchart-grid" x1="34" x2="716" y1="109" y2="109"></line><text class="fn-barchart-ax" x="26" y="113" text-anchor="end">1.0</text><line class="fn-barchart-grid" x1="34" x2="716" y1="69.5" y2="69.5"></line><text class="fn-barchart-ax" x="26" y="73.5" text-anchor="end">1.5</text><line class="fn-barchart-grid" x1="34" x2="716" y1="30" y2="30"></line><text class="fn-barchart-ax" x="26" y="34" text-anchor="end">2.0</text><path class="fn-barchart-bar" data-fail style="--i:0" d="M51,188V141Q51,139 53,139H83.2Q85.2,139 85.2,141V188Z"/><text class="fn-barchart-ax" x="68.1" y="207" text-anchor="middle">Y1</text><path class="fn-barchart-bar" data-fail style="--i:1" d="M119.3,188V120.5Q119.3,118.5 121.3,118.5H151.3Q153.3,118.5 153.3,120.5V188Z"/><text class="fn-barchart-ax" x="136.3" y="207" text-anchor="middle">Y2</text><path class="fn-barchart-bar" data-fail style="--i:2" d="M187.5,188V107.8Q187.5,105.8 189.5,105.8H219.6Q221.6,105.8 221.6,107.8V188Z"/><text class="fn-barchart-ax" x="204.5" y="207" text-anchor="middle">Y3</text><path class="fn-barchart-bar" data-fail style="--i:3" d="M255.7,188V96.8Q255.7,94.8 257.7,94.8H287.8Q289.8,94.8 289.8,96.8V188Z"/><text class="fn-barchart-ax" x="272.7" y="207" text-anchor="middle">Y4</text><path class="fn-barchart-bar" style="--i:4" d="M323.9,188V86.5Q323.9,84.5 325.9,84.5H356Q358,84.5 358,86.5V188Z"/><text class="fn-barchart-ax" x="340.9" y="207" text-anchor="middle">Y5</text><path class="fn-barchart-bar" style="--i:5" d="M392.1,188V77.8Q392.1,75.8 394.1,75.8H424.2Q426.2,75.8 426.2,77.8V188Z"/><text class="fn-barchart-ax" x="409.1" y="207" text-anchor="middle">Y6</text><path class="fn-barchart-bar" style="--i:6" d="M460.3,188V70.7Q460.3,68.7 462.3,68.7H492.4Q494.4,68.7 494.4,70.7V188Z"/><text class="fn-barchart-ax" x="477.3" y="207" text-anchor="middle">Y7</text><path class="fn-barchart-bar" style="--i:7" d="M528.5,188V65.2Q528.5,63.2 530.5,63.2H560.6Q562.6,63.2 562.6,65.2V188Z"/><text class="fn-barchart-ax" x="545.5" y="207" text-anchor="middle">Y8</text><path class="fn-barchart-bar" style="--i:8" d="M596.6,188V61.2Q596.6,59.2 598.6,59.2H628.8Q630.8,59.2 630.8,61.2V188Z"/><text class="fn-barchart-ax" x="613.7" y="207" text-anchor="middle">Y9</text><path class="fn-barchart-bar" style="--i:9" d="M664.9,188V56.5Q664.9,54.5 666.9,54.5H697Q699,54.5 699,56.5V188Z"/><text class="fn-barchart-ax" x="681.9" y="207" text-anchor="middle">Y10</text><line class="fn-barchart-min" x1="34" x2="720" y1="89.3" y2="89.3"></line><g class="fn-barchart-vals"><text class="fn-barchart-lbl" data-num="" x="68.1" y="156" text-anchor="middle" data-in="">0.62</text><text class="fn-barchart-lbl" data-num="" x="136.3" y="135.5" text-anchor="middle" data-in="">0.88</text><text class="fn-barchart-lbl" data-num="" x="204.5" y="122.8" text-anchor="middle" data-in="">1.04</text><text class="fn-barchart-lbl" data-num="" x="272.7" y="111.8" text-anchor="middle" data-in="">1.18</text><text class="fn-barchart-lbl" data-num="" x="340.9" y="76.5" text-anchor="middle">1.31</text><text class="fn-barchart-lbl" data-num="" x="409.1" y="67.8" text-anchor="middle">1.42</text><text class="fn-barchart-lbl" data-num="" x="477.3" y="60.7" text-anchor="middle">1.51</text><text class="fn-barchart-lbl" data-num="" x="545.5" y="55.2" text-anchor="middle">1.58</text><text class="fn-barchart-lbl" data-num="" x="613.7" y="51.2" text-anchor="middle">1.63</text><text class="fn-barchart-lbl" data-num="" x="681.9" y="46.5" text-anchor="middle">1.69</text><text class="fn-barchart-lbl" x="728" y="86.3">Bank minimum</text><text class="fn-barchart-lbl" data-tone="muted" data-num="" x="728" y="102.3">1.25</text></g></svg>
+      <p class="fn-barchart-summary" id="bc-sum-1">DSCR is below the bank's 1.25 minimum in Y1–Y4 (0.62, 0.88, 1.04, 1.18). It passes from Y5 (1.31) and reaches 1.69 in Y10.</p>
+    </div>
+  </section>
+</div>
+<script>
+const fnReplay = (root) => { if (!root.getAnimations) return; root.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); }); };
+document.getElementById("bc-replay").addEventListener("click", () => fnReplay(document.getElementById("bc-1")));
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+/* Finioo components · 30 · AI & conversation
+   Glasses, ChatMessage, Composer, ChangeCard, ProposedValueCard, RecommendationCard,
+   ChatHeader, AppShell, EmptyState, VoiceOverlay.
+   Source of truth: 05-direction-b-plus.html (B10, all five grafts on). Tokens only.
+   States live in data-* attributes, variants in --modifiers. */
+
+/* Composes the Actions group: buttons are .fn-button (10-actions.css), icon buttons .fn-iconbutton,
+   the AI-proposed tag .fn-tag.fn-tag--ai, key chips .fn-keyhint / .fn-keyhint-cap, panel chrome .fn-toolbar + .fn-tabs.
+   Rolling digits and word cross-fades use the base .fn-roll / .fn-word (00-base.css, src/js/roll.js). */
+
+/* =====================================================================
+   Glasses · the in-app mascot (brand-kit geometry, no ears)
+   ===================================================================== */
+.fn-glasses { display: block; width: var(--fn-glasses-size, 46px); height: auto; overflow: visible; color: var(--fg); flex: none; }
+.fn-glasses--sm { --fn-glasses-size: 28px; }
+.fn-glasses--lg { --fn-glasses-size: 88px; }
+.fn-glasses--orb { --fn-glasses-size: 104px; }
+.fn-glasses-ring { fill: none; stroke: currentColor; stroke-width: 13; }
+.fn-glasses-bridge { fill: var(--ember); }
+.fn-glasses-pulse { fill: none; stroke: var(--ember); stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fn-glasses-pupils { transition: transform 380ms var(--ease-spring); }
+.fn-glasses-pupil { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform 300ms var(--ease-spring), opacity 160ms; }
+.fn-glasses-smile { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; opacity: 0; transition: opacity 160ms; }
+.fn-glasses-frame { transform-box: view-box; transform-origin: 120px 70px; }
+.fn-glasses[data-state="idle"] .fn-glasses-pupil { animation: fn-glasses-blink 4.4s infinite; }
+.fn-glasses[data-state="glance"] .fn-glasses-pupils { transform: translate(11px, 3px); }
+.fn-glasses[data-state="glance"] .fn-glasses-pupil { animation: fn-glasses-blink 4.4s 1s infinite; }
+.fn-glasses[data-state="thinking"] .fn-glasses-pupils { animation: fn-glasses-think 2.6s ease-in-out infinite; }
+.fn-glasses[data-state="thinking"] .fn-glasses-pupil { transform: scaleY(0.42); }
+.fn-glasses[data-state="listening"] .fn-glasses-pulse { animation: fn-glasses-ring 1.6s ease-out infinite; }
+.fn-glasses[data-state="listening"] .fn-glasses-pulse--late { animation-delay: 0.8s; }
+.fn-glasses[data-state="alert"] .fn-glasses-pupil { transform: scale(1.45); }
+.fn-glasses[data-state="alert"] .fn-glasses-frame { animation: fn-glasses-hop 520ms cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
+.fn-glasses[data-state="done"] .fn-glasses-pupil { opacity: 0; }
+.fn-glasses[data-state="done"] .fn-glasses-smile { opacity: 1; }
+.fn-glasses[data-state="done"] .fn-glasses-frame { animation: fn-glasses-hop 620ms cubic-bezier(0.3, 0.7, 0.4, 1) 2; }
+@keyframes fn-glasses-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(0.08); } }
+@keyframes fn-glasses-think { 0%, 100% { transform: translate(-8px, -7px); } 50% { transform: translate(7px, -8px); } }
+@keyframes fn-glasses-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes fn-glasses-hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-8px); } 65% { transform: translateY(1px); } }
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing pulses: listening keeps one still Ember ring so the state is still visible */
+  .fn-glasses[data-state="listening"] .fn-glasses-pulse:not(.fn-glasses-pulse--late) { opacity: 0.7; transform: scale(1.18); }
+}
+
+/* =====================================================================
+   ChatMessage · Finioo's message (no bubble) and the founder's bubble
+   ===================================================================== */
+.fn-chatmessage { margin: 0 0 var(--space-14); font: 400 14px/1.5 var(--font-sans); color: var(--fg); overflow-wrap: anywhere; }
+.fn-chatmessage--finioo { padding-right: var(--space-18); max-width: 68ch; }
+.fn-chatmessage--founder { margin-left: auto; width: fit-content; max-width: 84%; padding: 8px 13px; background: var(--bubble); border-radius: var(--radius-18) var(--radius-18) var(--radius-6) var(--radius-18); box-shadow: var(--shadow-sm); }
+.fn-chatmessage[lang="bn"] { font-family: var(--font-bn); font-size: 15px; line-height: 1.65; }
+.fn-chatmessage-text { margin: 0; }
+.fn-chatmessage-meta { display: block; margin-bottom: var(--space-4); font: 500 11px/1.2 var(--font-sans); letter-spacing: 0.01em; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.fn-chatmessage--founder .fn-chatmessage-meta { text-align: right; }
+.fn-chatmessage-slot { margin-top: var(--space-10); }
+.fn-chatmessage-slot > * { margin-bottom: 0; }
+.fn-chatmessage-fig { font-family: var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; font-weight: 600; color: var(--fig); }
+.fn-chatmessage[lang="bn"] .fn-chatmessage-fig, .fn-chatmessage-fig:lang(bn) { font-family: var(--font-bn); font-stretch: 100%; }
+
+/* =====================================================================
+   Composer · "Ask Finioo… · hold ⌥ to speak"
+   ===================================================================== */
+.fn-composer { --g: var(--pop); --gs: var(--pop-solid); --gb: 24px; position: relative; display: flex; align-items: center; gap: var(--space-6); padding: 7px 7px 7px var(--space-14); border-radius: var(--radius-16); box-shadow: var(--shadow-md); transition: box-shadow var(--duration-fade); }
+.fn-composer:focus-within, .fn-composer[data-focused="true"] { box-shadow: var(--shadow-md), 0 0 0 2px var(--focus); }
+.fn-composer-input { flex: 1; min-width: 0; height: 30px; padding: 0; border: 0; background: transparent; color: var(--fg); font: 400 14px/1.4 var(--font-sans); outline: none; }
+.fn-composer .fn-composer-input:focus-visible { outline: none; }
+.fn-composer-input::placeholder { color: var(--fg-3); opacity: 1; }
+.fn-composer-wave { display: none; flex: 1; align-items: center; gap: 3px; height: 30px; font-size: 13px; color: var(--fg-2); }
+.fn-composer-bar { width: 3px; height: 14px; border-radius: var(--radius-2); background: var(--fg); animation: fn-composer-wave 0.9s ease-in-out infinite; }
+.fn-composer-bar:nth-child(2) { animation-delay: 0.12s; }
+.fn-composer-bar:nth-child(3) { animation-delay: 0.24s; }
+.fn-composer-bar:nth-child(4) { animation-delay: 0.36s; }
+.fn-composer-bar:nth-child(5) { animation-delay: 0.48s; }
+.fn-composer-wave-label { margin-left: var(--space-8); }
+.fn-composer[data-state="listening"] .fn-composer-input { display: none; }
+.fn-composer[data-state="listening"] .fn-composer-wave { display: flex; }
+@keyframes fn-composer-wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .fn-composer-bar:nth-child(odd) { transform: scaleY(0.5); }
+}
+
+/* =====================================================================
+   ChangeCard · every change ends here, with Undo
+   ===================================================================== */
+.fn-changecard { padding: var(--space-14); background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); }
+.fn-changecard-head { display: flex; align-items: center; gap: 9px; }
+.fn-changecard-ok { flex: none; width: 22px; height: 22px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--fill); color: var(--pos); transition: color 0.3s; }
+.fn-changecard-ok .fn-ic { width: 13px; height: 13px; }
+.fn-changecard-title { flex: 1; min-width: 0; font: 600 14px/1.3 var(--font-sans); }
+.fn-changecard-time { font: 400 11.5px/1.2 var(--font-sans); color: var(--fg-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fn-changecard-by { display: flex; align-items: center; gap: 5px; margin: 3px 0 0 31px; font: 400 12px/1.35 var(--font-sans); color: var(--fg-2); }
+.fn-changecard-by b { color: var(--fg); font-weight: 600; }
+.fn-changecard-by .fn-ic { width: 13px; height: 13px; }
+.fn-changecard-rows { list-style: none; margin: var(--space-10) 0 0; padding: 0; border-radius: var(--radius-10); background: var(--fill-2); }
+.fn-changecard-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-10); padding: 8px 11px; font-size: 13px; line-height: 1.4; transition: opacity 0.3s; }
+.fn-changecard-row + .fn-changecard-row { border-top: 0.5px solid var(--sep); }
+.fn-changecard-label { color: var(--fg-2); }
+.fn-changecard-value { font-family: var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums lining-nums; font-size: 14px; font-weight: 600; color: var(--fig); white-space: nowrap; }
+.fn-changecard-arrow { font-family: var(--font-sans); font-weight: 400; color: var(--fg-2); margin: 0 0.15em; }
+.fn-changecard[data-undone="true"] .fn-changecard-ok { color: var(--fg-3); }
+.fn-changecard[data-undone="true"] .fn-changecard-row { opacity: 0.5; }
+.fn-changecard[data-undone="true"] .fn-changecard-value { text-decoration: line-through; text-decoration-color: var(--fg-3); }
+.fn-changecard-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); flex-wrap: wrap; margin-top: var(--space-12); }
+.fn-changecard-note { font-size: 12px; line-height: 1.35; color: var(--fg-3); }
+
+/* =====================================================================
+   ProposedValueCard · a value the AI researched, with source and range
+   ===================================================================== */
+.fn-proposedvaluecard { padding: var(--space-14); background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); }
+.fn-proposedvaluecard-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.fn-proposedvaluecard-label { font-size: 12px; color: var(--fg-2); }
+.fn-proposedvaluecard-value { display: flex; align-items: baseline; gap: var(--space-6); margin: var(--space-10) 0 2px; }
+.fn-proposedvaluecard-fig { font-family: var(--font-fig); font-size: 38px; line-height: 1.1; font-weight: 500; font-stretch: 80%; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); }
+.fn-proposedvaluecard-unit { font: 500 14px/1.2 var(--font-sans); color: var(--fg-2); }
+.fn-proposedvaluecard-range { --fn-proposedvaluecard-lo: 14.29%; --fn-proposedvaluecard-hi: 85.71%; --fn-proposedvaluecard-at: 42.86%; position: relative; height: 34px; margin: 6px 2px 2px; }
+.fn-proposedvaluecard-track { position: absolute; top: 9px; left: 0; right: 0; height: 4px; border-radius: var(--radius-2); background: var(--fill); }
+.fn-proposedvaluecard-band { position: absolute; top: 9px; left: var(--fn-proposedvaluecard-lo); width: calc(var(--fn-proposedvaluecard-hi) - var(--fn-proposedvaluecard-lo)); height: 4px; border-radius: var(--radius-2); background: var(--fg-3); }
+.fn-proposedvaluecard-dot { position: absolute; top: 4px; left: var(--fn-proposedvaluecard-at); width: 14px; height: 14px; margin-left: -7px; border-radius: var(--radius-pill); background: var(--surface); box-shadow: inset 0 0 0 3.5px var(--fg), var(--shadow-sm); transition: left var(--duration-spring) var(--spring); }
+.fn-proposedvaluecard-lo, .fn-proposedvaluecard-hi { position: absolute; top: 20px; transform: translateX(-50%); font: 500 11px/1.2 var(--font-sans); font-variant-numeric: tabular-nums lining-nums; color: var(--fg-3); white-space: nowrap; }
+.fn-proposedvaluecard-lo { left: var(--fn-proposedvaluecard-lo); }
+.fn-proposedvaluecard-hi { left: var(--fn-proposedvaluecard-hi); }
+.fn-proposedvaluecard-src { margin: 4px 0 var(--space-12); font-size: 12px; line-height: 1.45; color: var(--fg-2); }
+.fn-proposedvaluecard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.fn-proposedvaluecard-accepted { display: none; align-items: center; gap: var(--space-8); font-size: 13px; line-height: 1.35; }
+.fn-proposedvaluecard-ok { flex: none; width: 20px; height: 20px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--fill); color: var(--pos); }
+.fn-proposedvaluecard-ok .fn-ic { width: 13px; height: 13px; }
+.fn-proposedvaluecard[data-state="accepted"] .fn-proposedvaluecard-actions { display: none; }
+.fn-proposedvaluecard[data-state="accepted"] .fn-proposedvaluecard-accepted { display: flex; }
+
+/* =====================================================================
+   RecommendationCard · advice with its impact already computed
+   ===================================================================== */
+.fn-recommendationcard { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-14) var(--space-16); background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); transition: box-shadow 0.25s ease; }
+.fn-recommendationcard:hover { box-shadow: var(--shadow-md); }
+.fn-recommendationcard-title { margin: 0; font: 600 15px/1.25 var(--font-sans); letter-spacing: -0.005em; text-wrap: balance; }
+.fn-recommendationcard-impact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-6); margin-top: var(--space-6); }
+.fn-recommendationcard-fig { font-family: var(--font-fig); font-size: 27px; line-height: 1.1; font-weight: 500; font-stretch: 84%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); white-space: nowrap; }
+.fn-recommendationcard-cur { font-family: var(--font-bn); font-stretch: 100%; font-weight: 500; letter-spacing: 0; margin-right: 1px; }
+.fn-recommendationcard-unit { font: 500 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-recommendationcard-reason { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--fg-2); }
+.fn-recommendationcard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-10); }
+.fn-recommendationcard-applied { display: none; align-items: center; gap: var(--space-6); font-size: 13px; color: var(--fg); }
+.fn-recommendationcard-applied .fn-ic { width: 14px; height: 14px; color: var(--pos); }
+.fn-recommendationcard[data-state="applied"] .fn-recommendationcard-actions > .fn-button,
+.fn-recommendationcard-item[data-state="applied"] > .fn-button { display: none; }
+.fn-recommendationcard[data-state="applied"] .fn-recommendationcard-applied,
+.fn-recommendationcard-item[data-state="applied"] .fn-recommendationcard-applied { display: inline-flex; }
+/* Compact list of three, inside one card */
+.fn-recommendationcard-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--radius-14); box-shadow: var(--shadow-sm); overflow: hidden; }
+.fn-recommendationcard-item { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--space-4) var(--space-12); align-items: start; padding: var(--space-14) var(--space-16); transition: background-color 0.15s; }
+.fn-recommendationcard-item + .fn-recommendationcard-item::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: 0.5px; background: var(--sep); }
+.fn-recommendationcard-item[aria-current="true"] { background: var(--ember-soft); }
+.fn-recommendationcard-n { width: 22px; height: 22px; margin-top: 1px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--fill); font: 600 12px/1 var(--font-fig); font-stretch: 84%; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.fn-recommendationcard-item .fn-recommendationcard-title { font-size: 14px; }
+.fn-recommendationcard-item .fn-recommendationcard-reason { margin-top: 3px; }
+.fn-recommendationcard-item > .fn-button { margin-top: 1px; }
+.fn-recommendationcard-item .fn-recommendationcard-applied { margin-top: 5px; }
+.fn-recommendationcard-inline { font-family: var(--font-fig); font-stretch: 84%; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; color: var(--fg); white-space: nowrap; }
+.fn-recommendationcard-inline .fn-recommendationcard-cur { font-weight: 600; }
+
+/* =====================================================================
+   ChatHeader · glasses, name, status, on toolbar material
+   ===================================================================== */
+.fn-chatheader { --g: var(--toolbar); --gs: var(--toolbar-solid); --gb: 20px; display: flex; align-items: center; gap: 11px; height: 60px; padding: 0 var(--space-12) 0 var(--space-16); border-bottom: 0.5px solid var(--sep); }
+.fn-chatheader-who { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.fn-chatheader-name { font: 600 14px/1.2 var(--font-sans); color: var(--fg); }
+.fn-chatheader-status { font: 400 12px/1.2 var(--font-sans); color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--duration-fade); }
+
+/* =====================================================================
+   AppShell · chat column (material) + panel (canvas) with toolbar
+   ===================================================================== */
+.fn-appshell { position: relative; display: grid; grid-template-columns: var(--fn-appshell-chat, 372px) minmax(0, 1fr); height: 100%; min-height: 0; overflow: hidden; background: var(--page); color: var(--fg); }
+.fn-appshell-chat { --g: var(--material); --gs: var(--material-solid); --gb: 40px; position: relative; min-width: 0; overflow: hidden; isolation: isolate; border-right: 0.5px solid var(--sep); }
+.fn-appshell-chat > .fn-chatheader { position: absolute; top: 0; left: 0; right: 0; z-index: 4; }
+.fn-appshell-msgs { position: absolute; inset: 0; overflow-y: auto; padding: 76px var(--space-18) 112px; scrollbar-width: thin; scrollbar-color: var(--fill-press) transparent; }
+.fn-appshell-chat > .fn-composer { position: absolute; left: var(--space-12); right: var(--space-12); bottom: var(--space-12); z-index: 4; }
+.fn-appshell-panel { position: relative; min-width: 0; overflow: hidden; background: var(--canvas); }
+.fn-appshell-panel > .fn-toolbar { position: absolute; top: 0; left: 0; right: 0; }
+.fn-appshell-content { position: absolute; inset: 0; overflow-y: auto; padding: 76px 28px 28px; scrollbar-width: thin; scrollbar-color: var(--fill-press) transparent; }
+.fn-appshell-view { animation: fn-appshell-in var(--duration-spring) var(--spring-soft) both; }
+@keyframes fn-appshell-in { from { opacity: 0; transform: translateY(6px) scale(0.995); } to { opacity: 1; transform: none; } }
+
+/* =====================================================================
+   EmptyState · the full fox, a title, one line, one action
+   ===================================================================== */
+.fn-emptystate { display: grid; justify-items: center; gap: var(--space-6); max-width: 420px; margin: 0 auto; padding: var(--space-32) var(--space-24); text-align: center; }
+.fn-emptystate-art { position: relative; width: var(--fn-emptystate-art, 152px); aspect-ratio: 1; margin-bottom: var(--space-12); border-radius: var(--radius-pill); overflow: hidden; isolation: isolate; background: var(--brand-cream); }
+.fn-emptystate-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; mix-blend-mode: multiply; }
+.fn-emptystate-title { margin: 0; font: 600 20px/1.25 var(--font-display); letter-spacing: -0.015em; color: var(--fg); text-wrap: balance; }
+.fn-emptystate-line { margin: 0; max-width: 38ch; font-size: 13.5px; line-height: 1.45; color: var(--fg-2); text-wrap: pretty; }
+.fn-emptystate-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-10); }
+.fn-emptystate--compact { --fn-emptystate-art: 96px; gap: var(--space-4); padding: var(--space-24) var(--space-18); }
+.fn-emptystate--compact .fn-emptystate-art { margin-bottom: var(--space-8); }
+.fn-emptystate--compact .fn-emptystate-title { font: 600 15px/1.25 var(--font-sans); letter-spacing: 0; }
+.fn-emptystate--compact .fn-emptystate-line { font-size: 12.5px; }
+
+/* =====================================================================
+   VoiceOverlay · hold ⌥: the glasses become the orb
+   ===================================================================== */
+.fn-voiceoverlay { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; padding: var(--space-24); background: var(--scrim); }
+.fn-voiceoverlay-panel { --g: var(--pop); --gs: var(--pop-solid); --gb: 24px; display: grid; justify-items: center; gap: var(--space-10); width: min(420px, 100%); padding: var(--space-24) var(--space-24) var(--space-16); border-radius: var(--radius-16); box-shadow: var(--shadow-lg); text-align: center; animation: fn-voiceoverlay-in 0.45s var(--spring) both; }
+@keyframes fn-voiceoverlay-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.fn-voiceoverlay-orb { position: relative; display: grid; place-items: center; width: 136px; height: 136px; margin: var(--space-4) 0 var(--space-6); border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-md); }
+.fn-voiceoverlay-orb::before, .fn-voiceoverlay-orb::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-pill); box-shadow: 0 0 0 2px var(--ember); opacity: 0; pointer-events: none; }
+.fn-voiceoverlay[data-state="listening"] .fn-voiceoverlay-orb::before { animation: fn-voiceoverlay-ring 1.6s ease-out infinite; }
+.fn-voiceoverlay[data-state="listening"] .fn-voiceoverlay-orb::after { animation: fn-voiceoverlay-ring 1.6s 0.8s ease-out infinite; }
+@keyframes fn-voiceoverlay-ring { 0% { opacity: 0.85; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+.fn-voiceoverlay-body { display: grid; justify-items: center; gap: var(--space-12); width: 100%; }
+.fn-voiceoverlay-status { font: 500 12px/1.3 var(--font-sans); color: var(--fg-2); }
+.fn-voiceoverlay-transcript { margin: 0; max-width: 34ch; min-height: 2.9em; font: 400 17px/1.45 var(--font-sans); color: var(--fg); text-wrap: balance; }
+.fn-voiceoverlay-transcript[lang="bn"] { font-family: var(--font-bn); font-size: 19px; line-height: 1.65; }
+.fn-voiceoverlay-interim { color: var(--fg-2); }
+.fn-voiceoverlay-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; border-radius: 1px; background: var(--fg); animation: fn-voiceoverlay-caret 1s steps(2, start) infinite; }
+@keyframes fn-voiceoverlay-caret { to { visibility: hidden; } }
+.fn-voiceoverlay-readback { display: grid; gap: var(--space-6); width: 100%; padding: var(--space-12) var(--space-14); border-radius: var(--radius-10); background: var(--fill-2); text-align: left; }
+.fn-voiceoverlay-heard { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-10); }
+.fn-voiceoverlay-said { font: 500 14px/1.3 var(--font-sans); color: var(--fg-2); white-space: nowrap; }
+.fn-voiceoverlay-arrow { font: 400 14px/1 var(--font-sans); color: var(--fg-2); }
+.fn-voiceoverlay-fig { font-family: var(--font-fig); font-size: 27px; line-height: 1.1; font-weight: 500; font-stretch: 84%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; color: var(--fig); white-space: nowrap; }
+.fn-voiceoverlay-cur { font-family: var(--font-bn); font-stretch: 100%; font-weight: 500; letter-spacing: 0; margin-right: 1px; }
+.fn-voiceoverlay-field { font: 400 12.5px/1.4 var(--font-sans); color: var(--fg-2); }
+.fn-voiceoverlay-field b { color: var(--fg); font-weight: 600; }
+.fn-voiceoverlay-bn { font: 500 13.5px/1.5 var(--font-bn); color: var(--fg-2); }
+.fn-voiceoverlay-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); }
+.fn-voiceoverlay-hint { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-6) var(--space-14); margin-top: var(--space-4); font: 400 11.5px/1.3 var(--font-sans); color: var(--fg-3); }
+.fn-voiceoverlay-hint > span { display: inline-flex; align-items: center; gap: 5px; }
+.fn-voiceoverlay[data-state="readback"] .fn-voiceoverlay-caret { display: none; }
+/* Once ⌥ is released the orb steps back so the read-back leads */
+.fn-voiceoverlay-orb { transition: width var(--duration-spring) var(--spring-soft), height var(--duration-spring) var(--spring-soft); }
+.fn-voiceoverlay[data-state="readback"] .fn-voiceoverlay-orb { width: 84px; height: 84px; margin: 0; }
+.fn-voiceoverlay[data-state="readback"] .fn-voiceoverlay-orb .fn-glasses { --fn-glasses-size: 60px; }
+@media (prefers-reduced-motion: reduce) {
+  .fn-voiceoverlay[data-state="listening"] .fn-voiceoverlay-orb::before { opacity: 0.6; transform: scale(1.12); }
+}
